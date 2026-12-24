@@ -4,4 +4,3 @@ Faults and gaps in texish met while writing the book. They are reported to the t
 
 | Date | Where | Finding | State |
 |---|---|---|---|
-| 2026-12-24 | `box`, `framed` | `\addpenalty{10000}` before a `framed` that moves to the next page does not hold it to what stands before it, so an `example` can be parted from its result (Chapter 1, the quadratic) | for the texish session |
