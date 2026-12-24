@@ -10,8 +10,7 @@
 | 2026-12-24 | Trim 7.5 × 9.25 in, Latin Modern, listings on a grey tint, results in a thin frame | Claude's, a first design |
 | 2026-12-24 | American spelling | Claude's, open |
 | 2026-12-24 | Front cover: an italic ampersand of EB Garamond, solid at the left and its bare construction at the right, in cream on dark blue with orange lines. Chosen from three sketches (`covers/sketches.texish`): "the first one, but with the blueish background of the second" | the author |
-| 2026-12-24 | The paragraph of boxes and glue, the second sketch, for the back cover | Claude's, a proposal |
-| 2026-12-24 | In that sketch the letters are seen in their boxes: "the second example is good but we can't see the text" | the author |
+| 2026-12-24 | Back cover: a paragraph on boxes and glue that begins as plain text and turns, line by line, into its boxes, glue, baselines and badness, with the text still faintly there at the end. Its measures and breaks are computed from the font | the author's idea; the paragraph and details are Claude's |
 | 2026-12-24 | Packages will have repositories of their own, and texish will fetch them by a manifest; Chapters 1 and 15 and Appendix A must follow | the author |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

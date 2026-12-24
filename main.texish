@@ -2,6 +2,7 @@
 // The settings are in preamble.texish, and each chapter is a file in chapters/.
 \include{preamble.texish}
 \include{covers/front.texish}
+\include{covers/back.texish}
 
 \thefrontcover
 
@@ -15,3 +16,5 @@ Draft. Set with texish.}
 
 \mainmatter
 \include{chapters/first-document.texish}
+
+\thebackcover

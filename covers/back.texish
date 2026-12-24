@@ -1,0 +1,7 @@
+// The back cover: a paragraph on boxes and glue that turns, line by line, into the boxes and glue it is made of. It is
+// drawn by covers/sketches.py, which breaks it into lines and measures it as an engine does. The room at the bottom
+// right is for a bar code.
+\def thebackcover {\backcover[#12263f]{
+  \include{covers/back-paragraph.texish}
+  \at anchor:west {42 44}{\font ebgaramond 13 italic \color{#c9d8e8}{This cover was drawn and set with texish.}}
+}}

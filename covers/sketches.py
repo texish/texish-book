@@ -79,62 +79,102 @@ def letter(name, ink, red, paper):
 
 
 # ---- Two: boxes and glue -------------------------------------------------------
-def boxes():
+def mix(a, b, t):
+    """The colour a share `t` of the way from `a` to `b`."""
+    v = lambda c: [int(c[k:k + 2], 16) for k in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * min(1, max(0, t))):02x}" for x, y in zip(v(a), v(b)))
+
+
+def boxes(name, top, count):
+    """A paragraph that begins as text and ends as what texish makes of it. Every measure in it is the true one."""
     f = garamond("Regular")
     text = ("A page of type is made of boxes and glue. Every letter is a box with a width, a height and a "
             "depth, and the letters stand side by side to make a word. Between the words lies the glue, which "
             "can stretch or shrink a little, so that a line comes out exactly as wide as the page asks. "
-            "Texish looks at the whole paragraph before it breaks a single line, and it chooses the breaks that "
-            "leave the glue most nearly at rest. The lines are boxes too, and glue lies between them, until the "
-            "page is full and becomes a box itself.")
-    size, x0, width, lead = 27.0, 48, 444, 41
+            "Texish looks at a whole paragraph before it breaks a single line, and chooses the breaks that "
+            "leave the glue most nearly at rest. The lines are boxes too, stacked one below another with glue "
+            "between them, until the page is full and becomes a box itself.")
+    size, x0, width, lead = 27.0, 42, 444, 40
+    paper, cream, blue, orange = "#12263f", "#fdf6e3", "#86b4e0", "#f2784b"
     k = size / f.upem
     adv = lambda w: sum(f.advance(c) for c in w) * k
     words, space = text.split(), f.advance(" ") * k
     n = len(words)
+
+    # the breaks of least cost, the glue of a space giving half its width and a third
+    def ratio(ws, last):
+        gaps = max(1, len(ws) - 1)
+        change = width - sum(map(adv, ws)) - space * (len(ws) - 1)
+        if last and change >= 0:
+            return 0
+        return change / gaps / (space / 2 if change > 0 else space / 3)
     best = [(0.0, 0)] + [(math.inf, 0)] * n
     for j in range(1, n + 1):
         for i in range(j - 1, -1, -1):
-            natural = sum(map(adv, words[i:j])) + space * (j - i - 1)
-            if natural > width + space * 0.33 * (j - i - 1):
+            r = ratio(words[i:j], j == n)
+            if r < -1:
                 break
-            r = 0 if j == n else (width - natural) / max(1, j - i - 1) / space
-            cost = best[i][0] + (1 + 100 * abs(r) ** 3) ** 2
+            cost = best[i][0] + (10 + 100 * abs(r) ** 3) ** 2
             if cost < best[j][0]:
                 best[j] = (cost, i)
     lines, j = [], n
     while j:
         i = best[j][1]
         lines.insert(0, words[i:j]); j = i
-    out, top = [], 468
-    lines = lines[:10]
-    real = 4
+    print(len(lines), "lines;", " / ".join(" ".join(l) for l in lines))
+    whole = count >= len(lines)     # whether the last line drawn is that of the paragraph
+    lines = lines[:count]
+
+    out = []
+    say = lambda x, y, anchor, t, words, pt=6.5: out.append(
+        f"\\at anchor:{anchor} {{{x:.2f} {y:.2f}}}{{\\font ebgaramond {pt} italic \\color{{{mix(paper, orange, t)}}}{{{words}}}}}")
     for row, ws in enumerate(lines):
+        t = row / (count - 1)           # from text to construction
+        late = (t - 0.5) / 0.5          # what comes only in the lower half
         y = top - lead * row
-        gap = (width - sum(map(adv, ws))) / (len(ws) - 1)
+        ending = whole and row == count - 1
+        gap = space if ending else (width - sum(map(adv, ws))) / (len(ws) - 1)
+        letter, box, glue = mix(cream, paper, 0.74 * t ** 1.3), mix(paper, blue, t ** 1.2), mix(paper, orange, t ** 1.1)
+        if late > 0:
+            out.append(f"\\stroke{{{mix(paper, orange, 0.75 * late)}}}\\linewidth{{0.4}}\\line{{{x0 - 12} {y:.2f} {x0 + width + 12} {y:.2f}}}")
+            r = ratio(ws, ending)
+            say(x0 + width + 15, y, "west", late, f"b = {round(100 * abs(r) ** 3)}", 8)
         x = x0
         for w_i, w in enumerate(ws):
             for c in w:
                 a = f.advance(c) * k
                 _, lo, _, hi = f.box(c)
-                if row != real:
-                    out.append(f"\\stroke{{#4f7299}}\\linewidth{{0.6}}\\rect{{{x + 0.5:.2f} {y + min(lo, 0) * k:.2f} {a - 1:.2f} {(max(hi, 0) - min(lo, 0)) * k:.2f}}}")
-                shade = "#fdf6e3" if row == real else "#b9cde2"
-                out.append(f"\\at anchor:baseline {{{x:.2f} {y:.2f}}}{{\\font ebgaramond {size} regular \\color{{{shade}}}{{{c}}}}}")
+                if row:
+                    out.append(f"\\stroke{{{box}}}\\linewidth{{0.7}}\\rect{{{x + 0.4:.2f} {y + min(lo, 0) * k:.2f} {a - 0.8:.2f} {(max(hi, 0) - min(lo, 0)) * k:.2f}}}")
+                out.append(f"\\at anchor:baseline {{{x:.2f} {y:.2f}}}{{\\font ebgaramond {size} regular \\color{{{letter}}}{{{c}}}}}")
                 x += a
             if w_i < len(ws) - 1:
-                if row != real:
-                    turns, m = 3, 36
-                    lead_in = 1.2
+                if row:
+                    m = 36
                     pts = [(x + 0.6, y + 5)]
                     for q in range(m + 1):
-                        t = q / m
-                        pts.append((x + lead_in + (gap - 2 * lead_in) * t, y + 5 + 3.6 * math.sin(2 * math.pi * turns * t)))
+                        u = q / m
+                        pts.append((x + 1.2 + (gap - 2.4) * u, y + 5 + 3.4 * math.sin(6 * math.pi * u)))
                     pts.append((x + gap - 0.6, y + 5))
-                    out.append("\\stroke{#f2784b}\\linewidth{1}\\polyline{" + " ".join(f"{u:.2f} {v:.2f}" for u, v in pts) + "}")
+                    out.append(f"\\stroke{{{glue}}}\\linewidth{{0.9}}\\polyline{{" + " ".join(f"{u:.2f} {v:.2f}" for u, v in pts) + "}")
+                    if late > 0.3:
+                        say(x + gap / 2, y - 6.5, "center", (late - 0.3) / 0.7, f"{gap:.1f}", 6)
                 x += gap
-    write("boxes.texish", out)
-    print(len(lines), "lines;", " / ".join(" ".join(l) for l in lines))
+        if ending:                      # the endless glue that fills the line
+            m, room = 160, x0 + width - x
+            pts = [(x + 2 + (room - 3) * q / m, y + 5 + 3.4 * math.sin(20 * math.pi * q / m)) for q in range(m + 1)]
+            out.append(f"\\stroke{{{orange}}}\\linewidth{{0.9}}\\polyline{{" + " ".join(f"{u:.2f} {v:.2f}" for u, v in pts) + "}")
+            say(x + room / 2, y - 6.5, "center", 1, "0pt plus 1fil", 7)
+    # the last line is measured as a box of its own, and its distance from the line above
+    y = top - lead * (count - 1)
+    low, high = y - 0.29 * size, y + 0.72 * size
+    out.append(f"\\stroke{{{orange}}}\\linewidth{{0.6}}\\dash{{2 2}}\\rect{{{x0 - 3} {low - 3:.2f} {width + 6} {high - low + 6:.2f}}}\\linetype{{solid}}")
+    out.append(f"\\arrow size:4 heads:both {{{x0} {low - 13:.2f} {x0 + width} {low - 13:.2f}}}")
+    out.append(f"\\nostroke\\fill{{{paper}}}\\rect{{{x0 + width / 2 - 36} {low - 18:.2f} 72 10}}")
+    say(x0 + width / 2, low - 13, "center", 1, f"hsize = {width}pt", 8.5)
+    out.append(f"\\stroke{{{orange}}}\\linewidth{{0.6}}\\arrow size:4 heads:both {{{x0 - 17} {y:.2f} {x0 - 17} {y + lead:.2f}}}")
+    say(x0 - 21, y + lead / 2, "east", 1, f"{lead}", 8.5)
+    write(name, out)
 
 
 # ---- Three: the compositor's case ----------------------------------------------
@@ -182,5 +222,6 @@ def case():
 
 letter("letter.texish", "#14213d", "#d1402f", "#f6f1e6")
 letter("front-letter.texish", "#fdf6e3", "#f2784b", "#12263f")
-boxes()
+boxes("boxes.texish", 468, 10)
+boxes("back-paragraph.texish", 590, 12)
 case()
