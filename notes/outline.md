@@ -40,6 +40,7 @@ A proposal, to be changed freely. For someone who writes and wants good pages: n
 - B. The commands, in brief.
 - C. The parameters, with their defaults.
 - D. For those who know LaTeX.
+- E. The covers: the source of the front and the back, all of it texish, with a word on how each works.
 
 ## What waits
 

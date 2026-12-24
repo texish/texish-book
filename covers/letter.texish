@@ -1,11 +1,10 @@
-\stroke{#d1402f}\linewidth{0.5}
-\line{0 150.00 540 150.00}
-\at anchor:southwest {14 152.00}{\font ebgaramond 9 italic \color{#d1402f}{baseline}}
-\line{0 372.00 540 372.00}
-\at anchor:southwest {14 374.00}{\font ebgaramond 9 italic \color{#d1402f}{x-height}}
-\line{0 510.75 540 510.75}
-\at anchor:southwest {14 512.75}{\font ebgaramond 9 italic \color{#d1402f}{cap height}}
-\dash{2 3}
+\stroke{#d1402f}\linewidth{0.5}\line{0 150.00 540 150.00}
+\at anchor:southwest {14.00 152.00}{\font ebgaramond 9 italic \color{#d1402f}{baseline}}
+\stroke{#d1402f}\linewidth{0.5}\line{0 372.00 540 372.00}
+\at anchor:southwest {14.00 374.00}{\font ebgaramond 9 italic \color{#d1402f}{x-height}}
+\stroke{#d1402f}\linewidth{0.5}\line{0 510.75 540 510.75}
+\at anchor:southwest {14.00 512.75}{\font ebgaramond 9 italic \color{#d1402f}{cap height}}
+\stroke{#d1402f}\linewidth{0.5}\dash{2 3}
 \line{6.00 110 6.00 570}
 \line{462.21 110 462.21 570}
 \linetype{solid}

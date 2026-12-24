@@ -11,6 +11,8 @@
 | 2026-12-24 | American spelling | Claude's, open |
 | 2026-12-24 | Front cover: an italic ampersand of EB Garamond, solid at the left and its bare construction at the right, in cream on dark blue with orange lines. Chosen from three sketches (`covers/sketches.texish`): "the first one, but with the blueish background of the second" | the author |
 | 2026-12-24 | Back cover: a paragraph on boxes and glue that begins as plain text and turns, line by line, into its boxes, glue, baselines and badness, with the text still faintly there at the end. Its measures and breaks are computed from the font | the author's idea; the paragraph and details are Claude's |
+| 2026-12-24 | The front cover shows more of how its letter is made: the font's grid, the curvature of the outline, the width and the coordinates of its points, all read from the font | the author asked for more detail; which is Claude's choice |
+| 2026-12-24 | An appendix prints the source of both covers, and it is texish alone: `covers/sketches.py` goes, and the covers are rewritten with two commands being added to the engine, one that reads back a set paragraph and one that makes text a path. The back then shows the breaks and glue texish itself chose, and the glue between the lines | the author |
 | 2026-12-24 | Packages will have repositories of their own, and texish will fetch them by a manifest; Chapters 1 and 15 and Appendix A must follow | the author |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
