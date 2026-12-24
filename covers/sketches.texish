@@ -1,0 +1,25 @@
+// Three sketches for the front cover, a page each: a letter and its construction, boxes and glue, the compositor's
+// case. The files included are made by sketches.py.
+\include{../preamble.texish}
+
+\frontcover[#f6f1e6]{
+  \include{letter.texish}
+  \at anchor:west {36 616}{\font ebgaramond 46 regular \color{#14213d}{\thetitle}}
+  \at anchor:west {38 580}{\font ebgaramond 17 italic \color{#14213d}{\thesubtitle}}
+  \at anchor:west {38 40}{\font ebgaramond 16 regular \color{#14213d}{\theauthor}}
+}
+
+\frontcover[#12263f]{
+  \include{boxes.texish}
+  \at anchor:west {48 604}{\font ebgaramond 46 regular \color{#fdf6e3}{\thetitle}}
+  \at anchor:west {50 566}{\font ebgaramond 17 italic \color{#c9d8e8}{\thesubtitle}}
+  \at anchor:west {50 40}{\font ebgaramond 16 regular \color{#fdf6e3}{\theauthor}}
+}
+
+\frontcover[#4a2f1d]{
+  \include{case.texish}
+  \at anchor:center {\calc{\xof{(casetitle)}} \calc{\yof{(casetitle)} + 48}}{\font ebgaramond 44 regular \color{#1d1a16}{The Texish}}
+  \at anchor:center {\calc{\xof{(casetitle)}} \calc{\yof{(casetitle)} + 2}}{\font ebgaramond 44 regular \color{#1d1a16}{Book}}
+  \at anchor:center {\calc{\xof{(casetitle)}} \calc{\yof{(casetitle)} - 50}}{\font ebgaramond 15 italic \color{#b3261e}{\thesubtitle}}
+  \at anchor:center {270 32}{\font ebgaramond 16 regular \color{#f3e9d2}{\theauthor}}
+}

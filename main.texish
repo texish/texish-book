@@ -1,0 +1,17 @@
+// The Texish Book, whole. Set it with tools/render.zsh.
+// The settings are in preamble.texish, and each chapter is a file in chapters/.
+\include{preamble.texish}
+\include{covers/front.texish}
+
+\thefrontcover
+
+\frontmatter
+\halftitle
+\maketitle
+\copyrightpage{Copyright © 2026 Edward A. Maxedon, Sr.
+
+Draft. Set with texish.}
+\contents
+
+\mainmatter
+\include{chapters/first-document.texish}

@@ -1,0 +1,53 @@
+// The book's settings, read before anything is set. The design is a first one; notes/decisions.md says what is settled.
+\use{book}
+\use{box}
+
+// A 7.5 × 9.25 in trim, a common size for books on programming.
+\geometry paper:7.5x9.25 inner:0.875in outer:0.75in top:0.75in bottom:0.75in
+\set uchyph {0}
+
+// ---- Listings ------------------------------------------------------------------
+\set codelang {texish}
+\set codetheme {onelight}
+\set codesize {9}
+\set codeleading {11.5}
+\set codebackground {#f2f2f2}
+\set codeabove {4pt}
+\set codebelow {4pt}
+\set codeminlines {3}
+\set codekeeplines {12}
+
+// What a program prints: no tint, and a grey bar down the left, so that it never looks like a source.
+\set verbatimsize {9}
+\set verbatimleading {11.5}
+\set verbatimbar {#9a9a9a}
+\set verbatimbarwidth {1.5pt}
+\set verbatimabove {4pt}
+\set verbatimbelow {4pt}
+\set verbatimminlines {2}
+\set verbatimkeeplines {12}
+
+// ---- Examples ------------------------------------------------------------------
+// A piece of texish and what it sets, from one text, so that the two cannot differ:
+//
+//     \begin{example}
+//     An \italic{idea}.
+//     \end{example}
+//
+// The source is listed as it was written. Under it, in a ruled frame, is what the engine makes of it. What an
+// example defines or sets lasts until its end. No page ends between the two.
+\def bs {\chr{92}}
+\def examplelisting body {\cat{\cat{\bs}{begin\chr{123}code\chr{125}}}{\cat{\body}{\cat{\bs}{end\chr{123}code\chr{125}}}}}
+\newrawenvironment example {
+  \par
+  \scantokens{\examplelisting{\rawbody}}
+  \addpenalty{10000}
+  \begin{framed}[\set boxrulecolor {#b0b0b0} \set boxrule {0.5pt} \set boxabove {2pt} \set boxparindent {15pt} \set boxparskip {0pt} \set boxkeep {1}]
+  \scantokens{\rawbody}
+  \end{framed}
+}
+
+\title{The Texish Book}
+\subtitle{Writing and Typesetting with Texish}
+\author{Edward A. Maxedon, Sr.}
+\date{}

@@ -1,0 +1,7 @@
+// The front cover: an ampersand and the curves it is made of. The letter is drawn by covers/sketches.py from the font.
+\def thefrontcover {\frontcover[#12263f]{
+  \include{covers/front-letter.texish}
+  \at anchor:west {36 616}{\font ebgaramond 46 regular \color{#fdf6e3}{\thetitle}}
+  \at anchor:west {38 580}{\font ebgaramond 17 italic \color{#c9d8e8}{\thesubtitle}}
+  \at anchor:west {38 40}{\font ebgaramond 16 regular \color{#fdf6e3}{\theauthor}}
+}}
