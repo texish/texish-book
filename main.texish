@@ -1,10 +1,8 @@
 // The Texish Book, whole. Set it with tools/render.zsh.
 // The settings are in preamble.texish, and each chapter is a file in chapters/.
 \include{preamble.texish}
-\include{covers/front.texish}
-\include{covers/back.texish}
-
-\thefrontcover
+// Each cover is a file of its own, read in a group so that its names stay its own.
+{\include{covers/front.texish}\thefrontcover}
 
 \frontmatter
 \halftitle
@@ -17,4 +15,4 @@ Draft. Set with texish.}
 \mainmatter
 \include{chapters/first-document.texish}
 
-\thebackcover
+{\include{covers/back.texish}\thebackcover}
