@@ -14,5 +14,6 @@
 | 2026-12-24 | The front cover shows more of how its letter is made: the font's grid, the curvature of the outline, the width and the coordinates of its points, all read from the font | the author asked for more detail; which is Claude's choice |
 | 2026-12-24 | An appendix prints the source of both covers, and it is texish alone: `covers/sketches.py` goes, and the covers are rewritten with two commands being added to the engine, one that reads back a set paragraph and one that makes text a path. The back then shows the breaks and glue texish itself chose, and the glue between the lines | the author |
 | 2026-12-24 | Packages will have repositories of their own, and texish will fetch them by a manifest; Chapters 1 and 15 and Appendix A must follow | the author |
+| 2026-12-24 | The back cover is texish alone: the paragraph is set as any text is, and drawn from what `\boxparts` reads back. It is two paragraphs now, so that the space between them and the indent show; the letters fade to about a quarter as boxes, springs, sizes and badness come in | the author asked for the vertical glue and other details; the second paragraph is Claude's choice |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

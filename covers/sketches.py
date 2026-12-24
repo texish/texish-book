@@ -313,5 +313,4 @@ def case():
 letter("letter.texish", "#14213d", "#d1402f", "#f6f1e6")
 letter("front-letter.texish", "#fdf6e3", "#f2784b", "#12263f", "#86b4e0")
 boxes("boxes.texish", 468, 10)
-boxes("back-paragraph.texish", 590, 12)
 case()
