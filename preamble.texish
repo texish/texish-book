@@ -3,7 +3,12 @@
 \use{box}
 
 // A 7.5 × 9.25 in trim, a common size for books on programming.
-\geometry paper:7.5x9.25 inner:0.875in outer:0.75in top:0.75in bottom:0.75in
+// The outer margin is the wide one: it keeps the lines to 75 or 80 characters, and has room for a note.
+\geometry paper:7.5x9.25 inner:0.95in outer:1.35in top:0.8in bottom:0.85in
+\def docfont {ebgaramond}
+\def headingfont {ebgaramond}
+\font \docfont 11.5 regular
+\set baselineskip {14.5}
 \set uchyph {0}
 
 // ---- Listings ------------------------------------------------------------------
