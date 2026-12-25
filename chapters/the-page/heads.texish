@@ -1,0 +1,15 @@
+\include{look.texish}
+\geometry paper:5.5x2 top:0.75in bottom:0.15in
+\arrange nup cols:2
+\setcounter{chapter}{2}
+\set pageno {24}
+\mark{The Beds}
+// tag::heads[]
+\def headline {\headlinestyle
+  \ifrecto{\the\firstmark\hfil\folio}{\folio\hfil\thetitle}}
+\def footline {}
+// end::heads[]
+\section{Sowing in the Open}
+A seed needs water, air and a little warmth, and most of them need no light at all until they are up. Broad beans and peas will start in soil that is hardly warmer than a cellar.
+\eject
+Rake the bed until the surface is as fine as crumbs. Stretch a string between two sticks, and draw a furrow along it with the corner of a hoe. The rule for the depth is an old one: cover a seed with about twice its own thickness of earth. A bean goes in as deep as your finger is long, and lettuce is barely covered.

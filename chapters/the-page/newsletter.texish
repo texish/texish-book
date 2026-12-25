@@ -1,0 +1,29 @@
+\use{document}
+\geometry paper:letter margin:0.8in
+\def docfont {ebgaramond}
+\font \docfont 10.5 regular
+\def footline {}
+\def sectionlayout num title {\leftpar{\sectionstyle\title}}
+// tag::newsletter[]
+\centerline{\fontsize{44}The Garden Gate}
+\medskip
+\hrule
+\smallskip
+\noindent News for the plots on Mill Lane\hfill April
+\bigskip
+
+\columns gap:20pt {3}{
+  \include{soil.texish}
+  \include{sowing.texish}
+  \include{thinning.texish}
+}
+
+\bigskip
+\hrule
+\bigskip
+\centerpar{\fontsize{20}The Pump Is Mended}
+\medskip
+\columns gap:20pt {2}{
+  \include{pump.texish}
+}
+// end::newsletter[]

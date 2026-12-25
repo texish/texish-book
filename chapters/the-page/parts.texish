@@ -1,0 +1,40 @@
+// The two facing pages of this book, drawn to scale, with the names and sizes of their parts.
+\use{document}
+\geometry paper:5.2x3.1 margin:0.1in
+\def headline {}
+\def footline {}
+\set parindent {0}
+\def label size {\font ebgaramond {\size} regular}
+\def named x y name {\at anchor:center {\x \y}{\label{8}\name}}
+\def small x y name {\at anchor:center {\x \y}{\label{7}\name}}
+
+// Everything is in points here, at 22 to the inch of the page. A page is 165 wide and 203.5 high.
+// One whose lower left corner is at \x, and whose text begins at \t.
+\def onepage x t {
+  \stroke{#888888}\linewidth{0.5}\fill{white}
+  \rect{\x 0 165 203.5}
+  \nostroke\fill{#dfe5ec}
+  \rect{\t 18.7 114.4 167.2}
+  \nofill
+}
+\noindent\hfil\picture width:352 height:204.5 {
+  \translate{1 0.5}
+  \onepage{0}{29.7}
+  \onepage{185}{205.9}
+  \named{86.9}{106}{the text of a left-hand page}
+  \named{86.9}{94}{5.2 in wide, 7.6 in high}
+  \named{263.1}{106}{the text of a right-hand page}
+  \named{263.1}{94}{the same, moved to the left}
+  \small{14.8}{102}{outer}
+  \small{14.8}{93}{1.35 in}
+  \small{154.5}{102}{inner}
+  \small{154.5}{93}{0.95}
+  \small{195.4}{102}{inner}
+  \small{195.4}{93}{0.95}
+  \small{335.1}{102}{outer}
+  \small{335.1}{93}{1.35 in}
+  \small{86.9}{197.6}{top 0.8 in}
+  \small{263.1}{197.6}{top 0.8 in}
+  \small{86.9}{5}{bottom 0.85 in}
+  \small{263.1}{5}{bottom 0.85 in}
+}\hfil

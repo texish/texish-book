@@ -1,0 +1,11 @@
+\use{document}
+\arrange nup cols:2
+\include{soil.texish}
+\include{sowing.texish}
+\include{thinning.texish}
+\eject
+\setcounter{section}{0}
+\geometry left:2.05in right:2.05in
+\include{soil.texish}
+\include{sowing.texish}
+\include{thinning.texish}
