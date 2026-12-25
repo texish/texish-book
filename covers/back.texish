@@ -100,6 +100,8 @@
 }
 
 \def thebackcover {{
+  // The page before the cover ends here, while its own measures are in force.
+  \eject
   \font ebgaramond 27 regular
   \set hsize {444pt}
   \set baselineskip {40pt}

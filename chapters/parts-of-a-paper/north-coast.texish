@@ -1,0 +1,8 @@
+\use{document}
+
+\title{The Tides of the North Coast}
+\author{Ann Shore}
+\maketitle
+\contents
+
+\include{parts/coast.texish}
