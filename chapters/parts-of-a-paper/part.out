@@ -2,4 +2,3 @@ $ texish north-coast.texish
 texish: parts/coast.texish: Unknown command: \itallic (line 3, column 14):
 A narrow bay \itallic{gathers} the tide.
              ^
-

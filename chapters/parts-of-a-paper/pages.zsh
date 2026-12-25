@@ -11,12 +11,14 @@ trap 'rm -rf $work' EXIT
 
 # part <name> <left> <top> <width> <height>: a part of the first page, in hundredths of an inch.
 part() {
-  $engine -o $work/$1.pdf $here/$1.texish
+  $engine -p 6x9 -o $work/$1.pdf $here/$1.texish
   pdftoppm -gray -png -r 300 -singlefile -x $(($2 * 3)) -y $(($3 * 3)) -W $(($4 * 3)) -H $(($5 * 3)) $work/$1.pdf $here/$1
 }
-part sections 90 95 670 325
-part contents 90 95 670 350
-part margin 90 88 740 72
+part sections 90 95 420 358
+part contents 90 95 420 222
+# The whole paper again, with a section in front of the first.
+part late-tide-again 90 280 420 344
+part margin 95 90 500 100
 
 cd $here
 $engine -p 6x9 -o $work/late-tide.pdf late-tide.texish
@@ -25,12 +27,13 @@ for page in 1 2; do
 done
 
 # said <file> <command>…: what a command prints, under the command itself. It is run in a copy of this folder, so that
-# the PDF is not left here.
+# the PDF is not left here. An empty line at the end is left out.
 cp -R $here/ $work/copy
 said() {
   local file=$1
   shift
-  { print -r -- "\$ $*"; (cd $work/copy && $engine ${@:2} 2>&1) || true } > $here/$file.out
+  local text=$(cd $work/copy && $engine ${@:2} 2>&1 || true)
+  print -r -- "\$ $*"$'\n'"$text" > $here/$file.out
 }
 said part texish north-coast.texish
 said late-tide texish -p 6x9 late-tide.texish
