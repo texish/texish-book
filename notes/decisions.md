@@ -26,6 +26,6 @@
 | 2026-12-25 | Chapter 19 takes its longer texts from one source, Article 1 of the Universal Declaration, in the texts of the "UDHR in XML" project (efele.net/udhr), which carries on Unicode's collection; the others are the *Odyssey*, *Anna Karenina*, Genesis, al-Mutanabbi, the *Analects*, Bashō and the *Tirukkural*, from Wikisource. All were compared with the source by program. The Tamil translation has a misspelling in its second word, hence the *Tirukkural* there | Claude |
 | 2026-12-25 | In Chapter 19 the listings are in the typeface of the script (`codefont`), because the typewriter face prints boxes for most of them; the chapter tells the reader so | Claude, open |
 | 2026-12-25 | The Amharic example has spaces where the source has the wordspace ፡, as modern printing does, and says so; the space before the danda in the Hindi and Punjabi is a tie | Claude, open |
-| 2026-12-25 | Chapter 19 teaches `\\typeface`, which Chapter 8 does not name yet | Claude, open |
+| 2026-12-25 | Chapter 19 teaches `\typeface`, which Chapter 8 does not name yet | Claude, open |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

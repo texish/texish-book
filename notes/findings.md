@@ -31,5 +31,5 @@ Faults and gaps in texish met while writing the book. They are reported to the t
 | 2026-12-25 | Chinese and Japanese | No space is put between ideographs and Latin letters or figures, marks that follow each other (`」、「`) are not closed up, and there are no ruby, no emphasis dots and no vertical lines | to report |
 | 2026-12-25 | marks, Ezra SIL | A vowel with a second mark under the same letter stands about an eighth of an em further left than HarfBuzz puts the pair: `\font ezra 40 regular \rtl אָֽ`, the same with אֵ֥. A vowel alone is right | to report |
 | 2026-12-25 | `\italic` | In a face without an italic (Hebrew, Indian scripts, Chinese, Japanese) the letters stay upright, without a warning, while small capitals that a face lacks are warned of | to report |
-| 2026-12-25 | Cyrillic | The Serbian and Macedonian forms of italic б г д п т cannot be had, as the language does not reach the font | to report |
-| 2026-12-25 | numbers | Page, list and note numbers cannot be had in Arabic-Indic or other native figures | to report |
+| 2026-12-25 | Cyrillic | The language does not reach the font, so its Serbian and Macedonian forms (`locl`) are not used: `\usehyphenation{sh-cyrl}\typeface{gentium}\italic{бгдпт}` is as in Russian. EB Garamond has none | to report |
+| 2026-12-25 | numbers | There is no form beside `\arabic` and `\roman` for Arabic-Indic, Devanagari or other native figures, for the numbers of pages, lists and notes | to report |
