@@ -1,0 +1,10 @@
+\include{look.texish}
+\geometry paper:9.55x7.25
+
+\frontcover[#1f3a4d][0.125in]{
+  \include{covers/back.texish}
+  \at anchor:center {334.8 252}{\rotatebox{-90}{
+    \font cinzel 11 regular \color{white}{\thetitle}}}
+  \translate{345.6 0}
+  \include{covers/front.texish}
+}

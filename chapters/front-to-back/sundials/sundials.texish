@@ -1,0 +1,29 @@
+// The whole book. Its settings are in look.texish.
+\include{look.texish}
+
+\frontmatter
+\halftitle
+\maketitle
+\copyrightpage{Copyright © 2026 Ines Marlow
+
+First edition
+
+Set in EB Garamond with texish}
+\dedication{For my father, who was never late}
+\contents
+\include{chapters/preface.texish}
+
+\mainmatter
+\part{Reading a Dial}
+\include{chapters/noon.texish}
+\include{chapters/clock.texish}
+\part{Making a Dial}
+\include{chapters/lines.texish}
+\include{chapters/setting-up.texish}
+
+\appendix
+\include{chapters/table.texish}
+
+\backmatter
+\include{chapters/solutions.texish}
+\include{chapters/colophon.texish}

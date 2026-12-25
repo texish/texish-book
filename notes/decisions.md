@@ -18,5 +18,9 @@
 | 2026-12-24 | The front cover is texish alone too, with the look it had: `\textpath` draws the letter's outline and `\textoutline` gives the points, the curvature and the measures. The script, the sketches and all generated files are gone (the git log has them). Which points get their coordinates is a list in the source, chosen by eye | the author's wish for both covers |
 | 2026-12-24 | Each cover's file is read in a group, so that the names it defines cannot reach the chapters | Claude |
 | 2026-12-25 | The text is EB Garamond, 11.5 on 14.5 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.35 in: lines of 75 to 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
+| 2026-12-25 | Chapter 9 carries one invented book through, *The Shadow and the Hour* by Ines Marlow, on sundials, whose facts are real. All of it is in `chapters/front-to-back/sundials/`, and the pages shown are its own pages | Claude |
+| 2026-12-25 | Chapter 9: `chapters/front-to-back/pages.zsh` takes the pictures from the pages of that book; `tools/pages.zsh`, shared with Chapter 8, makes those that are a file of one page (the covers) | Claude |
+| 2026-12-25 | Chapter 9 teaches `\at` and one `\circle` for the cover, with places in points and no `\calc`; all other drawing is left to Chapter 14 | Claude |
+| 2026-12-25 | Chapter 9 shows its own checklist and describes this book's `render.zsh` in words, since no knowledge of a shell is assumed | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

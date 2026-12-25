@@ -1,0 +1,15 @@
+// What the main file and every chapter need.
+\use{book}
+\use{theorem}
+\use{solutions}
+\newtheorem style:definition {exercise}{Exercise}[chapter]
+
+\geometry paper:4.5x7 inner:0.65in outer:0.55in
+\geometry top:0.65in bottom:0.7in
+\def docfont {ebgaramond}
+\font \docfont 10 regular
+\set baselineskip {13pt}
+
+\title{The Shadow and the Hour}
+\subtitle{A Small Book of Sundials}
+\author{Ines Marlow}

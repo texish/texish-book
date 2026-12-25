@@ -1,0 +1,7 @@
+\include{sundials/look.texish}
+// tag::cover[]
+\frontcover[#1f3a4d]{
+  \at anchor:west {32 40}
+    {\font ebgaramond 12 regular \color{white}{Ines Marlow}}
+}
+// end::cover[]

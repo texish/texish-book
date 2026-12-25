@@ -1,0 +1,5 @@
+\include{look.texish}
+\include{labels.texish}
+\mainmatter
+\setcounter{chapter}{3}
+\include{chapters/setting-up.texish}
