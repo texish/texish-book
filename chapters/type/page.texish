@@ -1,0 +1,4 @@
+// The small page that the examples of headings are set on.
+\use{document}
+\geometry paper:5.875x2.05 margin:0.2in top:0.05in
+\def footline {}

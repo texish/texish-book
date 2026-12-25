@@ -17,5 +17,8 @@
 | 2026-12-24 | The back cover is texish alone: the paragraph is set as any text is, and drawn from what `\boxparts` reads back. It is two paragraphs now, so that the space between them and the indent show; the letters fade to about a quarter as boxes, springs, sizes and badness come in | the author asked for the vertical glue and other details; the second paragraph is Claude's choice |
 | 2026-12-24 | The front cover is texish alone too, with the look it had: `\textpath` draws the letter's outline and `\textoutline` gives the points, the curvature and the measures. The script, the sketches and all generated files are gone (the git log has them). Which points get their coordinates is a list in the source, chosen by eye | the author's wish for both covers |
 | 2026-12-24 | Each cover's file is read in a group, so that the names it defines cannot reach the chapters | Claude |
+| 2026-12-25 | Chapter 8: headings are shown on small pages of their own, set from sources in `chapters/type/` by `tools/pages.zsh` and kept as pictures, since a `\section` in an `example` would enter the book's own numbering and contents | Claude |
+| 2026-12-25 | Chapter 8: Playfair Display (Open Font License, its text beside it) is in the repository as the example of a face that does not come with texish | Claude |
+| 2026-12-25 | Chapter 8: `\whenused` is left to Chapter 15; the theme shown styles only what `document` has | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

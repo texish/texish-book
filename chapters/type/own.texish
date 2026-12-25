@@ -1,0 +1,14 @@
+\use{document}
+\geometry paper:5.875x1 margin:0.2in
+\def footline {}
+// tag::own[]
+\loadfont{playfair}{PlayfairDisplay-Regular.ttf}
+
+{\font playfair 24 regular
+The Drowned Bell
+
+}
+\medskip
+\noindent
+A harbor story, told by those who heard it ring.
+// end::own[]

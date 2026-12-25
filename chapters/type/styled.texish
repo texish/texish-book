@@ -1,0 +1,7 @@
+\include{page.texish}
+// tag::style[]
+\def sectionstyle {\font \headingfont 13 italic\color{navy}}
+\set sectionabove {18pt plus 4pt minus 2pt}
+\set sectionbelow {4pt plus 1pt}
+// end::style[]
+\include{body.texish}

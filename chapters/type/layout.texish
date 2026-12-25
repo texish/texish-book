@@ -1,0 +1,8 @@
+\include{page.texish}
+// tag::layout[]
+\def sectionlayout num title {
+  \centerpar{\sectionstyle\strut\title}
+  \hrule
+}
+// end::layout[]
+\include{body.texish}
