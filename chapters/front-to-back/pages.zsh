@@ -1,7 +1,6 @@
 #!/bin/zsh
 # pages.zsh: set the invented book in sundials/ and take the pictures of its pages that the chapter shows, and
-# what texish says of its labels. The covers
-# are pages of one sheet, and come from tools/pages.zsh:
+# what texish says of its labels. The steps of the front cover are files of one page, and come from tools/pages.zsh:
 #
 #     chapters/front-to-back/pages.zsh
 #     tools/pages.zsh front-to-back cover-1 cover-2 cover-3
@@ -30,5 +29,5 @@ cd sundials
 { print -r -- '$ texish sundials.texish --write-labels labels.texish'
   $engine sundials.texish --write-labels labels.texish 2>&1 } > $here/labels.out
 rm sundials.pdf
-pages sundials 1=half-title 3=title 4=copyright 7=contents 9=preface 11=part 13=chapter 15=epigraph 19=lines 25=solutions
-pages cover 1=cover
+# The first page is the cover, and the numbers count it.
+pages sundials 2=half-title 4=title 5=copyright 8=contents 10=preface 12=part 14=chapter 16=epigraph 20=lines 26=solutions 29=back

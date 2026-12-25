@@ -1,6 +1,8 @@
 // The whole book. Its settings are in look.texish.
 \include{look.texish}
 
+\frontcover[#1f3a4d]{\include{covers/front.texish}}
+
 \frontmatter
 \halftitle
 \maketitle
@@ -27,3 +29,5 @@ Set in EB Garamond with texish}
 \backmatter
 \include{chapters/solutions.texish}
 \include{chapters/colophon.texish}
+
+\backcover[#1f3a4d]{\include{covers/back.texish}}
