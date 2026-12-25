@@ -1,0 +1,9 @@
+$ cat -n rule.c
+     1	int is_leap(int year)
+     2	{
+     3	    /* tag::rule[] */
+     4	    if (year % 400 == 0) return 1;
+     5	    if (year % 100 == 0) return 0;
+     6	    return year % 4 == 0;
+     7	    /* end::rule[] */
+     8	}

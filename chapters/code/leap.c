@@ -1,15 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* Is this a leap year in our calendar? */
-int is_leap(int year)
-{
-    // tag::rule[]
-    if (year % 400 == 0) return 1;
-    if (year % 100 == 0) return 0;
-    return year % 4 == 0;
-    // end::rule[]
-}
+int is_leap(int year);
 
 int main(int argc, char *argv[])
 {

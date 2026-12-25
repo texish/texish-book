@@ -1,2 +1,3 @@
+$ texish long.texish 2>&1 | grep Warning | fold -s -w 66
 Warning: overfull listing line 1 (96.00pt too wide): "SELECT
 name, planet, km, days FROM moons…" at line 4 of long.texish

@@ -25,6 +25,7 @@
 | 2026-12-25 | Chapter 1 has the reader break the letter on purpose and find its PDF gone, then ends with the window of `texish --view`, described without a picture. The closing list of what was learned is dropped | Claude |
 | 2026-12-25 | Chapter 6 prints programs that are in `chapters/code/`, and `chapters/code/run.zsh` runs them and keeps what they print. `awk.tmLanguage.json` is at the top of the repository because a grammar is looked for beside the main file | Claude |
 | 2026-12-25 | An example with a listing in it is a `codeexample`, which lists its source with `\code[texish]{…}`, since `example` would end at the inner `\end{code}`. `placed` (an example whose result is a real figure of the book) is the same as in Chapter 4 | Claude |
-| 2026-12-25 | A captioned listing is a figure, not a "Listing 6.1" with a counter of its own | Claude, open |
+| 2026-12-25 | Chapter 6 teaches one form for the options of a listing, the brackets, and not `lines:` and `region:` before the file, which work too | Claude |
+| 2026-12-25 | What stands in a program's comments for texish (region marks, names of lines) is shown as `cat` prints the file, since a listing of it leaves them out | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

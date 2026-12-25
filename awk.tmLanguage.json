@@ -3,7 +3,8 @@
   "scopeName": "source.awk",
   "patterns": [
     { "match": "#.*", "name": "comment.line" },
-    { "match": "\"(\\\\.|[^\"])*\"", "name": "string.quoted" },
+    { "match": "\"(\\\\.|[^\"\\\\])*\"",
+      "name": "string.quoted" },
     { "match": "\\b(BEGIN|END|if|else|for|while|print|printf)\\b",
       "name": "keyword.control" },
     { "match": "\\b[0-9]+(\\.[0-9]+)?\\b",
