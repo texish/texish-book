@@ -17,5 +17,8 @@
 | 2026-12-24 | The back cover is texish alone: the paragraph is set as any text is, and drawn from what `\boxparts` reads back. It is two paragraphs now, so that the space between them and the indent show; the letters fade to about a quarter as boxes, springs, sizes and badness come in | the author asked for the vertical glue and other details; the second paragraph is Claude's choice |
 | 2026-12-24 | The front cover is texish alone too, with the look it had: `\textpath` draws the letter's outline and `\textoutline` gives the points, the curvature and the measures. The script, the sketches and all generated files are gone (the git log has them). Which points get their coordinates is a list in the source, chosen by eye | the author's wish for both covers |
 | 2026-12-24 | Each cover's file is read in a group, so that the names it defines cannot reach the chapters | Claude |
+| 2026-12-25 | Chapter 2 shows line ends in a `minipage` of a stated width, since the page's own column is too wide for them to go wrong | Claude |
+| 2026-12-25 | Chapter 2 teaches `\usehyphenation` alone and leaves out `\language`, which does the same for a language already loaded | Claude |
+| 2026-12-25 | A captured message that is too long for the page is folded at a space (`fold -s -w 84`), as a terminal would fold it, and is otherwise as it was printed | Claude, open |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
