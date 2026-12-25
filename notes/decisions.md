@@ -20,6 +20,6 @@
 | 2026-12-25 | What would number or list itself in the book (a heading, a table of contents, a note in the margin) is shown as a file and a picture of its page. `chapters/<chapter>/pages.zsh` makes the pictures and the captured output again; they are kept in the repository | Claude |
 | 2026-12-25 | Chapter 3 is built around one paper on the daily delay of the tide, by the Ann Shore of Chapter 1, and ends with the whole of it | Claude |
 | 2026-12-25 | Later chapters are named in words ("a later chapter") until they have labels to refer to | Claude, open |
-| 2026-12-25 | The text is EB Garamond, 11.5 on 14.5 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.35 in: lines of 75 to 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
+| 2026-12-25 | The text is EB Garamond, 12 on 15 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.45 in: lines of about 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
