@@ -23,3 +23,6 @@ Faults and gaps in texish met while writing the book. They are reported to the t
 | 2026-12-25 | Chapter 7 | No crop marks, and no bleed but for covers: the paper and the margins have to be enlarged by hand | gap, being built |
 | 2026-12-25 | Chapter 7 | The page cannot be turned: a landscape page in an upright book is a `\rotatebox` whose size is worked out by hand | gap, being built |
 | 2026-12-25 | Chapter 7 | A heading that begins a page after `\eject` (or begins the document) keeps the space above it, and stands 14 pt lower than one that comes to the head of a page by itself, and so lower than the text of the page beside it: `\use{document} A\eject \section*{Forced}Two.` | to report |
+| 2026-12-25 | `\loadfont` | In an included file a font is looked for from the main file's folder only, as `\include` and `\includegraphics` do: `\loadfont{pf}{Pf.ttf}` in `sub/k.texish` does not find `sub/Pf.ttf` | to report |
+| 2026-12-25 | Ch. 8, `example` | `\section` in an example would be numbered and listed in the book, so pages with headings are set apart and shown as PNG. A page of a PDF, or a document set in a box, would be better in print | open, a wish |
+| 2026-12-25 | `\font` | A style that does not exist is reported as a font that is not loaded, and the names of the styles are not given: `\font noto 11 semibld` | to report |

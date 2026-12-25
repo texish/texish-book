@@ -1,0 +1,15 @@
+\use{document}
+// tag::own[]
+\loadfont{playfair}{PlayfairDisplay-Regular.ttf}
+\loadfont{playfair}{PlayfairDisplay-Italic.ttf}
+\loadfont{playfair}{PlayfairDisplay-Bold.ttf}
+
+{\font playfair 22 bold
+The Drowned Bell
+
+}
+\medskip
+\font playfair 11 regular
+\noindent
+A harbor story, told by some who say that they \italic{heard} it.
+// end::own[]

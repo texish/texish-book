@@ -31,5 +31,8 @@
 | 2026-12-25 | Chapter 7: its pictures are numbered figures, unlike the small pages of Chapter 8. They are large, and as floats they leave no gaps at the foot of a page | Claude |
 | 2026-12-25 | Chapter 7: the measure recommended is 45 to 75 characters, 80 at most. Counted in the PDF, this book's own lines have about 84, not the 80 noted above, and the chapter says so | Claude; the measure of the book is open |
 | 2026-12-25 | Chapter 7: turned tables and bleed by hand are out, until the engine has `\landscape` and bleed. Comments in the section "Sideways" and under "Paper and Trim" mark the places | Claude |
+| 2026-12-25 | Chapter 8: the pictures of its pages keep their colors, since the text speaks of them | Claude |
+| 2026-12-25 | Chapter 8: Playfair Display, regular, italic and bold (Open Font License, its text beside them), is in the repository as the example of a face that does not come with texish | Claude |
+| 2026-12-25 | Chapter 8: `\whenused` is left to Chapter 15; the theme shown styles only what `document` has | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
