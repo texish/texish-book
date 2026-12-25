@@ -27,5 +27,9 @@
 | 2026-12-25 | An example with a listing in it is a `codeexample`, which lists its source with `\code[texish]{…}`, since `example` would end at the inner `\end{code}`. `placed` (an example whose result is a real figure of the book) is the same as in Chapter 4 | Claude |
 | 2026-12-25 | Chapter 6 teaches one form for the options of a listing, the brackets, and not `lines:` and `region:` before the file, which work too | Claude |
 | 2026-12-25 | What stands in a program's comments for texish (region marks, names of lines) is shown as `cat` prints the file, since a listing of it leaves them out | Claude |
+| 2026-12-25 | Chapter 7: pages are pictures, made from sources in `chapters/the-page/` by its `pages.zsh`. Facing pages are one sheet, set with `\arrange nup cols:2`, and one text on a kitchen garden serves for most of them, so that only the page changes from picture to picture. Where the lines or the heads matter, only the tops of two pages are shown, one over the other, large enough to read | Claude |
+| 2026-12-25 | Chapter 7: its pictures are numbered figures, unlike the small pages of Chapter 8. They are large, and as floats they leave no gaps at the foot of a page | Claude |
+| 2026-12-25 | Chapter 7: the measure recommended is 45 to 75 characters, 80 at most. Counted in the PDF, this book's own lines have about 84, not the 80 noted above, and the chapter says so | Claude; the measure of the book is open |
+| 2026-12-25 | Chapter 7: turned tables and bleed by hand are out, until the engine has `\landscape` and bleed. Comments in the section "Sideways" and under "Paper and Trim" mark the places | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

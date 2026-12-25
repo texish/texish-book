@@ -1,0 +1,55 @@
+// A chapter whose last three lines have a page to themselves.
+\use{book}
+\geometry paper:a6 inner:0.5in outer:0.6in top:0.7in bottom:0.7in
+\def docfont {ebgaramond}
+\font \docfont 10.5 regular
+\set baselineskip {13pt}
+\arrange nup rows:2 cols:2
+\shipout{}
+\mainmatter
+\chapter{Sowing in the Open}
+A seed needs water, air and a little warmth, and most of them
+need no light at all until they are up. Broad beans and peas
+will start in soil that is hardly warmer than a cellar. Runner
+beans and squashes rot in the same soil, and must wait until
+the nights are mild. Nothing is gained by being first. Seed
+sown in May often overtakes what was sown in the cold of
+March.
+
+Rake the bed until the surface is as fine as crumbs. Stretch a
+string between two sticks, and draw a furrow along it with the
+corner of a hoe. The rule for the depth is an old one: cover a
+seed with two or three times its own thickness of earth. A
+bean goes in two finger-widths deep, and lettuce is barely
+covered.
+
+Water the furrow before you sow and not after, so that the
+seed is not washed to one end of the row. Then close it, press
+the earth down with the back of the rake, and write on the
+label not only what it is but the day. In two weeks you will
+have forgotten both, and one green shoot is very like another.
+
+Now comes the task that every beginner puts off. The row is
+up, thick and green, and most of it has to be pulled out
+again. Carrots that stand shoulder to shoulder make a great
+many leaves and no carrots. Give each one the width of three
+fingers on every side, and do it on a damp evening, when they
+come up easily and the carrot fly is not about to smell what
+you are doing.
+
+Lettuces can be thinned twice. The first time you throw the
+seedlings on the heap, and the second time you eat them. Beets
+are odder. What looks like one seed is a cluster of several,
+so that however carefully you space them, they come up in
+bunches, and there is no way around thinning them.
+
+Plants seldom die of one dry day, but many are weakened by a
+little water every evening. It wets the top inch, the roots
+stay there to drink it, and the first hot week finds them near
+the surface. Water once or twice a week instead, and so much
+that it goes down a hand's length. Then dig a small hole
+beside the row and look. It is the only way to know.
+
+Morning is the best time. The leaves dry before night, which
+slugs and mildew both dislike. Pour at the foot of the plant
+and not over it.

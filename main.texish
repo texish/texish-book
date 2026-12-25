@@ -16,5 +16,6 @@ Draft. Set with texish.}
 \include{chapters/first-document.texish}
 \include{chapters/parts-of-a-paper.texish}
 \include{chapters/code.texish}
+\include{chapters/the-page.texish}
 
 {\include{covers/back.texish}\thebackcover}
