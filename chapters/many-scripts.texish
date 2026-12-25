@@ -1,0 +1,430 @@
+\chapter{Many Scripts}\label{ch:scripts}
+
+// One command for each script that the examples use.
+\def heb text {{\typeface{hebrew}\text}}
+\def lrm {\char{8206}}
+\def ar text {{\typeface{arabic}\text}}
+\def hin text {{\typeface{devanagari}\text}}
+\def ethi text {{\typeface{ethiopic}\text}}
+// A line of the specimens: the name of the script, the name of the face, and a text.
+\def scriptline title face text {
+  \needspace{44pt}
+  \vskip 6pt plus 2pt
+  \noindent\bold{\title}\quad\mono{\face}\par
+  \nobreak\vskip 1pt
+  {\typeface{\face}\noindent\ignorespaces\text\par}
+}
+
+Sooner or later a page needs a word that the Latin alphabet cannot spell: a verse in Greek, a name in Chinese, the address of a friend in Tel Aviv. Or the whole page is in Arabic or Hindi, and it is English that is the guest. Either way you type the text as it is, letter after letter, in the order in which it is read aloud. Texish works out the rest: which way the line runs, how the letters join, and where the marks go.
+
+What it cannot know is whether the text is right. If you do not read the script yourself, a mistake in it will look to you exactly like the correct word. So this chapter gives, beside the commands, the things that a reader of each script would notice first. It ends with some advice on finding such a reader.
+
+Most of the longer examples are one text, the first article of the Universal Declaration of Human Rights. It has been translated into more than five hundred languages, and this is the English:
+
+\begin{quote}
+All human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.
+\end{quote}
+
+\section{A Typeface for Each Script}\label{sec:scriptfaces}
+
+No typeface has the letters of every script. EB Garamond, in which this book is set, has Latin, Greek and Cyrillic, and nothing of Arabic. If you type an Arabic word in it all the same, texish prints a small empty box for each letter and warns you that the character is missing.
+
+So the first thing to say is which face the word is in. The command is \verb|\typeface|, which you give the name of a face. The size stays as it was, and so does the weight. Put it in a group, so that the change ends with the word:
+
+\set codefont {hebrew}
+\begin{example}
+The Hebrew for \italic{peace} is {\typeface{hebrew}שלום}.
+\end{example}
+
+If there are many such words, make a command for them. This one is called \mono{heb}, and the other examples in this chapter use it:
+
+\begin{example}
+\def heb text {{\typeface{hebrew}\text}}
+\heb{שלום} is said on meeting and on parting.
+\end{example}
+
+The two pairs of braces are both needed. The outer ones hold what \verb|\heb| stands for, and the inner ones are the group. If you later want another face, or a slightly smaller size, one line changes them all.
+
+For a whole paragraph there is one thing more. Like \verb|\font|, the command sets the leading to one and a fifth times the size. If you want more, set \mono{baselineskip} after it.
+
+A few characters come out right even if you forget the face. Texish has a list of faces that it tries when the one you chose lacks a character, and Hebrew, Chinese, Japanese and Korean can be found there. Do not rely on it. The substitute may not match its neighbors, there is no warning, and a Japanese word gets the Chinese forms of its characters. Name the face each time.
+
+To type the text you need a keyboard for the language, which every computer has in its settings, or a source that you can trust to copy from. Save the file in \mono{UTF-8}, as editors do by themselves nowadays. In this chapter the listings are in the face of the script they show, since typewriter faces seldom have more than Latin, Greek and Cyrillic. One setting does it, \verb|\set codefont {hebrew}|, and it is worth knowing if you print sources of your own.
+
+These are the faces for other scripts that come with texish. The last column has the codes for \verb|\usehyphenation|, where there are any:
+
+\begin{center}
+\begin{tabular}{l l l}
+\toprule
+Script & Typeface & Languages \\
+\midrule
+Greek & most faces for text & \mono{grc}, \mono{el-polyton}, \mono{el-monoton} \\
+Cyrillic & most faces for text & \mono{ru}, \mono{uk}, \mono{bg}, \mono{be}, \mono{sh-cyrl} \\
+Hebrew & \mono{hebrew}, \mono{ezra} & \\
+Arabic & \mono{arabic}, \mono{amiri} & \\
+Devanagari & \mono{devanagari} & \mono{hi}, \mono{mr}, \mono{sa} \\
+Bengali & \mono{bengali} & \mono{bn}, \mono{as} \\
+Gujarati & \mono{gujarati} & \mono{gu} \\
+Gurmukhi & \mono{gurmukhi} & \mono{pa} \\
+Kannada & \mono{kannada} & \mono{kn} \\
+Tamil & \mono{tamil} & \mono{ta} \\
+Telugu & \mono{telugu} & \mono{te} \\
+Ethiopic & \mono{ethiopic} & \\
+Chinese, simplified & \mono{cjksc} & \\
+Chinese, traditional & \mono{cjktc} & \\
+Japanese & \mono{cjkjp} & \\
+Korean & \mono{cjkkr} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+\section{Greek and Cyrillic}\label{sec:greek}
+
+These two are the nearest relatives of Latin, and the easiest. They run from left to right, their letters stand apart, and nearly every face for text that comes with texish has them, drawn to go with its Latin. You need not even change the face:
+
+\set codefont {gentium}
+\begin{example}
+The \italic{Odyssey} opens with the man, \italic{Ἄνδρα μοι
+ἔννεπε, Μοῦσα}, and \italic{Anna Karenina} with families:
+Все счастливые семьи похожи друг на друга.
+\end{example}
+
+EB Garamond, Gentium, Noto Serif, New Computer Modern and Alegreya all have both. Latin Modern has neither, and there texish takes the letters from New Computer Modern, which was made to stand beside it.
+
+The first words of the \italic{Odyssey} are in \italic{polytonic} Greek, the spelling with breathings and three accents that was used from late antiquity until 1982. Modern Greek is \italic{monotonic}, with one accent. All the faces just named have the whole polytonic set. Here is the beginning of the poem in Gentium, whose upright Greek many scholars prefer:
+
+\begin{example}
+\begin{quote}
+\typeface{gentium}\set parindent {0}
+Ἄνδρα μοι ἔννεπε, Μοῦσα, πολύτροπον, ὃς μάλα πολλὰ
+
+πλάγχθη, ἐπεὶ Τροίης ἱερὸν πτολίεθρον ἔπερσε·
+\end{quote}
+Tell me, Muse, of the man of many turns, who wandered far and
+wide after he had sacked the holy city of Troy.
+\end{example}
+
+A letter with its breathing and accent is best typed as one character, which is what a polytonic keyboard gives you. Some programs write the letter first and the marks after it as characters of their own. Texish puts them together, so the page is the same. Three signs are easily mistaken. The mark for an omitted vowel, as in δ’, is an apostrophe and not a breathing. The Greek question mark looks like our semicolon and is typed as one. The Greek semicolon is a raised dot, as at the end of the second line above.
+
+If you quote more than a few words, tell texish the language, so that long words are divided as Greek divides them. The code \mono{grc} is for ancient Greek, \mono{el-polyton} for modern Greek with all the accents and \mono{el-monoton} for modern Greek with one:
+
+\begin{example}
+\usehyphenation{el-polyton}
+\parbox{2.45in}{Ὅλοι οἱ ἄνθρωποι γεννιοῦνται ἐλεύθεροι καὶ ἴσοι
+στὴν ἀξιοπρέπεια καὶ τὰ δικαιώματα.}
+\usehyphenation{en-us}
+\end{example}
+
+Without the first line texish would try English rules on Greek letters, find none that apply, and divide nothing. The lines would be right but loose.
+
+Cyrillic needs even less. Set the language, \mono{ru} for Russian or \mono{uk} for Ukrainian, and write. What surprises people is the italic, in which several letters change their shape altogether:
+
+\begin{example}
+дитя, пить, год \quad \italic{дитя, пить, год}
+\end{example}
+
+That is as it should be for Russian. In Serbian some of these italic letters have other forms, and texish sets the Russian ones, so for a Serbian text it is better to do without italics.
+
+For quotations, Greek and Russian use «these marks». Type them as they are.
+
+\section{A Word That Runs the Other Way}\label{sec:bidi}
+
+Hebrew and Arabic are read from right to left. You type them in the order of reading all the same, the first letter first. Texish finds the words that run the other way and turns them, and leaves the English around them alone:
+
+\set codefont {hebrew}
+\begin{example}
+The Hebrew Bible opens with the word \heb{בראשית}, ``in the
+beginning,'' and the next is \heb{ברא}, ``created.''
+\end{example}
+
+Your editor probably turns the words too, on the screen, and it has to do so around the backslashes and braces. The result can be confusing, with a brace that seems to stand at the wrong end. Look at the page and not at the editor when you judge the order.
+
+Several words together are turned as a whole. The first is then at the right, and if the line ends between two of them, the second begins the next line. This is as it should be, and nothing you need to arrange.
+
+It is the things between the words that need thought. A comma, a space or a number has no strong direction of its own. It goes along with what is around it, by rules that are the same in every program, and the rules cannot read your mind. Two cases come up again and again. The first is a number after the word:
+
+\begin{example}
+\set parindent {0}
+Read Psalms, \heb{תהלים} 23, 24 and 121.
+
+Read Psalms, \heb{תהלים}\char{8206} 23, 24 and 121.
+\end{example}
+
+In the first line the 23 has gone to the left of the Hebrew word, because in Hebrew a number after a word stands there. The 24 has followed it. But you meant the numbers to belong to the English sentence. The cure is a character that is never seen, the \italic{left-to-right mark}, number 8206. It counts as a Latin letter, and what comes after it is English again. Give it a name, such as \verb|\lrm|, if you use it often.
+
+The other case is a list:
+
+\begin{example}
+\def lrm {\char{8206}}\set parindent {0}
+Exodus and Leviticus are \heb{שמות}, \heb{ויקרא}.
+
+Exodus and Leviticus are \heb{שמות}\lrm{}, \heb{ויקרא}.
+\end{example}
+
+In the first line the two names and the comma between them make one stretch of Hebrew, and Exodus is at the right. In the second line they are two words in an English list, and Exodus comes first from the left. Both can be right. If you quote a Hebrew phrase, keep it in one piece. If you list Hebrew words in an English sentence, part them with the mark.
+
+Parentheses are turned as well, so that they always open toward the text they hold. Type the opening one first, whatever the script.
+
+\section{A Page Read from the Right}\label{sec:rtl}
+
+When a whole paragraph is in Hebrew, turning the words is not enough. The paragraph itself must begin at the right, and its last line must end at the left. That is what \verb|\rtl| is for:
+
+\begin{example}
+{\typeface{hebrew}\rtl
+כל בני אדם נולדו בני חורין ושווים בערכם ובזכויותיהם. כולם חוננו
+בתבונה ובמצפון, לפיכך חובה עליהם לנהוג איש ברעהו ברוח של אחוה.
+\par}
+\end{example}
+
+The \verb|\par| before the last brace matters. A paragraph takes its direction where it ends, and if the group is closed first, \verb|\rtl| is already forgotten. A blank line in the same place does as well. If the document goes on in Hebrew, leave out the group, and write \verb|\ltr| when you come back to English.
+
+Everything that has a side changes it. The first line is indented at the right. In a list the numbers and bullets stand at the right, and in a quotation both margins are kept. An English word or a number in the paragraph still runs from left to right within itself, and now it is Hebrew that decides what goes where. The invisible mark for the opposite case, a stray comma that should be Hebrew, is number 8207.
+
+Hebrew is ordinarily written without vowels. Scripture, poetry and books for learners add them, as \italic{points} under, over and inside the letters. They are characters of their own, typed after the letter they belong to:
+
+\begin{example}
+{\typeface{hebrew}\fontsize{15}\rtl
+בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ.
+\par}
+\noindent In the beginning God created the heaven and the earth.
+\end{example}
+
+If a letter has two points or three, the order in which you type them makes no difference. Give pointed text more size than plain text, as here, since a reader has to tell one tiny mark from another.
+
+Biblical texts have a third layer, the signs for chanting. The face \mono{ezra} was drawn for them, after the letters of the standard scholarly edition. It is dark and looks a good deal larger than its size:
+
+\begin{example}
+{\typeface{ezra}\rtl
+בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃
+\par}
+\end{example}
+
+A Hebrew reader will look at some smaller things as well. Hebrew has a hyphen of its own, the \italic{maqaf}, which stands high, level with the tops of the letters, and two marks for abbreviations, which look a little like quotation marks and are not. A Hebrew keyboard has them, and a straight \verb|"| in their place is a makeshift that everyone sees. Texish does not turn typewriter quotation marks into printed ones in these faces, so type the right marks yourself. There is no italic. If you ask for one, you get the upright letters, without a warning, so stress a word in bold. And no word is divided at the end of a line. If the spaces become too wide, a wider column helps, and so does the parameter \mono{emergencystretch}.
+
+English typists learn that a sentence is followed by a wider space, and texish makes one. In Hebrew and Arabic, as in most languages, the spaces are all alike. The command \verb|\frenchspacing| makes them so.
+
+\section{Arabic, and a Whole Document}\label{sec:arabic}
+
+All that was said of direction is true of Arabic too. What is new is that its letters join. Most of them have four shapes, for the beginning, the middle and the end of a word and for standing alone, and some never join to the letter after them. You type the letter, and texish picks the shape:
+
+\set codefont {arabic}
+\begin{example}
+The letters \ar{ع} and \ar{ز} and \ar{م} make \ar{عزم}, resolve.
+\end{example}
+
+The poet al-Mutanabbi, who died in 965, put that word in the first line of a poem that is among the best known in the language. Here it is in the other Arabic face, \mono{amiri}, which follows a type cut in Cairo early in the last century:
+
+\begin{example}
+{\typeface{amiri}\fontsize{15}\rtl
+على قدر أهل العزم تأتي العزائم
+\par}
+\noindent Resolves come in the measure of those who are resolute.
+\end{example}
+
+The two faces suit different work. \mono{arabic} is open and even, stays clear when it is small, and goes well with modern Latin type. \mono{amiri} is a book face with more of the pen in it, narrower, and it looks smaller for its size. Use \mono{amiri} for literature and \mono{arabic} for a report.
+
+Vowels are marks here too, and are left out in most texts: \ar{كتب}, and with its vowels \ar{كَتَبَ}, ``he wrote.'' Type them after their letter, in any order.
+
+If the letters of a word stand apart on your page, something is wrong, and it is the first thing a reader of Arabic will complain of. It happens to text that was copied from a PDF or passed through a program that does not know the script. Never add space between the letters of a word for emphasis or to fill a line. Bold is the way to stress a word, as in Hebrew.
+
+There are two sets of numerals. In the west of the Arab world the figures are those of this page, and in the east they are \ar{٠١٢٣٤٥٦٧٨٩}. Type the ones your readers use. Texish does not convert them, and the numbers it makes itself, for pages, lists and notes, are always the western ones.
+
+Now a whole document. Three articles of the Declaration are in the file \mono{declaration.texish}:
+
+\codefile{many-scripts/declaration.texish}
+
+The settings are at the top. The faces for the text and for what the package sets are Arabic. The leading is 20 points for type of 12, because Arabic reaches far above and below the line. The spaces are made even, and \verb|\rtl| turns everything after it. The rest is the document you would write in English.
+
+Three things are left for you. The words that the package adds, such as \italic{Contents}, \italic{Figure} and \italic{Table}, are English until you give others:
+
+\begin{code}
+\def contentsname {المحتويات}
+\def figurename {شكل}
+\def tablename {جدول}
+\end{code}
+
+The columns of a table are set from left to right even in an Arabic document, so that the first one you type is at the left, where a reader of Arabic comes last. And the short line above the notes stays at the left. This is the page:
+
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=3.9in]{chapters/many-scripts/declaration.png}}}
+\medskip
+
+Read the note at the foot from the right. The numbers 217, 10 and 1948 run from left to right, each at its place in an Arabic sentence, and the parentheses open the right way.
+
+\needspace{75pt}
+Persian and Urdu are written with the Arabic script and some letters of their own, and both faces have them. This is the first sentence of the article in the two languages, in \mono{arabic}:
+
+\smallskip
+{\typeface{arabic}\rtl\frenchspacing\noindent تمام افراد بشر آزاد بدنیا میایند و از لحاظ حیثیت و حقوق با هم برابرند.\par
+\noindent تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں۔\par}
+\smallskip
+
+\noindent Use a Persian or an Urdu keyboard, for these languages have a \italic{y} and a \italic{k} that look like the Arabic ones and are other characters. A reader of Urdu can read the second line and will still be unhappy with it. Urdu books are set in \italic{Nastaliq}, a hand in which every word slopes down toward the left. Texish has no such face, and does not yet place the letters of one correctly if you load it. For a word or two the upright face will do. For an Urdu book, look elsewhere for the present.
+
+\section{The Scripts of India}\label{sec:india}
+
+Hindi, Bengali, Tamil and the other languages of India have scripts that look quite unlike one another and work in much the same way. They run from left to right. A consonant by itself includes the vowel \italic{a}. For another vowel, a sign is hung on it: over it, under it, after it or before it. And when two consonants meet with no vowel in between, they are often drawn as one new shape. What you see as one letter is a whole syllable.
+
+You type the syllable in the order in which it is spoken, sound after sound:
+
+\set codefont {devanagari}
+\begin{example}
+\typeface{devanagari}\set parindent {0}
+क + ि = कि \quad क + ् + ष = क्ष \quad र + ् + म = र्म
+\end{example}
+
+The dotted circles show where a letter would go. In the first group, \italic{k} and the sign for a short \italic{i} make \italic{ki}, and the sign has moved to the left of its letter, though it was typed after it. In the second, the small stroke called \italic{virama} says that the first consonant has no vowel, and \italic{k} and \italic{sh} melt into one shape. In the third, an \italic{r} before another consonant has become a hook on top of it. A word such as \hin{कर्म}, \italic{karma}, is thus four characters in the file and two shapes on the page.
+
+None of this asks anything of you, except that you never try to help. Do not type a sign before its letter because that is where you see it.
+
+Here is the article in Hindi, in the script called Devanagari, which also serves Marathi, Nepali and Sanskrit:
+
+\begin{example}
+\usehyphenation{hi}
+{\typeface{devanagari}\frenchspacing
+सभी मनुष्यों को गौरव और अधिकारों के मामले में जन्मजात
+स्वतन्त्रता और समानता प्राप्त है~। उन्हें बुद्धि और अन्तरात्मा की देन
+प्राप्त है और परस्पर उन्हें भाईचारे के भाव से बर्ताव करना चाहिए~।
+\par}
+\usehyphenation{en-us}
+\end{example}
+
+The upright stroke that ends each sentence is the \italic{danda}, the full stop of Hindi. It is a character of its own, not a capital \italic{I} and not the bar on your keyboard. Many writers put a space before it, as this translation does. Then make the space a tie, or a line may begin with a full stop. Others write it close to the word, and that is as good.
+
+With the language named, long words can be divided, always between two syllables and with a hyphen. In Hindi, where words are short, you will hardly see it. Tamil, Telugu and Kannada make very long words, and there it is worth a great deal.
+
+The other faces work in the same way. Each of these is the first sentence of the article:
+
+\usehyphenation{bn}\scriptline{Bengali}{bengali}{সমস্ত মানুষ স্বাধীনভাবে সমান মর্যাদা এবং অধিকার নিয়ে জন্মগ্রহণ করে।}
+\usehyphenation{gu}\scriptline{Gujarati}{gujarati}{પ્રતિષ્ઠા અને અધિકારોની દૃષ્ટિએ સર્વ માનવો જન્મથી સ્વતંત્ર અને સમાન હોય છે.}
+\usehyphenation{pa}\scriptline{Gurmukhi, for Punjabi}{gurmukhi}{ਸਾਰਾ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ਆਪਣੀ ਮਹਿਮਾ, ਸ਼ਾਨ ਅਤੇ ਹੱਕਾਂ ਦੇ ਪੱਖੋਂ ਜਨਮ ਤੋਂ ਹੀ ਆਜ਼ਾਦ ਹੈ ਅਤੇ ਸੁਤੇ ਸਿੱਧ ਸਾਰੇ ਲੋਕ ਬਰਾਬਰ ਹਨ~।}
+\usehyphenation{kn}\scriptline{Kannada}{kannada}{ಎಲ್ಲಾ ಮಾನವರೂ ಸ್ವತಂತ್ರರಾಗಿಯೇ ಜನಿಸಿದ್ದಾರೆ.}
+\usehyphenation{te}\scriptline{Telugu}{telugu}{ప్రతిపత్తిస్వత్వముల విషయమున మానవులెల్లరును జన్మతః స్వతంత్రులును సమానులును నగుదురు.}
+\usehyphenation{en-us}
+\vskip 8pt plus 2pt
+
+For Tamil, something older. This is the first couplet of the \italic{Tirukkural}, a book of wisdom in verse at least fifteen centuries old:
+
+\set codefont {tamil}
+\begin{example}
+\begin{quote}
+\typeface{tamil}\set parindent {0}
+அகர முதல எழுத்தெல்லாம் ஆதி
+
+பகவன் முதற்றே உலகு.
+\end{quote}
+As the letter A is first of all letters, so God is first in
+the world.
+\end{example}
+
+Tamil seldom melts two consonants together. It puts a dot over the first one, and you can see several in these lines. But its signs too may stand to the left of their letter, or on both sides at once.
+
+What would a reader complain of? Broken syllables above all: a sign on a dotted circle in the middle of a word, or the stroke of a virama where two letters should have joined. Both mean that the characters are in the wrong order in the file, or that one is missing. The next complaint is lines too close together, for these scripts build upward and downward. Try a leading one and a half times the size. There is no italic, as in Hebrew. The scripts of Odia and Malayalam are not to be had yet, neither a face for them nor the rules for joining their letters.
+
+\section{Ethiopic}\label{sec:ethiopic}
+
+The script of Amharic, Tigrinya and the old church language Ge’ez is the simplest in this chapter to set. It runs from left to right, nothing joins and nothing moves. Every character is a consonant and a vowel together, and the vowel is a small change in the shape of the letter. These are \italic{h}, \italic{l} and \italic{m} with the seven vowels:
+
+\set codefont {ethiopic}
+\begin{example}
+\typeface{ethiopic}\set parindent {0}
+ሀ ሁ ሂ ሃ ሄ ህ ሆ \quad ለ ሉ ሊ ላ ሌ ል ሎ \quad መ ሙ ሚ ማ ሜ ም ሞ
+\end{example}
+
+There are some three hundred of these characters, so a keyboard for Amharic lets you type the consonant and then the vowel, and puts the right one in the file. Here is the first sentence of the article:
+
+\begin{example}
+{\typeface{ethiopic}የሰው ልጅ ሁሉ ሲወለድ ነጻና በክብርና በመብትም
+እኩልነት ያለው ነው።\par}
+\end{example}
+
+The four dots at the end are the full stop. The comma is \ethi{፣}, the semicolon \ethi{፤}. The official translation has two dots between the words as well, \ethi{የሰው፡ልጅ፡ሁሉ}, as all Ethiopic books once did. Today a space has taken their place nearly everywhere, and the example has spaces. If you want the old way, know that texish takes the two dots for a letter and never ends a line after them.
+
+\section{Chinese, Japanese and Korean}\label{sec:cjk}
+
+Chinese and Japanese are written without spaces, so there are no words for texish to break a line between. It does not need them. A line may end after almost any character.
+
+Almost any, because some marks may not begin a line: a comma, a full stop, a closing quotation mark or parenthesis, and in Japanese the small \italic{kana} and the long stroke after a vowel. An opening mark may not end one. Texish knows these and moves the neighboring character along with them, then spreads the rest of the line by a hair to make it full:
+
+\set codefont {cjksc}
+\begin{example}
+{\typeface{cjksc}\set baselineskip {20}\set parindent {24pt}\indent
+人人生而自由，在尊严和权利上一律平等。//
+他们赋有理性和良心，并应以兄弟关系的精神相对待。\par}
+\end{example}
+
+Look at the end of the second line of the source. Elsewhere a line end in your file is a space, and here that would leave a gap in the sentence. The two slashes, which make texish ignore the rest of a line, also swallow its end. Put them wherever you break a line in the middle of a paragraph, or keep each paragraph on one long line, as most people do.
+
+The punctuation is Chinese too. The comma and the full stop are as wide as a character, with the space already in them, and you type no space after them. A Latin comma in a Chinese sentence is the mistake that readers see first. A new paragraph is indented by two characters, which at 12 points is the 24 in the example. (The \verb|\indent| is there because the first paragraph in a frame would have none.) The leading should be generous, about one and two thirds times the size, because a page of dense square characters needs the white between the lines.
+
+The four faces are not four styles to choose among. China simplified many characters in the 1950s, and Taiwan and Hong Kong did not, so \mono{cjksc} and \mono{cjktc} serve different texts. Here is a line of Confucius both ways:
+
+\begin{example}
+\set parindent {0}
+\typeface{cjktc}有朋自遠方來，不亦樂乎？\par
+\typeface{cjksc}有朋自远方来，不亦乐乎？\par
+\typeface{ebgaramond}Is it not a joy to have friends come from afar?
+\end{example}
+
+The simplified characters are other characters in the file, and texish does not translate one into the other. There is a subtler difference as well. Some characters are the same in the file and are drawn a little differently in each country:
+
+\begin{example}
+\fontsize{24}
+{\typeface{cjksc}直骨海}\quad{\typeface{cjktc}直骨海}\quad//
+{\typeface{cjkjp}直骨海}\quad{\typeface{cjkkr}直骨海}
+\end{example}
+
+These are, from the left, simplified Chinese, traditional Chinese, Japanese and Korean. In the Japanese the first character has a corner at its lower left, and in the others a plain stroke. A Japanese reader can read the Chinese forms, and will know at once that the page was made by someone who did not care. The file cannot tell texish which you want. The face does.
+
+Japanese mixes Chinese characters with two syllabaries of its own. This is the best known of all haiku, by Bashō:
+
+\set codefont {cjkjp}
+\begin{example}
+{\typeface{cjkjp}古池や蛙とびこむ水の音}\par
+\noindent An old pond: a frog jumps in, the sound of water.
+\end{example}
+
+A Latin word or a number in such a text wants a little air at both sides, less than a space. Texish puts none there. A thin space, \verb|\,|, is about right:
+
+\begin{example}
+\typeface{cjkjp}\set parindent {0}
+第3章 \quad 第\,3\,章
+\end{example}
+
+Whether you add it is a matter of taste. Do it everywhere or nowhere.
+
+Korean is another matter. Its letters are few, but they are written in blocks of a syllable each, and there are spaces between the words. Type it as you would type English, with spaces and with the Latin comma and period. The lines end at the spaces, and a word is broken only when there is no other way:
+
+\set codefont {cjkkr}
+\begin{example}
+{\typeface{cjkkr}모든 인간은 태어날 때부터 자유로우며 그 존엄과
+권리에 있어 동등하다.\par}
+\end{example}
+
+None of the three has an italic. If you ask for one, nothing happens. Bold is there, and Chinese and Japanese have a tradition of marking titles with brackets of their own, as in {\typeface{cjktc}《論語》}, the \italic{Analects}. Texish sets these scripts in lines across the page and not in columns from top to bottom, and it has no command for the small Japanese letters that stand over a character to say how it is read.
+
+\section{Beside English}\label{sec:besidelatin}
+
+Two scripts on one line never match by themselves. Type of 12 points in one face may look larger than type of 12 points in another, and Hebrew and Chinese have no small letters, so a word in them stands like a word in capitals. Look at one line of your own text and decide by eye:
+
+\set codefont {hebrew}
+\begin{example}
+\def smallheb text {{\typeface{hebrew}\fontsize{0.9em}\text}}
+the word \heb{שלום} at full size, and \smallheb{שלום} at nine tenths
+\end{example}
+
+The aim is that no word jumps out of the line when you hold the page at arm's length. If a word looks too dark, make it smaller before you look for a lighter face. The other way about, \mono{amiri} beside Garamond gains from being a little larger. Write the size into the command that you made for the script, as here, and it is settled for the whole book.
+
+Do your readers need the foreign letters at all? A \italic{transliteration} gives the word in Latin letters, \italic{shalom} or \italic{karma}, and lets everyone pronounce it, more or less. In a book for the general reader it is usually the better choice, with the original once, at first mention, for those who can use it:
+
+\set codefont {arabic}
+\begin{example}
+The Arabic \italic{ʿazm} (\ar{عزم}) is more than a wish.
+\end{example}
+
+Scholarly transliterations need letters such as ʿ, ḥ and ṣ. EB Garamond and Gentium have them. Choose one system, say in the preface which it is, and keep to it. In a book for people who read the language, set the language itself.
+
+Finally, have the page read. You can compare the characters in your file with a source, and you should: copy from it and do not retype. But you cannot see that a line of Arabic has been cut short, or that a Hebrew phrase begins with its last word. Someone who knows the language sees it in a second. Send that person the PDF and not the source, since many mistakes are made on the way from one to the other. Ask three plain questions. Is it spelled correctly? Does it read in the right order? Would it look normal in a book at home? The third is the one that people are too polite to answer unless you ask.
+
+You have now met one text in some fifteen languages. There is another that has been translated more often than the Declaration, and that has its own ways with chapters, verses and notes. How to set it, from a single booklet to a whole folded sheet, is the subject of the next chapter.

@@ -23,5 +23,9 @@
 | 2026-12-25 | The text is EB Garamond, 12 on 15 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.45 in: lines of about 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
 | 2026-12-25 | The paper of Chapter 3 is shown as pages: the source of a page on the left, a picture of the page on the right. All pictures of pages come from sheets of 6 by 9 inches, at or near their real size | Claude |
 | 2026-12-25 | Chapter 1 has the reader break the letter on purpose and find its PDF gone, then ends with the window of `texish --view`, described without a picture. The closing list of what was learned is dropped | Claude |
+| 2026-12-25 | Chapter 19 takes its longer texts from one source, Article 1 of the Universal Declaration, in the texts of the "UDHR in XML" project (efele.net/udhr), which carries on Unicode's collection; the others are the *Odyssey*, *Anna Karenina*, Genesis, al-Mutanabbi, the *Analects*, Bashō and the *Tirukkural*, from Wikisource. All were compared with the source by program. The Tamil translation has a misspelling in its second word, hence the *Tirukkural* there | Claude |
+| 2026-12-25 | In Chapter 19 the listings are in the typeface of the script (`codefont`), because the typewriter face prints boxes for most of them; the chapter tells the reader so | Claude, open |
+| 2026-12-25 | The Amharic example has spaces where the source has the wordspace ፡, as modern printing does, and says so; the space before the danda in the Hindi and Punjabi is a tie | Claude, open |
+| 2026-12-25 | Chapter 19 teaches `\\typeface`, which Chapter 8 does not name yet | Claude, open |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

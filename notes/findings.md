@@ -17,3 +17,19 @@ Faults and gaps in texish met while writing the book. They are reported to the t
 | 2026-12-25 | line breaking | A line whose words are pulled far apart (before a long `\verb`, which cannot be divided) is set without a warning; only a line too long gets one | to report |
 | 2026-12-25 | running head | Heads without a descender ("Lists", "Sections") sit about 1.7 pt lower than the others | to report |
 | 2026-12-25 | text | A web address in the text loses its end, and the rest of its line, without a warning, since `//` begins a comment: `See https://tides.org/a for more` prints "See https:" | to report |
+| 2026-12-25 | listings | The faces that stand in for a missing character have no Arabic, no Indian script and no Ethiopic, so a listing in the usual face prints boxes for them: `\font jetbrains 10 regular سلام`. Chapter 19 sets `codefont` to the face of the script | to report |
+| 2026-12-25 | fallback | Hebrew, Chinese, Japanese and Korean typed in a Latin face come from another face without a warning, the Hebrew from New Computer Modern, which looks unlike `hebrew`: `\font ebgaramond 12 regular שלום` | to report |
+| 2026-12-25 | `tabular` | Under `\rtl` the columns still run from left to right: `\rtl \begin{tabular}{l r}א & ב \\ \end{tabular}` has א at the left | to report |
+| 2026-12-25 | `\footnote` | Under `\rtl` the rule above the notes stays at the left | to report |
+| 2026-12-25 | `\section` | A heading of Latin words under `\rtl` stands at the left, though a paragraph of them stands at the right: `\rtl \section*{Contents}` | to report |
+| 2026-12-25 | `book` | Under `\rtl` page 1 still has its inner margin at the left, as a book bound at the left; a Hebrew or Arabic book is bound at the right | to report |
+| 2026-12-25 | line breaking, Ethiopic | No line ends after the wordspace ፡ (Unicode has a break there), so a text with it is one long line: `\hsize=100pt \font ethiopic 14 regular የሰው፡ልጅ፡ሁሉ፡ሲወለድ፡ነጻና`. With `\usehyphenation{mul-ethi}` lines break inside the words, with a hyphen, which the script does not use | to report |
+| 2026-12-25 | line breaking, Chinese | Where no way of breaking is within the tolerance, the whole paragraph is set in one line, 307 points in 100: `\font cjksc 14 regular \parbox{100pt}{人人生而自由，在尊严和texish权利上一律平等。}`. In English the lines are filled one after another. `\set tolerance {9999}` breaks it | to report |
+| 2026-12-25 | line breaking, Chinese and Japanese | A line may begin with `…`, `—`, `・`, `ヵ`, `ヶ`, `ゝ`, `ゞ`, `〜`, `％`, `℃`, `゛`, `゜` and with an ASCII `)` `]` `,` `.` `?` `:` `;` `%`, and may end with `(`, `[`, `￥`, `¥`, `＃`, `№` | to report |
+| 2026-12-25 | justification, Korean | A line is made full by parting the syllables within the words as well as the words, so words fall apart: Article 1 in `\font cjkkr 13 regular` on 288 points | to report |
+| 2026-12-25 | Chinese and Japanese | A line end in the source is a space between two ideographs; `//` at the end of the line avoids it | to report |
+| 2026-12-25 | Chinese and Japanese | No space is put between ideographs and Latin letters or figures, marks that follow each other (`」、「`) are not closed up, and there are no ruby, no emphasis dots and no vertical lines | to report |
+| 2026-12-25 | marks, Ezra SIL | A vowel with a second mark under the same letter stands about an eighth of an em further left than HarfBuzz puts the pair: `\font ezra 40 regular \rtl אָֽ`, the same with אֵ֥. A vowel alone is right | to report |
+| 2026-12-25 | `\italic` | In a face without an italic (Hebrew, Indian scripts, Chinese, Japanese) the letters stay upright, without a warning, while small capitals that a face lacks are warned of | to report |
+| 2026-12-25 | Cyrillic | The Serbian and Macedonian forms of italic б г д п т cannot be had, as the language does not reach the font | to report |
+| 2026-12-25 | numbers | Page, list and note numbers cannot be had in Arabic-Indic or other native figures | to report |
