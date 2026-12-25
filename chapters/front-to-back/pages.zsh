@@ -30,4 +30,4 @@ cd sundials
   $engine sundials.texish --write-labels labels.texish 2>&1 } > $here/labels.out
 rm sundials.pdf
 # The first page is the cover, and the numbers count it.
-pages sundials 2=half-title 4=title 5=copyright 8=contents 10=preface 12=part 14=chapter 16=epigraph 20=lines 26=solutions 29=back
+pages sundials 2=half-title 4=title 5=copyright 8=contents 10=preface 12=part 14=chapter 16=epigraph 20=lines 26=solutions
