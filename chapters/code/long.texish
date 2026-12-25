@@ -1,0 +1,6 @@
+\use{document}
+\set codelang {sql}
+
+\begin{code}
+SELECT name, planet, km, days FROM moons WHERE planet = 'Jupiter' AND days < 10 ORDER BY days;
+\end{code}

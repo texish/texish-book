@@ -18,5 +18,8 @@
 | 2026-12-24 | The front cover is texish alone too, with the look it had: `\textpath` draws the letter's outline and `\textoutline` gives the points, the curvature and the measures. The script, the sketches and all generated files are gone (the git log has them). Which points get their coordinates is a list in the source, chosen by eye | the author's wish for both covers |
 | 2026-12-24 | Each cover's file is read in a group, so that the names it defines cannot reach the chapters | Claude |
 | 2026-12-25 | The text is EB Garamond, 11.5 on 14.5 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.35 in: lines of 75 to 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
+| 2026-12-25 | Chapter 6 prints programs that are in `chapters/code/`, and `chapters/code/run.zsh` runs them and keeps what they print. `awk.tmLanguage.json` is at the top of the repository because a grammar is looked for beside the main file | Claude |
+| 2026-12-25 | An example with a listing in it is a `codeexample`, which lists its source with `\code[texish]{…}`, since `example` would end at the inner `\end{code}`. `placed` (an example whose result is a real figure of the book) is the same as in Chapter 4 | Claude |
+| 2026-12-25 | A captioned listing is a figure, not a "Listing 6.1" with a counter of its own | Claude, open |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
