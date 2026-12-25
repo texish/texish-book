@@ -1,0 +1,14 @@
+// The small page that shows two words of a glossary.
+\use{document}
+\use{glossary}
+\geometry paper:5.1x2.05 margin:0.25in top:0.1in
+\def footline {}
+
+// tag::text[]
+\include{terms.texish}
+
+The worms fled into their \glspl{burrow}. By morning each
+\gls{burrow} had a fresh \gls{casting} beside it.
+
+\printglossary
+// end::text[]

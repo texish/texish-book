@@ -1,0 +1,17 @@
+// The small page that shows citations by number.
+\use{document}
+\use{bibliography}
+\geometry paper:5.1x2.85 margin:0.25in top:0.1in
+\def footline {}
+\bibliographydata{worms.bib}
+
+// tag::text[]
+\citationscheme{numeric}
+
+Darwin first wrote about worms in a short paper
+\cite{darwin1840}. His book came forty years later
+\cite[p.~305]{darwin1881}. In an orchard, \citet{vanrhee1977}
+studied what they do for the trees.
+
+\printbibliography
+// end::text[]

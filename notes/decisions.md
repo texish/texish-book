@@ -18,5 +18,9 @@
 | 2026-12-24 | The front cover is texish alone too, with the look it had: `\textpath` draws the letter's outline and `\textoutline` gives the points, the curvature and the measures. The script, the sketches and all generated files are gone (the git log has them). Which points get their coordinates is a list in the source, chosen by eye | the author's wish for both covers |
 | 2026-12-24 | Each cover's file is read in a group, so that the names it defines cannot reach the chapters | Claude |
 | 2026-12-25 | The text is EB Garamond, 11.5 on 14.5 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.35 in: lines of 75 to 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
+| 2026-12-25 | The examples of Chapter 10 are works on earthworms, all real. Each was checked on December 25, 2026: Darwin's pages and his own index in the text of Darwin Online, articles and the collection of 1983 in Crossref, books in Open Library and the catalogs of the BnF and Texas A&M, Hensen at Darwin Online. The first name of the French translator is not known | Claude |
+| 2026-12-25 | Chapter 10 prints its own list of works at its end, live, with the pages they are cited on. `bibliography` and `glossary` are loaded in the preamble | Claude |
+| 2026-12-25 | BibTeX is named once in Chapter 10, as the name of a file format that a reader will meet in catalogs | Claude |
+| 2026-12-25 | The marks for an index are shown in listings only, so that worms do not get into the index of this book | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

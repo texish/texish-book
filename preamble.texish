@@ -52,6 +52,10 @@
   \end{framed}
 }
 
+// ---- Finding things ------------------------------------------------------------
+\use{bibliography}
+\use{glossary}
+
 \title{The Texish Book}
 \subtitle{Writing and Typesetting with Texish}
 \author{Edward A. Maxedon, Sr.}
