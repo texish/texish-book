@@ -6,24 +6,12 @@
 \def sectionlayout num title {\leftpar{\sectionstyle\title}}
 // tag::newsletter[]
 \centerline{\fontsize{44}The Garden Gate}
-\medskip
-\hrule
-\smallskip
+\medskip\hrule\medskip
 \noindent News for the plots on Mill Lane\hfill April
 \bigskip
-
-\columns gap:20pt {3}{
-  \include{soil.texish}
-  \include{sowing.texish}
-  \include{thinning.texish}
-}
-
-\bigskip
-\hrule
-\bigskip
+\columns gap:20pt {3}{\include{articles.texish}}
+\bigskip\hrule\bigskip
 \centerpar{\fontsize{20}The Pump Is Mended}
 \medskip
-\columns gap:20pt {2}{
-  \include{pump.texish}
-}
+\columns gap:20pt {2}{\include{pump.texish}}
 // end::newsletter[]

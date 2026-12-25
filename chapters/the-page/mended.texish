@@ -19,19 +19,17 @@ March.
 Rake the bed until the surface is as fine as crumbs. Stretch a
 string between two sticks, and draw a furrow along it with the
 corner of a hoe. The rule for the depth is an old one: cover a
-seed with about twice its own thickness of earth. A bean goes
-in as deep as your finger is long, and lettuce is barely
+seed with two or three times its own thickness of earth. A
+bean goes in two finger-widths deep, and lettuce is barely
 covered.
 
 // tag::longer[]
-{\set vsize {4.63in}
+\enlargethispage{1}
 Water the furrow before you sow and not after, so that the
 seed is not washed to one end of the row. Then close it, press
 the earth down with the back of the rake, and write on the
 label not only what it is but the day. In two weeks you will
 have forgotten both, and one green shoot is very like another.
-
-}
 // end::longer[]
 
 Now comes the task that every beginner puts off. The row is
@@ -55,10 +53,7 @@ the surface. Water once or twice a week instead, and so much
 that it goes down a hand's length. Then dig a small hole
 beside the row and look. It is the only way to know.
 
-// tag::last[]
-{\set vsize {4.63in}
+\enlargethispage{1}
 Morning is the best time. The leaves dry before night, which
 slugs and mildew both dislike. Pour at the foot of the plant
 and not over it.
-\eject}
-// end::last[]

@@ -1,14 +1,15 @@
 \chapter{The Page}\label{ch:page}
 
-// Pages set from sources in chapters/the-page by tools/pages.zsh, and shown as pictures: \onesheet for a single page or
-// a drawing, \pagespread for facing pages, with a grey line down the middle where they meet. Each is a numbered figure.
+// The pages come from sources in chapters/the-page, set by its pages.zsh, and are shown as pictures in numbered figures:
+// \onesheet is a single picture, \twotops the upper parts of two pages, one over the other, and \pagespread facing pages,
+// with a grey line down the middle where they meet.
 \def sheetframe content {\set fboxsep {0.5pt}\set fboxrule {0.5pt}\fcolorbox{#b0b0b0}{white}{\content}}
+\def sheet wide file {\centerline{\sheetframe{\includegraphics[width=\wide]{chapters/the-page/\file.png}}}}
 \def onesheet wide file name words {
-  \figure[h]{
-    \centerline{\sheetframe{\includegraphics[width=\wide]{chapters/the-page/\file.png}}}
-    \caption{\words}
-    \label{\name}
-  }
+  \figure[h]{\sheet{\wide}{\file}\caption{\words}\label{\name}}
+}
+\def twotops wide file name words {
+  \figure[h]{\sheet{\wide}{\file-1}\vskip 6pt\sheet{\wide}{\file-2}\caption{\words}\label{\name}}
 }
 // Pages in two rows have a line between these, too: \tworows before them, in a group.
 \def acrossspread wide {}
@@ -36,11 +37,13 @@ Texish has to know the size of the paper before it can break the first line. If 
 \geometry paper:a5
 \end{code}
 
-This is a new form of argument: a word, a colon and a value, with no braces. You may write several, one after another. The common papers have names: \mono{letter} and \mono{legal}, and \mono{a3} to \mono{a6}. There are also names for the usual sizes of books: \mono{digest} is 5.5 by 8.5 inches, \mono{us-trade} 6 by 9, \mono{royal} 6.14 by 9.21. Any other size is written out with an \mono{x} between width and height, in inches unless you say otherwise, as in \mono{paper:7.5x9.25} or \mono{paper:148x210mm}.
+This is a new form of argument: a word, a colon and a value, with no braces. You may write several, one after another. The common papers have names: \mono{letter} and \mono{legal}, and \mono{a3} to \mono{a6}. There are also names for the usual sizes of books: \mono{digest} is 5.5 by 8.5 inches, \mono{us-trade} 6 by 9, \mono{royal} 6.14 by 9.21. Any other size is written out with an \mono{x} between width and height, in inches unless you name another unit, as in \mono{paper:7.5x9.25} or \mono{paper:148x210mm}.
 
-The option \mono{-p}, which you met in Chapter 3, sets the paper for one run from the command line. The size of a book is part of the book, so write it in the file.
+The option \mono{-p}, which you met with the paper on the tides, sets the paper for one run from the command line. The size of a book is part of the book, so write it in the file.
 
-A letter goes out on the paper it was printed on. A book does not. It is printed on larger sheets, which are folded or stacked, bound, and then cut on three sides, and the size that is left after the cutting is called the \italic{trim}. That is the size you give to texish. The printer takes care of the larger sheet, except in one case, that of pictures that run to the edge, which has its place in \autoref{sec:odd}.
+A letter goes out on the paper it was printed on. A book does not. It is printed on larger sheets, which are folded or stacked, bound, and then cut on three sides, and the size that is left after the cutting is called the \italic{trim}. That is the size you give to texish. The printer takes care of the larger sheet.
+
+// To come here, once bleed is in the engine: except in one case, that of pictures that run to the edge.
 
 Ask the printer for the sizes on offer before you begin. After that, choose by the hand and by the text. A novel is held in one hand and wants to be small. A book with tables, listings or wide pictures needs a page they fit on. Paper is the one decision in this chapter that you should not put off, because everything else is measured from it.
 
@@ -52,21 +55,23 @@ A \italic{margin} is the white between the text and the edge of the paper. Four 
 \geometry paper:a5 left:20mm right:20mm top:18mm bottom:24mm
 \end{code}
 
-If all four are to be alike, \mono{margin:20mm} says it once. What the margins leave is the block of text, and it is easy to think of it as what is left over. It works better the other way around. Decide how wide the text should be, and let the margins have the rest.
+If all four are to be alike, \mono{margin:20mm} says it once. Always write the unit. A bare \mono{20} could mean anything, and texish stops and asks which you meant.
 
-The width of the lines is called the \italic{measure}, and what decides it is the eye. When you come to the end of a line, your eye travels back to find the start of the next. If the line is long, the way back is long too, and you land on the wrong one, or have to look for the right one. If the line is short, the eye is always turning around, and there are too few spaces in it to share out evenly. Printers have long agreed on the range in between: \bold{from 45 to 75 characters} to the line, counting the spaces, and at most about 80.
+What the margins leave is the block of text, and it is easy to think of it as what is left over. It works better the other way around. Decide how wide the text should be, and let the margins have the rest.
 
-\autoref{fig:measure} has two letter pages with the same text in the same type. The one on the left has the margins that texish gives it when you say nothing, an inch on each side. For the one on the right, the side margins were set to a little over two inches.
+The width of the lines is called the \italic{measure}, and what decides it is the eye. When you come to the end of a line, your eye travels back to find the start of the next. If the line is long, the way back is long too, and you land on the wrong one, or have to look for the right one. If the line is short, the eye is always turning around, and there are too few spaces in it to share out evenly. Typographers have long agreed on a range in between: \bold{from 45 to 75 characters} to the line, counting the spaces, and at most about 80.
 
-\pagespread{4.7in}{measure}{fig:measure}{One text on two letter pages, with long lines and with shorter ones.}
+\autoref{fig:measure} has the tops of two letter pages, with the same text in the same type. The first has the margins that texish gives it when you say nothing, an inch on each side. For the second, the side margins were set to a little over two inches.
 
-A line on the left has about 105 characters. It fits a great deal on the page, and few people would read to the foot of it. A line on the right has about 70. The page looks empty at first, and then you find that you have begun to read.
+\twotops{4.9in}{measure}{fig:measure}{One text on two letter pages, with long lines and with shorter ones.}
+
+A line of the first has about 105 characters. It fits a great deal on the page, and few people would read to the foot of it. A line of the second has about 70. The page looks empty at first, and then you find that you have begun to read.
 
 So count. Set a page of your text, take three or four full lines, and count the characters in each. If there are more than 80, you can widen the margins, choose a larger type, or set the text in two columns, which is how newspapers and many journals get out of the difficulty. A smaller sheet of paper does it as well. Letter paper with inch margins suits type of 10 points badly, and a digest page suits it well, for no other reason than this.
 
 \section{Two Sides}
 
-The pages of a book are printed on both sides and seen in pairs. The two that face each other are called an \italic{opening}, and the reader takes them in as one thing. The page on the right always has an odd number, as page 1 is on the right in every book, and the one on the left has an even one.
+The pages of a book are printed on both sides and seen in pairs. The two that face each other are called an \italic{opening}, and the reader takes them in as one thing. The page on the right always has an odd number, as page 1 is on the right in every book that is read from left to right, and the one on the left has an even one.
 
 Such pages have no left and right margin that stays the same. They have an \italic{inner} margin at the spine, where the leaves are bound, and an \italic{outer} one where the thumb goes. Say so, and texish moves the text to one side on the odd pages and to the other on the even ones:
 
@@ -76,24 +81,26 @@ Such pages have no left and right margin that stays the same. They have an \ital
 
 The word \mono{inner} or \mono{outer} is enough to tell texish that the document has two sides. To say it by itself, write \mono{twoside:on}. The package \mono{book}, which takes the place of \mono{document} when you write a book, has it on from the start. It has everything that \mono{document} has, and chapters besides. \autoref{fig:spread} shows two pages from the middle of a small book on gardening, set with the line above.
 
-\pagespread{4.9in}{spread}{fig:spread}{An opening. The outer margins are wider than the inner ones, which meet in the middle.}
+\pagespread{5in}{spread}{fig:spread}{An opening. The outer margins are wider than the inner ones, which meet in the middle.}
 
 That the outer margins should be the wider ones seems wrong until you look at the whole opening. The two inner margins lie side by side, so between them the reader sees twice three quarters of an inch, less what the binding swallows. Custom has the bottom margin larger than the top one, since a block set exactly in the middle of a page looks as if it were sliding off it. A good rule for a plain book is that the margins grow in this order: inner, top, outer, bottom.
 
 How much the binding swallows depends on the printer. A booklet that is stapled through the fold opens flat, and half an inch will do inside. A thick book with a glued spine does not, and may need an inch. The printer's instructions name a least margin for a given number of pages. Take that as a floor and add to it.
 
+A book in Hebrew or Arabic has its spine at the other side. The option \mono{binding:right} tells texish so, and a later chapter is about such books.
+
 \subsection*{The Page You Are Reading}
 
-This book is an example of these rules, and of breaking two of them. This is the line in its source, and \autoref{fig:parts} shows what it makes:
+This book is an example of these rules, and of breaking two of them. This is the command in its source, and \autoref{fig:parts} shows what it makes. The options may run on to the next line, as they do here:
 
 \begin{code}
-\geometry paper:7.5x9.25 inner:0.95in outer:1.35in top:0.8in
-  bottom:0.85in
+\geometry paper:7.5x9.25 inner:0.95in outer:1.45in
+  top:0.8in bottom:0.85in
 \end{code}
 
 \onesheet{4.2in}{parts}{fig:parts}{Two facing pages of this book, drawn to scale.}
 
-The page is wide because of the examples. A line of texish has to fit without being folded, and that wants a block about five inches across. In type of 11.5 points a line of that length holds about 85 characters, a few more than the rule allows. The first draft had narrower margins and longer lines still, and was tiring to read. The wide outer margin was the cure, and it also has room for a note. If the lines still seem long to you, count this one among the prices paid for the examples. The book departs from custom above and below. Both margins there are narrower than the inner one, and nearly alike, because a tall page can hold a listing and its result without breaking them.
+The page is wide because of the examples. A line of texish has to fit without being folded, and that wants a block about five inches across. In type of 12 points a line of that length holds about 84 characters, a few more than the rule allows. The first draft had narrower margins and longer lines still, and was tiring to read. The wide outer margin was the cure, and it also has room for a note. If the lines still seem long to you, count this one among the prices paid for the examples. The book departs from custom above and below. Both margins there are narrower than the inner one, and nearly alike, because a tall page can hold a listing and its result without breaking them.
 
 You will meet such conflicts too. When you do, let the lines have what they need first, then the binding, and let custom come last.
 
@@ -103,28 +110,30 @@ The line of small type over the text is called the \italic{running head}. It tel
 
 A head earns its place in a book that people consult. Name in it what they look for: chapter and section in a handbook, the first and last word in a dictionary. In a novel with untitled chapters the head has nothing to say, and you may leave it out. Whatever it says should be short, and smaller or lighter than the text, so that nobody reads it as the first line of the page.
 
-The two lines are called \verb|\headline| and \verb|\footline|, and you change them by saying anew what they are:
+In a \mono{book} the two lines are called \verb|\runninghead| and \verb|\footline|, and you change them by saying anew what they are:
 
 \codefile region:heads {the-page/heads.texish}
 
 \noindent With these lines, the pages of the garden book begin as in \autoref{fig:heads}.
 
-\pagespread{4.9in}{heads}{fig:heads}{The heads of an opening, with the folios in them.}
+\twotops{4.7in}{heads}{fig:heads}{The heads of two facing pages, with the folios in them.}
 
 \verb|\ifrecto| is given two things in braces and uses the first on a right-hand page and the second on a left-hand one. (A right-hand page is a \italic{recto} to printers, and a left-hand one a \italic{verso}.) Between the braces \verb|\folio| is the number of the page, and \verb|\thetitle| the title you gave with \verb|\title|. The name of the chapter comes from \verb|\the\firstmark|. If you put \verb|\the\headsubmark| in its place, you get the section. The command \verb|\hfil| is a space that takes all the room there is. One of them pushes what stands on its two sides apart, to the two margins, and one at each end puts a thing in the middle. The type is in \verb|\headlinestyle|, which works like the other styles of the next chapter.
 
-The last line empties the foot, since the folio is now in the head. That is how to be rid of either for good.
+The last line empties the foot, since the folio is now in the head. The definition of \verb|\runninghead| is not used on a page where a chapter opens, as the head would only repeat the title below it. So here such a page shows no number, which is common in printed books.
 
-A \mono{document} has a \verb|\headline| and a \verb|\footline| too, but neither \verb|\folio| nor \verb|\headlinestyle|. There the number is \verb|\the\pageno|, and you choose the type on the spot:
+A \mono{document} has no such pages, and its head is called \verb|\headline|. It is empty until you fill it:
 
 \begin{code}
-\def headline {\italic{Draft of June 3}\hfil\the\pageno}
+\def headline {\headlinestyle Draft of June 3\hfil\folio}
 \def footline {}
 \end{code}
 
+Both lines stand in the margins. The letters of the head rest on a line 18 points above the text, a quarter of an inch, and those of the foot on one 24 points below it. Two more options of \verb|\geometry| change that, as in \mono{headsep:14pt} and \mono{footskip:30pt}. Leave more white between them and the text than there is between two lines of the text, and see that enough of the margin is left outside them.
+
 \subsection*{A Page Without Them}
 
-A head or a folio is out of place on some pages: a title page, a page with one large picture, the opening of a chapter. The package \mono{book} knows about the pages it makes itself. For one of your own, put the page in a pair of braces and empty the two lines inside:
+A head or a folio is out of place on some pages: a title page, a page with one large picture, the opening of a chapter. The package \mono{book} knows about the pages it makes itself. For one of your own, put the page in a pair of braces and empty both lines inside. The name \verb|\headline| does for the head in either package:
 
 \begin{code}
 \eject
@@ -148,7 +157,11 @@ Texish starts at 1 and counts. To begin elsewhere, as when your chapter is the t
 
 Keep right-hand pages odd when you do so. Texish decides from the number which side a page is on, and so where its margins go.
 
-Books use two kinds of figures. The pages before the first chapter, with the contents and the preface, are numbered i, ii, iii, and the first chapter begins again at 1 in ordinary, \italic{arabic} figures. The reason was once a practical one: those pages were printed last, when nobody could change the numbers of the rest any more. It still helps, because you can add a page to the preface and disturb nothing. In \mono{book}, the commands \verb|\frontmatter| and \verb|\mainmatter| see to it, and Chapter 9 puts them to use. A paper or a report has no need of roman figures. Number it from 1, straight through.
+Books use two kinds of figures. The pages before the first chapter, with the contents and the preface, are numbered i, ii, iii, and the first chapter begins again at 1 in ordinary, \italic{arabic} figures. The reason was once a practical one: those pages were printed last, when nobody could change the numbers of the rest any more. It still helps, because you can add a page to the preface and disturb nothing. In \mono{book}, the commands \verb|\frontmatter| and \verb|\mainmatter| see to it, and a later chapter puts them to use. A paper or a report has no need of roman figures. Number it from 1, straight through. If somebody insists, this gives a \mono{document} roman numbers, at the foot of its pages and wherever a page is referred to:
+
+\begin{code}
+\def folionumber n {\roman{\n}}
+\end{code}
 
 \section{Columns}
 
@@ -157,15 +170,32 @@ When a page must be large and its type small, one line across it is too long, an
 \begin{example}
 \columns{2}{
 Wind in the sails and wind in the washing are the same wind. A
-sailor who wants tomorrow's weather looks at the sky in the
-west, where most of it comes from, and at the gulls, which come
-inland before a gale.
+sailor in the North Atlantic who wants tomorrow's weather looks
+at the sky in the west, where most of it comes from, and at the
+gulls, which come inland before a gale.
 }
 \end{example}
 
 The text runs down the first column and goes on at the top of the second. At the end texish makes the two as level as it can, and if a line is left over, the first has it. When there is more than a page can hold, the columns are filled to the foot, and go on in the same way on the next page. The space between them is an em, which is little. Ask for more with \mono{gap}, as in \verb|\columns gap:20pt {3}{|\dots\verb|}|.
 
-A heading inside the braces belongs to its column. One that is to stand across all of them is written outside, between the end of one set of columns and the beginning of the next. Here is the source of a newsletter. The articles are files of their own, so that you can see the plan of the page. The page itself is \autoref{fig:newsletter}.
+To end a column yourself, write \verb|\columnbreak|. It is for things that should stand side by side:
+
+\begin{example}
+\columns{2}{
+\noindent \bold{Sow in May}
+
+\noindent Runner beans, squashes, beets
+
+\columnbreak
+\noindent \bold{Pick in May}
+
+\noindent Lettuce, spinach, the first radishes
+}
+\end{example}
+
+With \verb|\columns balance:off {2}{|\dots\verb|}| the columns are not made level. Each is filled to the foot of the page before the next is begun, which suits a last page that may stay half empty.
+
+A heading inside the braces belongs to its column. One that is to stand across all of them is written outside, between the end of one set of columns and the beginning of the next. Here is the source of a newsletter. Its articles are in files of their own, so that you can see the plan of the page, which is \autoref{fig:newsletter}.
 
 \codefile region:newsletter {the-page/newsletter.texish}
 
@@ -173,9 +203,9 @@ A heading inside the braces belongs to its column. One that is to stand across a
 
 The columns above and those below need not be of the same number. What stands across, the name at the top, the rules and the larger heading, is ordinary text at the full width.
 
-Count characters here too. A column can be narrower than a page of a book, with 35 to 50 to the line, since the eye takes such a line at one glance. Below that, the spaces between the words open up, and you will see holes. Three columns on letter paper are about the limit in type of 10 points. For ordinary reading, two are better.
+Count characters here too. A column can be narrower than a page of a book, with 35 to 50 to the line, since the way back to the start of such a line is short. Below that, the spaces between the words open up, and you will see holes. Three columns on letter paper are about the limit in type of 10 points. For ordinary reading, two are better.
 
-There is one kind of book page that is always in columns, the index, whose entries are a few words long and would waste most of a full line. You need no \verb|\columns| for it. The command that prints an index, in Chapter 10, makes two by itself, and \verb|\set indexcolumns {3}| makes three.
+One kind of page is in columns in nearly every book, the index, whose entries are a few words long and would waste most of a full line. You need no \verb|\columns| for it. The command that prints an index, in a later chapter, makes two by itself, and \verb|\set indexcolumns {3}| makes three.
 
 Do not set a book in columns to save paper. A reader follows a long argument better down one column than down two, and on a screen, where a page is seen in parts, columns mean scrolling down, then up, then down again.
 
@@ -186,7 +216,7 @@ A page is full when no more lines fit, and the simplest thing would be to go on 
 \begin{itemize}
 \item It does not leave the last line of a paragraph alone at the head of a page. Such a line is called a \italic{widow}. It is often half a line, or a single word, and looks like something forgotten.
 \item It does not leave the first line of a paragraph alone at the foot. That one is called an \italic{orphan}.
-\item It does not leave a heading at the foot without at least two lines of what the heading announces.
+\item It does not leave a heading at the foot without at least two lines of the text under it, or the whole of a paragraph that has only one.
 \item It does not cut a table, a picture or a displayed formula.
 \end{itemize}
 
@@ -222,7 +252,13 @@ The second is \verb|\needspace{1in}|, to be written between two paragraphs. It e
 
 You have seen \verb|\eject|, which ends the page wherever it stands. The rest of the page stays white. Figures that are still waiting for a place are set before anything else follows. If you want to end the page and let them wait, use \verb|\newpage|.
 
-Where something must begin on a right-hand page, write \verb|\cleardoublepage|. If the next page would be a left-hand one, texish puts in an empty page, with neither head nor folio on it. The chapters of a two-sided \mono{book} do this for themselves, which is why some of the left-hand pages in this one are blank. In a short book you may find that a waste, and \verb|\geometry twoside:off| ends it, though the margins are then the same on every page.
+The other way around, \verb|\suppressfloats| keeps away from the rest of a page all the figures and tables that are written after it, and \verb|\suppressfloats[t]| keeps them only from its top. Use it where a page should open with its own words, and not with a picture that belongs to the end of the section before. You need not fear that a large figure will crowd out the text. Texish leaves at least a fifth of every page to the words, and gives a figure that wants more a page to itself.
+
+Write \verb|\cleardoublepage| where something must begin on a right-hand page. If the next page would be a left-hand one, texish puts in an empty page, with neither head nor folio on it. The chapters of a two-sided \mono{book} do this for themselves, which is why some of the left-hand pages in this one are blank. In a novel or a short book you may find that a waste. Then let the chapters open on either side:
+
+\begin{code}
+\set chapterside {any}
+\end{code}
 
 \section{Arguing with a Page}
 
@@ -233,22 +269,18 @@ Suppose that the garden book also comes in a pocket edition. You have set it, an
 
 The first thing to try is the text. Look for a paragraph on the pages before whose last line is a word or two. Take out a few words, and the paragraph is a line shorter. Authors have always done this for their printers, and the sentence is often the better for it.
 
-If the words are not yours to change, you can make a page one line longer. The setting \mono{vsize} is the height of the text on a page, which here is 4.43 inches: the height of the paper, 5.83, less the two margins. A line takes 13 points, or 0.18 of an inch. So 4.63 inches have room for one more. Put the setting in a group around the paragraph that runs over the foot of the page:
+If the words are not yours to change, you can make a page one line longer. Say so in front of the paragraph that runs over its foot, or anywhere else in the text of that page:
 
 \codefile region:longer {the-page/mended.texish}
 
-The page is cut while that paragraph is being set, so the page that ends in it gets the extra line and the next ones do not. The blank line before the closing brace ends the paragraph inside the group, and it is needed. The last page of a chapter is ended by whatever comes after it, and that is outside the group. So there you end the page yourself, before the brace:
-
-\codefile region:last {the-page/mended.texish}
-
-\noindent \autoref{fig:mended} is the result. The three lines are back where they belong, and the facing page is free for the next chapter.
+The number is that of the lines, and the command is good for one page, the one on which the next line of text is set. The first page now takes a line from the second. For the three lines at the end that is not yet enough, so there is another \verb|\enlargethispage{1}| in front of the last paragraph, for the second page. \autoref{fig:mended} is the result. The three lines are back where they belong, and the facing page is free for the next chapter.
 
 {\tworows
 \pagespread{3.6in}{mended}{fig:mended}{The same chapter on two pages, each a line longer.}}
 
-The folio of a longer page moves down with the text. Nobody will notice one line, provided that both pages of an opening have it. If one of them does and the other does not, the eye sees it at once. More than one line is noticed in any case.
+The folio stays where it was, and only the text comes a line closer to it. Nobody will notice, provided that both pages of an opening have the extra line. If one of them does and the other does not, the eye sees it at once. More than one line is noticed in any case.
 
-A page can be made a line shorter in the same way, with a smaller number. That is how to get company for a line or two that would otherwise be lonely on the last page.
+With \verb|\enlargethispage{-1}| a page is made a line shorter. That is how to get company for a line or two that would otherwise be lonely on the last page.
 
 \subsection*{Why This Is Done Last}
 
@@ -256,9 +288,9 @@ Every one of these commands is an answer to a page as it is today. Add a sentenc
 
 So write first, and let the pages fall as they will. Correct the text, have it read, correct it again. Settle the type and the margins. When you are sure that no word will change, go through the pages from the first to the last, and mend each opening before you look at the next one, since whatever you do moves all that comes after. Most of them need nothing.
 
-There is one kind of command that you can write at any time. \verb|\keeptogether|, \verb|\needspace| and \verb|\cleardoublepage| say what you want and not where the page is to end, so they remain true whatever happens to the text around them. When you have the choice, use one of those.
+Some commands you can write at any time. With \verb|\keeptogether|, \verb|\needspace| and \verb|\cleardoublepage| you say what you want and not where the page is to end, so they remain true whatever happens to the text around them. When you have the choice, use one of these.
 
-\section{Sideways, and to the Edge}\label{sec:odd}
+\section{Sideways}\label{sec:odd}
 
 A page lying on its long side is called \italic{landscape}, and one standing up is \italic{portrait}. For a whole document it is one word more:
 
@@ -268,36 +300,22 @@ A page lying on its long side is called \italic{landscape}, and one standing up 
 
 This is good for a wall calendar, a certificate, or a table that is all the document has. It is bad for text, whose lines would be more than nine inches long. If there must be text, set it in two or three columns.
 
-More often a single table in an upright book is too wide for it. The paper cannot change on the way, and texish tells you so if you try. What you can do is turn the table and leave the page as it is, as in \autoref{fig:turned}. This is the source of the table:
-
-\codefile region:turned {the-page/turned.texish}
-
-\pagespread{4.9in}{turned}{fig:turned}{A wide table, turned to fit an upright page.}
-
-\verb|\rotatebox{90}| turns what follows a quarter of the way around, against the clock. The \verb|\parbox| inside says how wide the table and its caption may be before they are turned, and that becomes the height of the thing on the page. It has to be a little less than the height of the text, since a figure that goes to the head of a page is given some space under it. The \verb|\eject| makes sure that no text is set beneath it. So write such a table where a page ends anyway, at the end of a section or a chapter.
-
-Turn every table in the book the same way, so that the reader always turns the book in the same direction. Against the clock is the custom. The head and the folio stay where they are on all the other pages, and are still read upright.
-
-\subsection*{Ink to the Edge}
-
-When a photograph or a colored ground reaches the edge of the paper, the page cannot be printed at its own size. No knife cuts to a hair, and wherever it cut a little outside, a white line would be left. So the picture is made to run over the edge, by an eighth of an inch as a rule, and the knife goes through it. The part that is cut away is called the \italic{bleed}.
-
-For a cover, texish does this if you tell it the bleed, and Chapter 9 shows how. For the pages inside, you make the paper larger by the bleed on every side, and each margin with it. A digest page with a bleed of an eighth is 5.75 by 8.75 inches:
-
-\begin{code}
-\geometry paper:5.75x8.75 inner:0.875in outer:1.125in
-  top:1.025in bottom:1.125in
-\end{code}
-
-The text then stands on the trimmed page exactly where it stood before. Some printers ask for \italic{crop marks} as well, short lines outside the corners that show where to cut. Texish has no command that draws them. Most printers of books do not want them, and work from the size of the page alone. Ask, and ask too whether the inner side should have a bleed, for many want none there. If no page of your book has ink at the edge, you can forget this section. Give the printer the trim, and be done.
+// To come here, once the engine has \landscape: a single table that is too wide for an upright book. The rows of one, a
+// year of sowing and picking, are in the-page/calendar.texish. Say that the rows are in that file, turn every such page
+// the same way, against the clock, and leave the head and the folio of the other pages upright.
+//
+// \subsection*{Ink to the Edge}
+// To come here, once the engine has bleed, trim marks and trim boxes: what bleed is, and how a page gets it. Many
+// printers want none at the spine, so ask; most printers of books want no marks. Without ink at the edge, a reader can
+// forget all this and give the printer the trim. The section is then to be named Sideways, and to the Edge.
 
 \section{Before You Print}
 
 A page on a screen is not the page. It shines, it is seen from farther away, and it is nearly always shown at some size other than its own. Three checks find most of what can be wrong.
 
-\bold{See it at its full size.} Ask the program that shows the PDF for 100 percent, and hold the paper you mean to use against the screen. Better, print a few pages. In the dialog for printing, choose \italic{actual size}, or a scale of 100 percent, and not \italic{fit to page}, which shrinks everything by a little and tells you nothing. Then cut the sheet to the trim and put it into a book of about the same size. Margins that seemed wide on the screen often look right there, and type that looked small may turn out to be large.
+\bold{See it at its full size.} Ask the program that shows the PDF for 100 percent, and hold a sheet cut to the trim against the screen. If they differ, change the percentage until they agree. Better, print a few pages. In the dialog for printing, choose \italic{actual size}, or a scale of 100 percent, and not \italic{fit to page}, which makes the page larger or smaller to suit the sheet, and tells you nothing. Then cut the sheet to the trim, measuring from the block of text, whose margins you know, and put it into a book of about the same size. Margins that seemed wide on the screen often look right there, and type that looked small may turn out to be large.
 
-\bold{See two pages side by side.} Most programs can show two at once. Look for a setting that shows the first page by itself, often called a cover page, because without it page 2 stands to the right of page 1 and every opening is wrong. An odd number must be on the right. Now turn the pages and do not read. Do the two blocks of text begin at one height, and end near it? Are the wide margins outside? Is there a page with three lines on it, or a gap, or a heading that hangs by itself in the lower half?
+\bold{See two pages side by side.} Most programs can show two at once. Look for a setting that shows the first page by itself, often called a cover page, because without it page 2 stands to the right of page 1 and every opening is wrong. An odd number must be on the right. Now turn the pages and do not read. Do the two blocks of text begin at one height, and end near it? Are the wide margins outside? Is there a page with three lines on it, or a gap, or a heading with only two lines under it at the foot?
 
 \bold{See it on paper as openings.} Texish can put two pages on one sheet for you. Add these two lines after the \verb|\geometry| of the digest page:
 
@@ -306,7 +324,7 @@ A page on a screen is not the page. It shines, it is seen from farther away, and
 \shipout{}
 \end{code}
 
-\verb|\arrange| says how pages are laid out on sheets, and \mono{nup cols:2} is two of them side by side. Two digest pages make exactly one sheet of letter paper. \verb|\shipout{}| puts an empty page without a number in front, so that page 1 comes out on the right, where it belongs. The openings in this chapter were made in much the same way. For a real booklet, to be folded in the middle and stapled, write \verb|\arrange two-up-booklet| and leave the second line out. The pages are then put on both sides of the sheets in the order in which they will be right once they are folded. Print it on both sides, and have the printer turn the sheet on its short edge.
+\verb|\arrange| says how pages are laid out on sheets, and \mono{nup cols:2} is two of them side by side. Two digest pages make exactly one sheet of letter paper. \verb|\shipout{}| puts an empty page without a number in front, so that page 1 comes out on the right, where it belongs. The openings in this chapter were made in much the same way. For a real booklet, to be folded in the middle and stapled, write \verb|\arrange two-up-booklet| and leave the second line out. The pages are then put on both sides of the sheets in the order in which they will be right once they are folded. A folded sheet has four pages. If yours do not come out even, texish puts the blank ones before the last page, which stays on the outside. Print on both sides of the paper, and in the dialog choose to flip on the short edge.
 
 Take the lines out again before you send the file to a printer, who wants single pages, in order.
 

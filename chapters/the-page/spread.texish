@@ -3,12 +3,10 @@
 \setcounter{chapter}{2}
 \set pageno {24}
 \mark{The Beds}
-\include{soil.texish}
+You cannot change what you have, but you can improve it, and the cure is the same for either fault. Dig in compost, or old manure, or leaves that have rotted for a year. In sand it holds the water back. In clay it opens a way for the water to leave. A barrowful to every couple of paces, each autumn, will do more for a bed than anything that is sold in a bottle.
+
+Do the digging when the ground is neither frozen nor sodden. If the earth sticks to your boots, go indoors and wait. Clay that is trodden on when it is wet sets like a brick, and stays so until the next winter's frost has broken it up again.
+
 \include{sowing.texish}
 \include{thinning.texish}
-\section{Water}
-Plants seldom die of one dry day, but many are weakened by a little water every evening. It wets the top inch, the roots stay there to drink it, and the first hot week finds them near the surface. Water once or twice a week instead, and so much that it goes down a hand's length. Then dig a small hole beside the row and look. It is the only way to know.
-
-Morning is the best time. The leaves dry before night, which slugs and mildew both dislike. Pour at the foot of the plant and not over it, and spread straw or grass cuttings on the damp earth afterward, to keep the sun from taking back what you have carried there.
-
-Some plants tell you when they matter most. Peas and beans want water when they flower and when the pods fill, and hardly at all before.
+\include{water.texish}
