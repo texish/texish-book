@@ -1,4 +1,5 @@
-texish: notice.texish: font for typeface 'garamond' not found (line 2, column 1):
+$ texish notice.texish
+texish: notice.texish: font for typeface 'garamond' not found 
+(line 2, column 1):
 \font garamond 11 regular
 ^
-

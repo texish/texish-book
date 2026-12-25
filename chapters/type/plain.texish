@@ -1,2 +1,2 @@
-\include{page.texish}
+\use{document}
 \include{body.texish}

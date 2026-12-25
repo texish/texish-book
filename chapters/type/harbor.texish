@@ -16,4 +16,4 @@
 }
 
 // Captions a little smaller than the text.
-\addto captionstyle {\small}
+\addto captionstyle {\fontsize{0.9em}}

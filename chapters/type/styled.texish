@@ -1,4 +1,4 @@
-\include{page.texish}
+\use{document}
 // tag::style[]
 \def sectionstyle {\font \headingfont 13 italic\color{navy}}
 \set sectionabove {18pt plus 4pt minus 2pt}

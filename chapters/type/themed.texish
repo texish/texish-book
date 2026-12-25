@@ -1,3 +1,2 @@
-\include{page.texish}
 \use{harbor}
 \include{body.texish}
