@@ -22,5 +22,6 @@
 | 2026-12-25 | Later chapters are named in words ("a later chapter") until they have labels to refer to | Claude, open |
 | 2026-12-25 | The text is EB Garamond, 12 on 15 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.45 in: lines of about 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
 | 2026-12-25 | The paper of Chapter 3 is shown as pages: the source of a page on the left, a picture of the page on the right. All pictures of pages come from sheets of 6 by 9 inches, at or near their real size | Claude |
+| 2026-12-25 | Chapter 1 has the reader break the letter on purpose and find its PDF gone, then ends with the window of `texish --view`, described without a picture. The closing list of what was learned is dropped | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
