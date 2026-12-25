@@ -42,7 +42,7 @@
   \par
   \scantokens{\examplelisting{\rawbody}}
   \addpenalty{10000}
-  \begin{framed}[\set boxrulecolor {#b0b0b0} \set boxrule {0.5pt} \set boxabove {2pt} \set boxparindent {15pt} \set boxparskip {0pt} \set boxkeep {1}]
+  \begin{framed}[\set boxrulecolor {#b0b0b0} \set boxrule {0.5pt} \set boxabove {2pt} \set parindent {15pt} \set parskip {0pt} \set boxkeep {1}]
   \scantokens{\rawbody}
   \end{framed}
 }

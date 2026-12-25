@@ -17,5 +17,8 @@
 | 2026-12-24 | The back cover is texish alone: the paragraph is set as any text is, and drawn from what `\boxparts` reads back. It is two paragraphs now, so that the space between them and the indent show; the letters fade to about a quarter as boxes, springs, sizes and badness come in | the author asked for the vertical glue and other details; the second paragraph is Claude's choice |
 | 2026-12-24 | The front cover is texish alone too, with the look it had: `\textpath` draws the letter's outline and `\textoutline` gives the points, the curvature and the measures. The script, the sketches and all generated files are gone (the git log has them). Which points get their coordinates is a list in the source, chosen by eye | the author's wish for both covers |
 | 2026-12-24 | Each cover's file is read in a group, so that the names it defines cannot reach the chapters | Claude |
+| 2026-12-25 | What would number or list itself in the book (a heading, a table of contents, a note in the margin) is shown as a file and a picture of its page. `chapters/<chapter>/pages.zsh` makes the pictures and the captured output again; they are kept in the repository | Claude |
+| 2026-12-25 | Chapter 3 is built around one paper on the daily delay of the tide, by the Ann Shore of Chapter 1, and ends with the whole of it | Claude |
+| 2026-12-25 | Later chapters are named in words ("a later chapter") until they have labels to refer to | Claude, open |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

@@ -1,0 +1,21 @@
+\use{document}
+
+\title{The Two Tides}
+\author{Ann Shore}
+\date{June 2026}
+\maketitle
+\contents
+
+\section{The Moon's Tide}
+The Moon draws the sea toward it, and the coast turns
+through the raised water.
+
+\subsection{The near side}
+Here the water is closer to the Moon than the Earth is as
+a whole, and is pulled ahead of it.
+
+\subsection{The far side}
+Here the water is farther away, and is left behind.
+
+\section{The Sun's Tide}
+The Sun does the same, a little less than half as strongly.
