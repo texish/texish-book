@@ -17,8 +17,14 @@
 | 2026-12-24 | The back cover is texish alone: the paragraph is set as any text is, and drawn from what `\boxparts` reads back. It is two paragraphs now, so that the space between them and the indent show; the letters fade to about a quarter as boxes, springs, sizes and badness come in | the author asked for the vertical glue and other details; the second paragraph is Claude's choice |
 | 2026-12-24 | The front cover is texish alone too, with the look it had: `\textpath` draws the letter's outline and `\textoutline` gives the points, the curvature and the measures. The script, the sketches and all generated files are gone (the git log has them). Which points get their coordinates is a list in the source, chosen by eye | the author's wish for both covers |
 | 2026-12-24 | Each cover's file is read in a group, so that the names it defines cannot reach the chapters | Claude |
-| 2026-12-25 | Chapter 8: headings are shown on small pages of their own, set from sources in `chapters/type/` by `tools/pages.zsh` and kept as pictures, since a `\section` in an `example` would enter the book's own numbering and contents | Claude |
-| 2026-12-25 | Chapter 8: Playfair Display (Open Font License, its text beside it) is in the repository as the example of a face that does not come with texish | Claude |
+| 2026-12-25 | What would number or list itself in the book (a heading, a table of contents, a note in the margin) is shown as a file and a picture of its page. `chapters/<chapter>/pages.zsh` makes the pictures and the captured output again; they are kept in the repository | Claude |
+| 2026-12-25 | Chapter 3 is built around one paper on the daily delay of the tide, by the Ann Shore of Chapter 1, and ends with the whole of it | Claude |
+| 2026-12-25 | Later chapters are named in words ("a later chapter") until they have labels to refer to | Claude, open |
+| 2026-12-25 | The text is EB Garamond, 12 on 15 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.45 in: lines of about 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
+| 2026-12-25 | The paper of Chapter 3 is shown as pages: the source of a page on the left, a picture of the page on the right. All pictures of pages come from sheets of 6 by 9 inches, at or near their real size | Claude |
+| 2026-12-25 | Chapter 1 has the reader break the letter on purpose and find its PDF gone, then ends with the window of `texish --view`, described without a picture. The closing list of what was learned is dropped | Claude |
+| 2026-12-25 | Chapter 8: the pictures of its pages keep their colors, since the text speaks of them | Claude |
+| 2026-12-25 | Chapter 8: Playfair Display, regular, italic and bold (Open Font License, its text beside them), is in the repository as the example of a face that does not come with texish | Claude |
 | 2026-12-25 | Chapter 8: `\whenused` is left to Chapter 15; the theme shown styles only what `document` has | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

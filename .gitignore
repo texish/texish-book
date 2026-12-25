@@ -1,4 +1,4 @@
-.engine/
+.engine
 *.pdf
 *.png
 .DS_Store

@@ -1,0 +1,330 @@
+\chapter{The Parts of a Paper}\label{ch:parts}
+
+A paper is more than its paragraphs. It has a title, and headings to find your way by. It lists things, quotes people, adds notes at the foot of the page, and says ``see Section 4'' and is right. This chapter is about those parts, all of which come with the package \mono{document}.
+
+They are taken in roughly the order a reader meets them, each with some advice on when to use it. At the end stands a whole paper in which they work together.
+
+\section{The Top of the First Page}
+
+A paper opens by saying what it is, who wrote it and when. You note these with \verb|\title|, \verb|\author| and \verb|\date|, and \verb|\maketitle| sets them:
+
+\begin{code}
+\title{Why the Tide Is Late}
+\author{Ann Shore}
+\date{June 2026}
+\maketitle
+\end{code}
+
+There is a \verb|\subtitle| as well, set smaller. Leave out what you do not need. A long title is broken into several lines, each of them centered. The title and the author are also written into the PDF itself, where a reader's software looks for them.
+
+If there are two authors, name both in that command, joined by \italic{and}.
+
+Many papers then give an \italic{abstract}, a paragraph for those who will read no further. It is an environment, and comes straight after the title:
+
+\begin{example}
+\begin{abstract}
+High water comes about fifty minutes later each day. This note
+explains the delay by the motion of the Moon.
+\end{abstract}
+\end{example}
+
+The abstract has a heading of its own, a smaller type and wider margins, so that nobody takes it for the beginning of the text. A paper of two or three pages for your colleagues can do without one. A paper for a journal cannot, and the journal will say how long it may be.
+
+\section{Sections}\label{sec:sections}
+
+A heading is made with \verb|\section| and its title in braces, and what follows belongs to it until the next heading. There are two smaller sizes, \verb|\subsection| and \verb|\subsubsection|. This is a whole file:
+
+\codefile{parts-of-a-paper/sections.texish}
+
+On the page the subsections are numbered within their section, and begin again at 1 in the next. The first paragraph under a heading is not indented. An indent tells the reader that a new paragraph begins, and under a heading nobody needs telling.
+
+The last heading has no number, because of the star in \verb|\section*|. All three sizes have such a form. It suits the thanks at the end, or a preface: things that stand beside the argument and are no step in it. A heading with a star is also left out of the table of contents.
+
+Here is the top of that page, set on a small sheet:
+
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.2in]{chapters/parts-of-a-paper/sections.png}}}
+\medskip
+
+You will not find a heading alone at the foot of a page. Texish keeps it with the first lines of its text, and moves both to the next page if there is no room.
+
+Under the three sizes are two headings that do not have a line to themselves. \verb|\paragraph| sets its title in bold at the start of the paragraph it introduces, and \verb|\subparagraph| does the same with an indent:
+
+\begin{example}
+\paragraph{Springs.} The highest tides come soon after the new
+and the full moon.
+
+\paragraph{Neaps.} The smallest come soon after the quarters.
+\end{example}
+
+These have no numbers, and the period after the title is yours to type. Use them where a run of short passages each needs a name, but not a place in the structure.
+
+How many headings should a paper have? Fewer than you are tempted to give it. A heading interrupts, and it earns its place when a reader might come looking for what is under it. If every second paragraph has one, the page turns into a list. Two sizes are enough for most papers, and a section with only one subsection does not need it: there is no second one to tell it from. Keep the titles short, too, since the same words are printed again in the contents.
+
+The look of the headings, their type, their color and the space around them, can all be changed, in one place for the whole paper. A later chapter shows how. Until then, leave single headings as they are: one that is dressed up by hand has to be matched by all the others.
+
+\section{Lists}
+
+A list has three forms. The first, \mono{itemize}, marks each entry with a bullet, and is for things in no particular order. The second, \mono{enumerate}, numbers them, and is for steps, or for entries that you will refer to by number:
+
+\begin{example}
+To read the tide from a gauge:
+\begin{enumerate}
+\item wait for a lull between two waves;
+\item read the staff at the water's edge;
+\item write down the height \italic{and} the time.
+\end{enumerate}
+\end{example}
+
+A list shows that its entries are alike, so make them alike: all sentences or all phrases, all beginning with a verb or none. Phrases that finish the sentence above them take a small letter and a semicolon, as in this example. Full sentences take a capital and a period. And ask first whether it is a list at all. Reasons that lean on one another are better in a paragraph, where there are words such as \italic{because} and \italic{although} to say how.
+
+The third form, \mono{description}, is for words and what they mean. Each entry begins with its word in square brackets after \verb|\item|:
+
+\begin{example}
+\begin{description}
+\item[Flood] The time when the water is rising.
+\item[Ebb] The time when it is falling, which at the mouth of
+  a river usually lasts longer than the flood.
+\item[Slack water] The short while in between, when there is
+  hardly any current. It need not fall at high or low water.
+\end{description}
+\end{example}
+
+The lines that run on are set in from the margin, so that an eye going down the page meets nothing but the words being explained.
+
+An entry may hold another list. The inner one is set in further, and marked differently:
+
+\begin{example}
+\begin{enumerate}
+\item Before you leave:
+  \begin{enumerate}
+  \item look up the time of low water;
+  \item tell someone where you are going.
+  \end{enumerate}
+\item On the sand, keep the shore in sight.
+\end{enumerate}
+\end{example}
+
+The spaces at the start of those lines are only there to help whoever edits the file. Texish pays no attention to them.
+
+Numbered lists count 1, 2, 3 at the first level, then (a), (b), (c), then i, ii, iii, then A, B, C. Bullets change with depth too. Four levels have marks of their own, but a list that goes deeper than two is hard to follow, and usually wants to be two lists, or a few paragraphs.
+
+\section{Quotations and Verse}\label{sec:quotations}
+
+A few words from someone else go in the running text, in quotation marks. When there are more than two or three lines, set them apart with \mono{quote}:
+
+\begin{example}
+Thoreau, who had a pond and no tides, thought of time as
+water:
+\begin{quote}
+Time is but the stream I go a-fishing in. I drink at it; but
+while I drink I see the sandy bottom and detect how shallow
+it is.
+\end{quote}
+He wrote it at the end of a chapter on where to live.
+\end{example}
+
+The quotation is set in from both margins and in slightly smaller type. That is how the reader knows it is one, so it takes no quotation marks. A second environment, \mono{quotation}, does the same with wider margins. It suits long passages, which are then easier to tell from your own text. Choose one of the two for a paper and keep to it.
+
+Look at the last line of the example. It is not indented, since it goes on with the paragraph that the quotation interrupted. You decide that in the file. If the text follows \verb|\end{quote}| directly, the paragraph continues. If you leave a blank line, a new paragraph begins, with its indent:
+
+\begin{example}
+Thoreau's advice was short:
+\begin{quote}
+Simplify, simplify.
+\end{quote}
+
+Some readers have asked whether he needed the second word.
+\end{example}
+
+The same is true after a list. It is a small thing, and often wrong in print, because the blank line was put there to make the file look tidy.
+
+Verse is different from prose in one respect: its lines end where the poet ended them. In texish a line that must end is a paragraph, so leave a blank line after each. Paragraphs are indented, though, and lines of verse should not be. \verb|\set parindent {0}| takes the indent away, and because it is written inside the environment, it lasts only to the end of the quotation:
+
+\begin{example}
+In \italic{Julius Caesar}, Brutus wants to march at once:
+\begin{quote}
+\set parindent {0}
+There is a tide in the affairs of men,
+
+Which, taken at the flood, leads on to fortune;
+
+Omitted, all the voyage of their life
+
+Is bound in shallows and in miseries.
+\end{quote}
+\end{example}
+
+Between two stanzas write \verb|\medskip|, which leaves a space of half a line.
+
+\section{Notes at the Foot and in the Margin}
+
+A footnote is written where its mark is to stand, in the middle of the sentence if need be:
+
+\begin{example}
+Pliny knew that the Moon governs the tides,\footnote{He says
+so in the second book of his \italic{Natural History},
+dedicated in the year 77.} and gave the Sun a share in it.
+\end{example}
+
+The note is at the foot of this page, in its proper place, and not in the frame with the rest of the example. Texish numbers the notes, and puts each on the page where its mark falls. If a new line on page one pushes the mark to page two, the note goes with it.
+
+Write \verb|\footnote| directly after the word or the comma, with no space before it, or the mark will stand off by itself. In English the mark goes after a comma or a period, but before a dash. A mark of your own goes in square brackets: \verb|\footnote[*]{…}| sets an asterisk, and the numbering of the other notes takes no account of it. An asterisk is useful in a title or beside an author's name, where a small 1 looks like part of the word.
+
+A footnote is for what most readers can do without: a source, an exception, a word of explanation for someone from another field. If they need it, it belongs in the text. If nobody needs it, leave it out.
+
+A note in the margin is quicker to read than one at the foot, since the eye need not travel. It is written in the same way, with \verb|\marginpar|:
+
+\codefile{parts-of-a-paper/margin.texish}
+
+On the page it looks like this:
+
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.9in]{chapters/parts-of-a-paper/margin.png}}}
+\medskip
+
+The note begins beside the line it was written in, and takes no room from the text, whose lines and pages are the same with it as without it. It has no number, and so no way to say which word it means. Keep it to a few words, as there is not much margin to write in, and do not put two of them close together, or the second may be printed over the end of the first. Margin notes are good for a date, a keyword, or a question to a colleague who is reading a draft.
+
+\section{Names in Place of Numbers}\label{sec:labels}
+
+Sooner or later a paper mentions itself: ``as Section 4 shows,'' ``see the table on page 12.'' If you type the 4 and the 12, they are right on the day you type them. Then you put a new section in front, and texish gives every later section its new number, but it cannot know that the 4 in your sentence was one of them.
+
+So give the place a name, and let texish fill in the number. A name is given with \verb|\label|, directly after the heading:
+
+\begin{code}
+\section{Names in Place of Numbers}\label{sec:labels}
+\end{code}
+
+That is in fact the heading of the section you are reading. Now any part of this book can refer to it:
+
+\begin{example}
+Labels are explained in Section~\ref{sec:labels}, which begins
+on page~\pageref{sec:labels}.
+\end{example}
+
+\verb|\ref| prints the number, and \verb|\pageref| the page. The tilde is a space at which no line may end, so that the word and its number stay together. Two more commands save some typing and say a little more:
+
+\begin{example}
+See \autoref{sec:labels}. Verse has its place in the section
+called ``\nameref{sec:quotations}.''
+\end{example}
+
+\verb|\autoref| supplies the word as well as the number: \italic{Section} here, and \italic{Subsection}, \italic{Chapter}, \italic{Figure} or \italic{Table} where the label belongs to one of those. The space inside it never breaks, so it needs no tilde. \verb|\nameref| prints the title, exactly as it stands in the heading. Change the title, and the reference changes.
+
+The name is yours to choose, and the reader never sees it. Name a place for what it is about and not for where it is: \mono{sec:delay} will still be true when \mono{sec:three} has become the fifth. The \mono{sec:} in front is only a habit, but a good one. With \mono{fig:} for figures and \mono{tab:} for tables, a name says what it leads to.
+
+A label belongs to the nearest numbered thing before it: a heading, the caption of a figure or a table, or a numbered formula. The entries of a list are not among these. A label written in one belongs to the section around the list, so refer to an entry in words, as ``the third step.'' A heading with a star has no number to give, but \verb|\nameref| and \verb|\pageref| work with it as with any other. \verb|\ref| and \verb|\autoref| print nothing for it, and leave a hole in the sentence.
+
+If you refer to a name that is nowhere in the document, you get two question marks:
+
+\begin{example}
+The harbors of Brittany are in \autoref{sec:britanny}.
+\end{example}
+
+Here it is a misspelling, but it may also be a section that you have not written yet, or one that you took out. Search the finished paper for \mono{??} before you let it go. The opposite mistake is one name given to two places. Then texish warns you that the label is defined more than once, and every reference to it leads to the last of them.
+
+Write with labels from the first day. In a paper of three sections the numbers are easy to keep in your head, and labels look like more trouble than they are worth. But sections get moved, and then every number typed by hand has to be found and checked. A label costs a few letters at the time of writing. It also gives something to those who read on a screen: in the PDF every reference is a link to the place it names.
+
+\section{The Table of Contents}\label{sec:contents}
+
+With the headings in place, a table of contents is one word, \verb|\contents|, put where the table is to stand. Here is the file from Section~\ref{sec:sections} again, with a title and a table of contents before its first heading:
+
+\codefile lines:1-7 {parts-of-a-paper/contents.texish}
+
+The headings and their text follow as they were. The page now begins so:
+
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.2in]{chapters/parts-of-a-paper/contents.png}}}
+\medskip
+
+Every numbered heading is listed, down to the third size, with the page it is on. The thanks at the end have no number and are left out. In the PDF each line is a link. A paper of a few pages needs no such table, because the reader can turn the pages faster than read it. From ten pages or so it begins to be useful, and in a report that people consult and do not read through, it is the most used page of all.
+
+There is something odd about that table. It stands before the sections it lists, so when texish sets it, the headings have not been read yet and their pages are not known. The same goes for ``see page 12'' in a paragraph on page 2.
+
+Texish deals with this by setting the document more than once. The first time through, it does not know the numbers, and notes where each heading and each label comes to stand. The second time it fills in what it noted. That can move things: a table of contents that was empty now takes up half a page, and pushes a section onto the next. So texish compares, and if anything has moved it sets the document again, until all the numbers agree with the pages.
+
+You see none of this, except that a long paper with a table of contents takes longer to set than its number of pages would suggest. There is also a rare warning. Texish stops after the fourth time, and if the numbers are still moving then, it warns you that the \italic{cross-references}, the numbers that point to other places, had not settled, and that a number in the text may be wrong. That takes a document in which a page number, once printed, moves the very thing it refers to. If you should meet with it, reword a line near the place, and it will most likely settle.
+
+\section{Appendices and Long Papers}\label{sec:long}
+
+An \italic{appendix} holds what supports a paper but would hold up its reader: the full table of readings, a long calculation, the questions that were asked. Write \verb|\appendix| once, after the last ordinary section. It prints nothing. From there on, \verb|\section| counts with letters:
+
+\begin{code}
+\section{What Is Left Out}
+
+\appendix
+\section{The Sum}\label{app:sum}
+\section{The Readings}\label{app:readings}
+\end{code}
+
+These two are A and B, and their subsections A.1, A.2 and so on. They are listed that way in the contents as well. For \verb|\autoref| they are still sections, and it would print ``Section A.'' To call one an appendix, write the word yourself, with a tilde: \verb|Appendix~\ref{app:sum}|.
+
+When you spend more time looking for a paragraph than mending it, the file has grown too long. Put each section in a file of its own, and let one short file call them in:
+
+\begin{code}
+\use{document}
+
+\title{The Tides of the North Coast}
+\author{Ann Shore}
+\maketitle
+\contents
+
+\include{parts/moon.texish}
+\include{parts/coast.texish}
+\include{parts/readings.texish}
+\end{code}
+
+\verb|\include| reads the other file as if its text stood in that place. The numbers go on from one file to the next, and a label in one can be referred to in any other. The parts do not begin with \verb|\use{document}|, since the main file has seen to it. The path starts from the folder of the main file, and the name is written in full, with its \mono{.texish}.
+
+You always give texish the main file. If there is a mistake in one of the parts, the message names that part, and the line in it:
+
+\verbatimfile{parts-of-a-paper/part.out}
+
+While you work on one section, you may not want to wait for the others. Two slashes make texish ignore the rest of a line, so you can put a file aside for a while:
+
+\begin{code}
+// \include{parts/moon.texish}
+\include{parts/coast.texish}
+// \include{parts/readings.texish}
+\end{code}
+
+What refers to the missing parts will show question marks, and the sections will have other numbers. Both are put right as soon as the slashes are gone.
+
+This book is in parts too. Its main file is some twenty lines long, and each chapter is a file.
+
+A web address has two slashes in it as well. Write it as \verb|\url{https://…}|, in the text and in notes, or the rest of its line is lost.
+
+\section{A Whole Paper}
+
+Here is a complete paper, \mono{late-tide.texish}. Everything in it has been in this chapter, except for one formula, which has two signs that are new, \verb|\times| and \verb|\approx|. It is set on a sheet of six inches by nine, so that its pages can be shown here. The option \mono{-p} says what paper to use:
+
+\verbatimfile{parts-of-a-paper/late-tide.out}
+
+The source of each page stands before the page.
+
+\eject
+\codefile lines:1-44 {parts-of-a-paper/late-tide.texish}
+
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.85in]{chapters/parts-of-a-paper/late-tide-1.png}}}
+\medskip
+
+\codefile lines:46-80 {parts-of-a-paper/late-tide.texish}
+
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.85in]{chapters/parts-of-a-paper/late-tide-2.png}}}
+\medskip
+
+Go through the source with the pages beside it, and see how little of it says anything about looks. There is no size in it, no typeface, and no space except the one setting for the verse. It says that this is a title, that these are steps, that this belongs in a note. How such things should look was decided once, in the package, and can be decided differently later without touching a word of the paper. That is worth holding on to when you are tempted to put something in bold because it is important. Ask what it \italic{is}, and there is often a part of the paper made for it.
+
+Then try the paper out. Put a new section in front of the first:
+
+\codefile lines:14-16 {parts-of-a-paper/late-tide-again.texish}
+
+Set it again, and the numbers follow, in the headings and in the text:
+
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.2in]{chapters/parts-of-a-paper/late-tide-again.png}}}
+\medskip
+
+What this paper does not have is anything to look at. Most papers about tides would have a table of heights by now, and a curve. Neither can be broken over two pages, so they cannot always stand exactly where they are mentioned, and that makes them a subject of their own. The next chapter is about them.

@@ -22,6 +22,12 @@ Someone who writes and wants good pages. They know how to use an editor and a te
 - Prefer the way that will stay: `\set name {value}`, `\def …style {…}`. Avoid `\calc`, `\if` with prefix conditions and anything of Part III; their forms are changing.
 - What texish gets wrong, or makes awkward, is written in the report and in `notes/findings.md` with the shortest input, and never worked around in the text. Friction counts: if a thing is hard to explain, say so.
 
+## The page
+
+- The text is EB Garamond, 12 on 15 points, in lines 5.1 inches wide. A line of a listing or of output has room for about 62 characters: break the source where a person would, and fold what a program prints.
+- The outer margin is wide. A margin note may stand there where it helps, seldom.
+- Two or three examples to a page are enough. An example is kept whole, so a long one leaves a gap at the foot of the page before it: prefer short ones.
+
 ## The work
 
 1. A worktree `~/dev/texish/texish-book-<slug>` on a branch `<slug>`; link `.engine` in it to the one in `~/dev/texish/texish-book`. Add the chapter's `\include` to `main.texish` in its place.
