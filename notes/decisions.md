@@ -34,5 +34,10 @@
 | 2026-12-25 | Chapter 8: the pictures of its pages keep their colors, since the text speaks of them | Claude |
 | 2026-12-25 | Chapter 8: Playfair Display, regular, italic and bold (Open Font License, its text beside them), is in the repository as the example of a face that does not come with texish | Claude |
 | 2026-12-25 | Chapter 8: `\whenused` is left to Chapter 15; the theme shown styles only what `document` has | Claude |
+| 2026-12-25 | Chapter 9 carries one invented book through, *The Shadow and the Hour* by Ines Marlow, on sundials, whose facts are real. All of it is in `chapters/front-to-back/sundials/`, and the pages shown are its own pages | Claude |
+| 2026-12-25 | Chapter 9: `chapters/front-to-back/pages.zsh` takes the pictures from the pages of that book; `tools/pages.zsh`, shared with Chapter 8, makes those that are a file of one page (the covers) | Claude |
+| 2026-12-25 | Chapter 9: the covers of the sundial book are in its main file, and are shown from there. How a cover is made for a printer (bleed, trim, one sheet) waits for the engine; two comments in the source of the chapter mark where that and formatted titles go | Claude |
+| 2026-12-25 | Chapter 9 teaches `\at` and one `\circle` for the cover, with places in points and no `\calc`; all other drawing is left to Chapter 14 | Claude |
+| 2026-12-25 | Chapter 9 shows its own checklist and describes this book's `render.zsh` in words, since no knowledge of a shell is assumed | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

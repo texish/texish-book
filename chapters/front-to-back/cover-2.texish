@@ -1,0 +1,10 @@
+\include{sundials/look.texish}
+\frontcover[#1f3a4d]{\at anchor:west {32 220}
+  {\font cinzel 27 regular \color{white}{The Shadow}}
+\at anchor:west {32 188}
+  {\font cinzel 27 regular \color{white}{and the Hour}}
+\at anchor:west {32 156}
+  {\font ebgaramond 13 italic \color{white}{\thesubtitle}}
+\at anchor:west {32 40}
+  {\font ebgaramond 12 regular \color{white}{\theauthor}}
+}
