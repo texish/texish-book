@@ -1,6 +1,7 @@
 // The book's settings, read before anything is set. The design is a first one; notes/decisions.md says what is settled.
 \use{book}
 \use{box}
+\use{float}
 
 // A 7.5 × 9.25 in trim, a common size for books on programming.
 \geometry paper:7.5x9.25 inner:0.875in outer:0.75in top:0.75in bottom:0.75in
@@ -45,6 +46,14 @@
   \begin{framed}[\set boxrulecolor {#b0b0b0} \set boxrule {0.5pt} \set boxabove {2pt} \set boxparindent {15pt} \set boxparskip {0pt} \set boxkeep {1}]
   \scantokens{\rawbody}
   \end{framed}
+}
+
+// The same, but what the text sets is part of the page itself, with no frame: for a figure or a table with a caption,
+// which is then a real one of this book, and goes where it would go.
+\newrawenvironment placed {
+  \par
+  \scantokens{\examplelisting{\rawbody}}
+  \scantokens{\rawbody}
 }
 
 \title{The Texish Book}
