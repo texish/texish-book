@@ -1,4 +1,4 @@
+$ texish letter.texish
 texish: letter.texish: Unknown command: \itallic (line 3, column 11):
 This is a \itallic{whole} document.
           ^
-
