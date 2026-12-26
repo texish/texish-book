@@ -21,6 +21,7 @@ With checkouts of `texish` beside this one, and [avin](https://github.com/avin-l
 tools/engine.zsh                   # builds the engine; see its head for where the fonts come from
 tools/render.zsh                   # main.pdf
 tools/render.zsh first-document    # one chapter
+tools/cover.zsh                    # cover.pdf, one sheet for the printer, after main.pdf
 ```
 
 A warning from the engine makes `render.zsh` fail.

@@ -45,13 +45,12 @@
 | 2026-12-25 | Chapter 7: pages are pictures, made from sources in `chapters/the-page/` by its `pages.zsh`. Facing pages are one sheet, set with `\arrange nup cols:2`, and one text on a kitchen garden serves for most of them, so that only the page changes from picture to picture. Where the lines or the heads matter, only the tops of two pages are shown, one over the other, large enough to read | Claude |
 | 2026-12-25 | Chapter 7: its pictures are numbered figures, unlike the small pages of Chapter 8. They are large, and as floats they leave no gaps at the foot of a page | Claude |
 | 2026-12-25 | Chapter 7: the measure recommended is 45 to 75 characters, 80 at most. Counted in the PDF, this book's own lines have about 84, not the 80 noted above, and the chapter says so | Claude; the measure of the book is open |
-| 2026-12-25 | Chapter 7: turned tables and bleed by hand are out, until the engine has `\landscape` and bleed. Comments in the section "Sideways" and under "Paper and Trim" mark the places | Claude |
 | 2026-12-25 | Chapter 8: the pictures of its pages keep their colors, since the text speaks of them | Claude |
 | 2026-12-25 | Chapter 8: Playfair Display, regular, italic and bold (Open Font License, its text beside them), is in the repository as the example of a face that does not come with texish | Claude |
 | 2026-12-25 | Chapter 8: `\whenused` is left to Chapter 15; the theme shown styles only what `document` has | Claude |
 | 2026-12-25 | Chapter 9 carries one invented book through, *The Shadow and the Hour* by Ines Marlow, on sundials, whose facts are real. All of it is in `chapters/front-to-back/sundials/`, and the pages shown are its own pages | Claude |
 | 2026-12-25 | Chapter 9: `chapters/front-to-back/pages.zsh` takes the pictures from the pages of that book; `tools/pages.zsh`, shared with Chapter 8, makes those that are a file of one page (the covers) | Claude |
-| 2026-12-25 | Chapter 9: the covers of the sundial book are in its main file, and are shown from there. How a cover is made for a printer (bleed, trim, one sheet) waits for the engine; two comments in the source of the chapter mark where that and formatted titles go | Claude |
+| 2026-12-25 | Chapter 9: the covers of the sundial book are in its main file, and are shown from there. A comment in the source of the chapter marks where formatted titles go | Claude |
 | 2026-12-25 | Chapter 9 teaches `\at` and one `\circle` for the cover, with places in points and no `\calc`; all other drawing is left to Chapter 14 | Claude |
 | 2026-12-25 | Chapter 9 shows its own checklist and describes this book's `render.zsh` in words, since no knowledge of a shell is assumed | Claude |
 | 2026-12-25 | The Gulf is called the Gulf of America, as United States federal maps have named it since 2025 | author |
@@ -73,5 +72,9 @@
 | 2026-12-26 | Chapter 3 shows a reference to a missing label as a file, `harbors.texish`, and the warning, so that the book itself sets without one. Of what texish printed, the last two lines are left out | Claude |
 | 2026-12-26 | Chapter 3: Section 3.9 must begin on a right-hand page, so that the source of the paper is on the left and its page on the right. The passages before it are kept short for that; look at it after any change to the chapter | Claude |
 | 2026-12-26 | The `\medskip`s around `center` are gone, as it has space of its own. Those around a `\centerline` stay, as it has none | Claude |
+| 2026-12-26 | Chapter 4 shows a `longtable` as two small pages, like those of its floats: the 21 moons found from 1610 to 1899, in `chapters/tables-and-figures/moons.texish`. The four marks for heads and feet have one sentence | Claude |
+| 2026-12-26 | Chapter 7: the section "Sideways, and to the Edge" has a table on its side, as an opening of the garden book, and the bleed, shown on a cover of that book as the sheet, the page cut from it, and a page without a bleed that was cut a sixteenth of an inch off | Claude |
+| 2026-12-26 | Chapter 9: the cover of the sundial book on one sheet is `sundials/cover.texish`, which uses the two drawings of the main file. The width of its spine is given, and the sum from the pages is one sentence | Claude |
+| 2026-12-26 | The cover of this book for a printer is `covers/sheet.texish`, set by `tools/cover.zsh` with the number of pages of `main.pdf`. The paper is taken to be white, 0.002252 inch to a page (KDP's figure). The room for the bar code is only on this sheet; the covers in the book look as they did | Claude, the paper is open |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

@@ -278,10 +278,19 @@ Covers in the main file are for readers on a screen. A printer prints the cover 
 
 How wide the spine is depends on the number of pages and on the paper, and the printer will tell you or give you a sum to do. Suppose the sundial book had grown to 120 pages, on a paper of which each page adds 0.0025 inch. Its spine is then 0.3 inch wide.
 
-// To come here, when the engine has them: the bleed and what it is for, the trim marks and the trim box, and the cover
-// in one sheet (back, spine, front), with its source and a picture of the sheet.
+Texish puts the three together. The file \mono{cover.texish}, beside the main file, uses the two drawings you have, and adds a spine:
 
-Keep words a quarter of an inch inside the lines where the sheet is cut, for no blade cuts twice in exactly the same place. The spine has no such room. Leave a sixteenth of an inch on each side of its title, which in English reads from the top down, and ask whether your book is thick enough to have one. Leave a corner of the back cover empty, too, for the bar code. Many printers add that themselves.
+\codefile{front-to-back/sundials/cover.texish}
+
+\noindent The second line asks for the bleed and the marks that \autoref{ch:page} told you about, and this is the sheet:
+
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.9in]{chapters/front-to-back/cover-sheet.png}}}
+\medskip
+
+The dashed marks show where the sheet is folded. The spine is drawn as if it lay on its side, so it is 504 points long and 21.6 high, and \mono{252 10.8} is its middle. \verb|\barcodearea{}| keeps a white field of 2 by 1.2 inches for the bar code, where printers expect it. If you know the thickness of a page, texish does the sum for you: in place of \mono{spine:0.3in} write \mono{pages:120 pagethickness:0.0025in}.
+
+Keep words a quarter of an inch inside the lines where the sheet is cut, for no blade cuts twice in exactly the same place. The spine has no such room. Leave a sixteenth of an inch on each side of its title, which in English reads from the top down, and ask whether your book is thick enough to have one. Ask, too, whether they print the bar code in its field themselves, as many do.
 
 \section{One Chapter at a Time}\label{sec:alone}
 
