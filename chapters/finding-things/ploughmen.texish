@@ -6,16 +6,16 @@
 
 // tag::hearing[]
 \section{Worms and Music}
-Charles Darwin tried whether worms can
-hear.\index{worms!hearing of} They took no notice of a
-whistle, nor of the deepest notes of a bassoon, and lay still
-beside a piano\index{piano} that was played as loudly as
-possible \cite[26]{darwin1881}. But when their pots stood on
+Charles Darwin\index{Darwin, Charles!experiments of} tried
+whether worms can hear.\index{worms!hearing of} They took no
+notice of a whistle, nor of the deepest notes of a bassoon, and
+lay still beside a piano\index{piano} that was played as loudly
+as possible \cite[26]{darwin1881}. But when their pots stood on
 the piano and a single note was struck, they fled into their
-burrows \cite[27]{darwin1881}. They had felt
-it.\index{vibration, sense of}
+burrows \cite[27]{darwin1881}.\index{burrows!flight into} They
+had felt it.\index{vibration, sense of}
+\index{deafness|see{worms, hearing of}}
 // end::hearing[]
-\index{Darwin, Charles!experiments of}\index{burrows!flight into}\index{deafness|see{worms, hearing of}}
 
 \newpage
 \section{Paper Triangles}
@@ -30,8 +30,9 @@ concluded, not a matter of chance.\index{worms!intelligence of}
 \section{The Work Done}
 Cinders strewn on a meadow lay some inches under
 the turf a few years later, for the worms had covered them with their
-castings \cite{darwin1840}.\index{castings}\index{worms!work of|(} So
-all the vegetable mould\index{mould|bold}\index{soil|seealso{mould}}\index{soil}
+castings \cite{darwin1840}, the earth that they swallow and leave
+above ground.\index{castings|bold}\index{worms!work of|(} So
+all the vegetable mould\index{mould}\index{soil|seealso{mould}}
 of the country, Darwin thought, has passed through worms many times
 over.
 
@@ -47,7 +48,8 @@ What the critics thought is described by
 \citet{graff1983}.\index{Darwin, Charles!critics of}
 In an orchard, \citet{vanrhee1977}\index{Rhee, J. A. van}\index{van Rhee|see{Rhee, J. A. van}}
 studied what worms do for the trees.\index{worms!in orchards}\index{worms!work of|)} The
-castings\index{castings} are the part that a gardener sees.\index{soil}
+castings\index{castings} are the part that a gardener sees, a soil
+as fine as if it had been sifted.\index{soil}
 
 \printbibliography
 \newpage

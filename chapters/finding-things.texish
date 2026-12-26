@@ -18,9 +18,9 @@ Darwin wrote that worms are deaf. If you repeat it, a careful reader wants to kn
 
 You write the descriptions once, in a file of their own, whose name ends in \mono{.bib}. This is the first of them in \mono{worms.bib}:
 
-\codefile lines:1-9 {finding-things/worms.bib}
+\codefile lines:1-10 {finding-things/worms.bib}
 
-An entry says first what kind of work it is, after an \mono{@}. Then comes a \italic{key}, the name by which you will call it. An author and a year make a good key. The rest are fields, each a name, an equals sign, a value in braces and a comma. The spaces that line them up are only for the eye.
+An entry says first what kind of work it is, after an \mono{@}. Then comes a \italic{key}, the name by which you will call it. An author and a year make a good key. The rest are \italic{fields}, each a name, an equals sign, a value in braces and a comma. The spaces that line them up are only for the eye. The \mono{shorttitle} is for notes, which come in \autoref{sec:schemes}.
 
 Authors are written with the last name first, so that there is no doubt about which name to sort by. Between each author and the next stands the word \mono{and}, however many there are, never a comma or an ampersand. If the author is a body and not a person, the name takes a second pair of braces, or it will be read as that of someone whose last name is Organization:
 
@@ -37,19 +37,19 @@ What an entry needs is what a stranger needs to find the work:
 \item[A page on the Web] is an \mono{@online}, with \mono{author} or \mono{editor}, \mono{title}, \mono{year} and \mono{url}, and in \mono{urldate} the day you read it.
 \end{description}
 
-A thesis, a report and a letter are kinds too, \mono{@thesis}, \mono{@report} and \mono{@letter}. Many articles, and some books, have a \mono{doi}, a number that leads to the publisher's page even when the publisher moves it. Give it if there is one:
+A thesis, a report and a letter are kinds too, \mono{@thesis}, \mono{@report} and \mono{@letter}. There is a field \mono{translator}, and one called \mono{foreword} for whoever wrote that. Anything else that would help goes into \mono{note}, which is printed at the end of the entry as you wrote it. A field that texish does not know, or whose name you misspelled, brings a warning with the file and the line of the entry.
 
-\codefile lines:11-21 {finding-things/worms.bib}
+You need not type all this. The format is old and widely used, under the name of BibTeX, and many library catalogs, journals and programs for collecting references will write it for you. Read what they give you before you trust it, though. Authors' names in capitals, titles cut off at the colon and publishers with their legal form attached are all common. The best source for an entry is the title page of the work itself, and the next best is the catalog of a large library.
+
+Many articles, and some books, have a \mono{doi}, a \italic{digital object identifier}, which leads to the publisher's page even when that has moved. Give it if there is one:
+
+\codefile lines:12-22 {finding-things/worms.bib}
 
 It is printed as a web address, and in the PDF it is a link. Two hyphens make the dash between the pages, as everywhere in texish.
 
-There is a field \mono{translator}, and one called \mono{foreword} for whoever wrote that. If you read a book in a reprint, give the year of the first edition in \mono{origyear}. Darwin's book came out again in 1985, and a reader ought to know that it was not written then:
+If you read a book in a reprint, give the year of the first edition in \mono{origyear}. Darwin's book came out again in 1985, and a reader ought to know that it was not written then:
 
-\codefile lines:23-33 {finding-things/worms.bib}
-
-Anything else that would help goes into \mono{note}, which is printed at the end of the entry as you wrote it. A field that texish does not know, or whose name you misspelled, brings a warning with the file and the line of the entry.
-
-You need not type all this. The format is old and widely used, under the name of BibTeX, and many library catalogs, journals and programs for collecting references will write it for you. Read what they give you before you trust it, though. Authors' names in capitals, titles cut off at the colon and publishers with their legal form attached are all common. The best source for an entry is the title page of the work itself, and the next best is the catalog of a large library.
+\codefile lines:24-34 {finding-things/worms.bib}
 
 \section{Citing a Work}\label{sec:citing}
 
@@ -93,6 +93,8 @@ fled when their pots stood on the piano and a note was struck
 
 For several pages write two hyphens, \verb|[26--27]|. The brackets take words as well, so a chapter can be named there, \verb|[chap.~2]|, or a figure. The tilde keeps a word and its number on one line.
 
+Cite what you have read, and where you read it. If you know Hensen's count of worms only from Darwin's book, then Darwin is your source, and you say so: ``Hensen's count, as Darwin gives it.'' A publisher who wants both works named will ask for \italic{Hensen 1877, as given in Darwin 1881, 159}. And one citation at the end of a paragraph does not cover the paragraph, since a reader cannot tell which of five statements it supports. Only a note can, if it says which source is for what.
+
 Several works that support one statement go into one command, with spaces between the keys:
 
 \begin{example}
@@ -113,13 +115,11 @@ Some confusions are cleared up without your help. Two works by one author from t
 
 A key that is not in the file is printed in bold with a question mark after it, and texish warns you. Most often it is misspelled. The document is still made, so you can cite a work today and describe it tomorrow.
 
-Cite what you have read, and where you read it. If you know Hensen's count of worms only from Darwin's book, then Darwin is your source, and you say so: ``Hensen's count, as Darwin gives it.'' And one citation at the end of a paragraph does not cover the paragraph. A reader cannot tell which of its five statements it is for.
-
 \section{The List of Works}\label{sec:list}
 
 One command, \verb|\printbibliography|, sets the list. It prints the works you have cited and no others, sorted by author and then by year, whatever their order in the file. So one file can serve everything you write, and grow for years.
 
-The order is that of the language of your document. In English a name such as Évans stands among those with E, and Ångström among those with A. In Swedish Ångström comes after Z, where a Swede would look. A name with a small word in front, such as van Rhee, is sorted by that word. If one name must go elsewhere, its entry can say where, in the field \mono{sortname}.
+The order is that of the language of your document, the one you named with \verb|\usehyphenation|. In English a name such as Évans stands among those with E, and Ångström among those with A. In Swedish Ångström comes after Z, where a Swede would look. A name with a small word in front, such as van Rhee, is sorted by that word. If one name must go elsewhere, its entry can say where, in the field \mono{sortname}.
 
 In a paper the list has the heading \italic{References}, and stands at the end. In a book it is a chapter without a number, called \italic{Bibliography}, and its place is in the back matter, before the index. A title of your own goes in a second pair of square brackets. The first pair is for words that ask for more than the usual list:
 
@@ -157,7 +157,7 @@ This is what those lines make:
 
 \pagepart{numbers}
 
-The text is written in the same way for both, and \verb|\citet| still puts the author into the sentence. In the list, the year has moved to the end, since nobody will be looking for it. The numbers follow the alphabet of the authors. Some journals want them in the order in which the works are first cited:
+The text is written in the same way for both, and \verb|\citet| still puts the author into the sentence. In the list, the year no longer follows the name, since nobody will be looking for it there. The numbers follow the alphabet of the authors. Some journals want them in the order in which the works are first cited:
 
 \begin{code}
 \citationscheme[citation]{numeric}
@@ -169,16 +169,16 @@ The third way puts the sources at the foot of the page, and leaves the text clea
 
 \pagepart{notes}
 
-The first note on a work describes it in full. After that the author, the title and the page are enough. For a title as long as Darwin's, the field \mono{shorttitle} in the entry can hold a shorter one, which is then used there. The number of the note has moved behind the period, where it belongs, though the citation was written before it. A list at the end is still welcome, for nobody can search the foot of two hundred pages.
+The first note on a work describes it in full. After that the author, the title and the page are enough. A title of more than four words or so is shortened there, and the short one is what stands in the field \mono{shorttitle}. The number of the note has moved behind the comma or the period, where it belongs, though the citation was written before it. A list at the end is still welcome, for nobody can search the foot of two hundred pages.
 
-Two settings change what a later note says. The first gives each work in full again in every chapter, for a book whose chapters may be read alone. The second puts \italic{Ibid.} where a note is on the same work as the note before it, if your publisher wants that:
+Two settings change what a later note says. The first describes each work in full again at its first note in every chapter, for a book whose chapters may be read alone. The second puts \italic{Ibid.} where a note is on the same work as the note before it, if your publisher wants that. The \italic{Chicago Manual of Style}, which many publishers follow, recommends the short title instead, because \italic{Ibid.} does not say what the source is:
 
 \begin{code}
 \set bibnotesrestart {chapter}
 \set bibibid {1}
 \end{code}
 
-Which is best? If a journal or a teacher asks for one, there is nothing to decide. Otherwise think of who reads. Someone who knows the field sees \italic{Darwin 1881} and need not turn to the list at all, and the year alone tells everyone whether the claim is new or old. So names suit the sciences, and any argument in which it matters who said a thing and when. Numbers are short. They suit a text that cites a great deal, where a row of names in every sentence would be hard to read past. Notes suit history and literature, whose sources are letters, old editions and archives that a name and a year describe badly. They are also kind to a reader who does not care for sources, and does not have to step over them.
+Which is best? If there is a journal or a teacher, they decide, and otherwise the custom of your field does. Numbers are usual in medicine, engineering, physics and chemistry. Author and year are usual in the social sciences and in some of the natural ones, and notes in history and many of the other humanities. Each has its reasons. Numbers are short, and suit a text that cites a great deal, where a row of names in every sentence would be hard to read past. Someone who knows the field sees \italic{Darwin 1881} and need not turn to the list at all, and the year alone tells everyone whether the claim is new or old. Notes have room for letters, old editions and archives, which a name and a year describe badly. They are also kind to a reader who does not care for sources, and does not have to step over them.
 
 \section{Marks for an Index}\label{sec:index}
 
@@ -190,27 +190,26 @@ Here is the first section of \mono{ploughmen.texish}, a paper of a few small pag
 
 A mark follows the word or the period directly, with no space before it, as a footnote does. The exclamation point in \mono{worms!hearing of} makes an entry under another: \italic{hearing of} is listed below \italic{worms}.
 
-The other sections of the paper have marks like these:
+The last mark sends a reader from one entry to another. It notes no page, so it may stand anywhere.
+
+The other sections have more marks of these kinds, and some of new ones. The first two here are on pages 3 and 4:
 
 \begin{code}
+\index{castings|bold}
 \index{castings}
-\index{castings!weight of}
-\index{mould|bold}
+\index{soil}
 \index{soil|seealso{mould}}
-\index{deafness|see{worms, hearing of}}
 \index{Rhee, J. A. van}
 \index{van Rhee|see{Rhee, J. A. van}}
 \end{code}
 
-What follows a vertical bar says something about the page. \mono{bold} sets its number in bold, by which an index shows the place where a thing is explained and not only mentioned. Say so in a line above the index, since not everyone knows. With \mono{see} there is no page at all, only the entry that you send the reader to, worded as it is there. \mono{seealso} comes after the pages of an entry that has some of its own.
+What follows a vertical bar says something about the page. \mono{bold} sets its number in bold, by which an index shows the main place among several. Say so in a note above the index, since not everyone knows.
+// PLACE FOR A SENTENCE: how the note above an index is given, when \printindex has its option for it. The picture below should then have such a note too.
+With \mono{see}, as you saw at \italic{deafness}, there is no page at all, only the entry that you send the reader to, as the index prints it, with a comma where its mark has an exclamation point.
+// LOOK AGAIN: when \index{deafness|see{worms!hearing of}} prints a comma, the last half of that sentence can go, and the mark in ploughmen.texish can be written so.
+\mono{seealso} notes no page either. It adds its reference after the pages that other marks have given the entry, and must lead to pages that the reader does not have yet.
 
 A person is entered by the last name, and since an index knows nothing of names, you write it that way. A Dutch name such as J. A. van Rhee is entered under R by the custom of its country, but many readers will look under V, where texish's own list of works has it. One entry with the pages, and one that points to it, serve both.
-
-At the end of the paper stands \verb|\printindex|. It gathers the marks, puts them in order, lists the pages, and makes this:
-
-\pagepart{index}
-
-If you change the text, the pages in the index change with it. When a long entry runs on into another column, its heading is repeated at the top, with \italic{continued} in parentheses.
 
 When a subject goes on for several pages, mark where it begins and where it ends:
 
@@ -220,15 +219,23 @@ Here begins a long passage about what worms do, …
 … and here, on a later page, it ends.\index{worms!work of|)}
 \end{code}
 
-The index then has the range, such as 3--4. Look at \italic{castings} above, by contrast. It was marked once on page 3 and once on page 4, and so it has the two numbers with a comma. To a reader the dash promises one passage that goes on, and the comma two places that mention the thing. The two marks of a range must have the same words in them. Texish warns you if one of them is missing, and also if a \mono{see} sends the reader to an entry that is not there.
+The index then has the range, such as 3--4. The entry \italic{castings}, by contrast, was marked once on page 3 and once on page 4, and so it has the two numbers with a comma. To a reader the dash promises one passage that goes on, and the comma two places that each say something of it. The two marks of a range must have the same words in them. Texish warns you if one of them is missing, and also if a \mono{see} sends the reader to an entry that is not there.
 
-One more sign is needed when a word is not to be sorted as it is printed. Titles are in italics, and an English \italic{The} does not count in the alphabet. Before an \mono{@} you write what to sort by, and after it what to print:
+One more sign is needed when a word is not to be sorted as it is printed. Titles are in italics, and an English \italic{The} does not count in the alphabet.
+
+Before an \mono{@} you write what to sort by, and after it what to print:
 
 \begin{code}
 \index{Formation of Mould@\italic{The Formation of Mould}}
 \end{code}
 
 This entry is among the words with F.
+
+At the end of the paper stands \verb|\printindex|. It gathers the marks, puts them in order, lists the pages, and makes this:
+
+\pagepart{index}
+
+If you change the text, the pages in the index change with it. When a long entry runs on into another column, its heading is repeated at the top, with \italic{continued} in parentheses.
 
 \section{What a Reader Will Look For}\label{sec:looking}
 
@@ -242,7 +249,7 @@ Some habits of good indexers can be put as rules:
 \item Mark a place that says something about the subject, and pass over one that only mentions it. A reader who has turned to three empty pages does not turn to a fourth.
 \item Divide an entry before it has a long row of pages. After about half a dozen, nobody will try them all. Entries under it, such as \italic{weight of} and \italic{number of}, tell which one to try.
 \item Give each thing one name. If castings are on some pages \italic{casts}, choose one word for the index, and send the reader there from the other with \mono{see}.
-\item Do not send a reader from \italic{deafness} to \italic{hearing} for the sake of a single page. Where the entry is that short, repeating the page is kinder. The little index above breaks this rule, only to show you a \mono{see}.
+\item Do not send a reader from \italic{deafness} to \italic{hearing} for the sake of a single page. Where the entry is that short, repeating the page is kinder. The little index above breaks this rule twice, at \italic{deafness} and at \italic{van Rhee}, only to show you a \mono{see}.
 \item Take the same form everywhere: \mono{worm} and \mono{worms} are two entries to texish, and so are \mono{Worms} and \mono{worms}.
 \end{itemize}
 
@@ -252,11 +259,11 @@ Then print the index and read it as a text. Entries that stand next to each othe
 
 \section{A Glossary, and Short Forms}\label{sec:glossary}
 
-A \italic{glossary} explains the words of a trade in one place, for a reader who has forgotten what a casting is and does not want to search for the sentence that said it. The package is \mono{glossary}, and the words are defined before they are used, best in a file of their own. This is \mono{terms.texish}:
+A \italic{glossary} explains the words of a trade in one place, for a reader who has forgotten what a casting is and does not want to search for the sentence that said it. The package is \mono{glossary}, loaded with \verb|\use| like the others, and the words are defined before they are used, best in a file of their own. This is \mono{terms.texish}:
 
 \codefile {finding-things/terms.texish}
 
-In the text, \verb|\gls| prints the word, and \verb|\glspl| its plural:
+The word in the first braces is what \verb|\gls| is given in the text, and what it prints. \verb|\glspl| prints the plural:
 
 \codefile region:text {finding-things/words.texish}
 
@@ -272,7 +279,7 @@ You need not mark every use. The first in each chapter is enough for most books,
 
 \subsection*{Abbreviations}
 
-Abbreviations are the other thing that readers forget. The custom is to write the name out the first time, with the short form in parentheses, and to use the short form from then on. The same package does it for you. \verb|\newacronym| takes a key, the short form and the long one, and \verb|\gls| prints whichever is due:
+Abbreviations are the other thing that readers forget. The custom is to write the name out the first time, with the short form in parentheses, and to use the short form from then on. The same package does it for you. \verb|\newacronym| (an \italic{acronym} is an abbreviation made of first letters) takes a key, the short form and the long one, and \verb|\gls| prints whichever is due:
 
 \begin{example}
 \newacronym {doi} {DOI} {digital object identifier}
@@ -292,22 +299,20 @@ A reader who meets more than ten or so will want a list of them. The command \ve
 
 In a PDF, much of what this chapter has described is already a link. A citation leads to its entry in the list, a reference to the section it names, a page in the index to that page, a line in the contents to its chapter. You do nothing for these.
 
-A link to the Web is yours to make. \verb|\href| takes an address, and then the words that stand for it:
+A link to the Web is yours to make. Let its words say where it leads. ``Read \italic{Darwin's book on worms}'' is good on a screen and harmless on paper. ``Click \italic{here}'' is neither.
+
+The command \verb|\href| takes an address, and then the words that stand for it:
 
 \begin{example}
 All of Darwin's books can be read
-\href{https://darwin-online.org.uk/}{on one site}, with pictures
-of the pages.
+\href{https://darwin-online.org.uk/}{on one site}.
 \end{example}
 
-On a screen those words can be clicked. On paper they say nothing, and nothing in this frame shows that they are a link at all. The package \mono{book} sets links in the color of the text, since it expects to be printed. The package \mono{document} makes them blue. You can have either in both, with the setting \mono{urlcolor}, and links inside the document have \mono{linkcolor}:
+On a screen those words can be clicked. On paper the address is lost, and in this frame you cannot even see that there was a link. The package \mono{book} sets links in the color of the text, since it expects to be printed. The package \mono{document} makes them blue. In either package the setting \mono{urlcolor} gives them the color you want, and \mono{linkcolor} does the same for links inside the document:
 
-\begin{example}
+\begin{code}
 \set urlcolor {#1f4e8c}
-All of Darwin's books can be read
-\href{https://darwin-online.org.uk/}{on one site}, with pictures
-of the pages.
-\end{example}
+\end{code}
 
 If the document may be printed, the address itself has to be somewhere. \verb|\url| prints it, in typewriter type, and makes it a link:
 
@@ -317,13 +322,11 @@ Darwin's books are at \url{https://darwin-online.org.uk/}.
 
 An address is written in full, with its \mono{http} or \mono{https}. Without that a reader's software cannot tell that the link leads out of the document.
 
-The words of a link may run on to a second line like any others. An address is divided only at a slash or another of its signs, and gets no hyphen, which a reader would take for a part of it. Still, nobody types eighty characters from a printed page. Give a short address if there is one, or put the long one in the bibliography, as a work like any other, and cite it. There it has the date beside it:
+The words of a link may run on to a second line like any others. An address is divided only at a slash or another of its signs, and gets no hyphen, which a reader would take for a part of it. Still, nobody types eighty characters from a printed page. Give a short address if there is one, or put the long one in the bibliography and cite it.
 
-\codefile lines:35-41 {finding-things/worms.bib}
+There the field \mono{urldate} has the day on which you read the page, as year, month and day, since pages on the Web change. If one that you depend on might disappear, keep a copy as well. This is the entry for the site above:
 
-The date is written as year, month and day, and it matters because pages on the Web change. If one that you depend on might disappear, keep a copy.
-
-Make the words of a link say where it leads. ``Read \italic{Darwin's book on worms}'' is good on a screen and harmless on paper. ``Click \italic{here}'' is neither.
+\codefile lines:36-42 {finding-things/worms.bib}
 
 \section{What the PDF Says of Itself}\label{sec:pdf}
 
@@ -335,9 +338,9 @@ A reader who opens a PDF on a screen can have a list of its headings beside the 
 
 Chapters count as 0 here, sections as 1, and subsections as 2.
 
-The reader can also ask for a page by its number, and gets the one that has that number printed on it. In a book with twelve pages of front matter, page 1 is the first page of the text and not the half-title, and the preface is found under its roman figure. You do nothing for that either.
+In most programs the reader can also ask for a page by its number, and gets the one that has that number printed on it. In a book with twelve pages of front matter, page 1 is the first page of the text and not the half-title, and the preface is found under its roman figure. You do nothing for that either.
 
-A PDF has a title and an author of its own, which are not on any page. They are what a library program lists, and often what a window shows at its top. Texish takes them from \verb|\title| and \verb|\author|. You can add a subject and some keywords, and replace a title that is too long or too clever to be of use in a list:
+A PDF also carries a title and an author apart from its pages. They are what a library program lists, and often what a window shows at its top. Texish takes them from \verb|\title| and \verb|\author|. You can add a subject and some keywords, and replace a title that is too long or too clever to be of use in a list:
 
 \begin{code}
 \title{The Ploughmen Below}
