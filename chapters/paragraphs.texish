@@ -181,12 +181,15 @@ To space its lines evenly, texish divides words at the ends of some of them. Thi
 
 The patterns know a great many words, though not all. Now and then they find no place in a long one, and the line before it is left with wide gaps:
 
+// loose lines are what this example shows, so they are not warned of
+{\set hbadness {10000}
 \begin{example}
 \begin{minipage}{2.4in}
 At dawn the captain woke the boatswain, and the boat put out
 through heavy seas.
 \end{minipage}
 \end{example}
+}
 
 You can teach texish the word. List it in \verb|\hyphenation|, with a hyphen wherever it may be divided:
 
@@ -351,6 +354,8 @@ Four words added at the end, and even the first line has changed. So there is no
 
 Two things may be wrong with a line. It may be \italic{loose}, with gaps between its words that you notice before you have read them. This happens mostly in narrow columns, where a line has few spaces to share the stretching:
 
+// loose lines are what this example shows, so they are not warned of
+{\set hbadness {10000}
 \begin{example}
 \begin{minipage}{1.9in}
 The lighthouse stood through the great storm, but the waves
@@ -358,6 +363,7 @@ broke straight over the lantern and the keeper's cottage was
 washed away.
 \end{minipage}
 \end{example}
+}
 
 Texish warns you of such lines, and calls them \italic{underfull}. If the same lines are in a file of their own, \mono{storm.texish}, this is what it prints:
 
