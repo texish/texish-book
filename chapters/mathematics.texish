@@ -388,7 +388,20 @@ $$ 55 \, \frac{\cancel{\text{mi}}}{\cancel{\text{h}}} \cdot
    \approx 80.7 \, \frac{\text{ft}}{\text{s}}. $$
 \end{example}
 
-Miles and hours are gone, feet and seconds are left, and so the fractions were the right way up. The color of the strokes is \mono{cancelcolor}. In gray they leave the letters easy to read. Their thickness is \mono{cancelrule}, 0.4 points unless you set it, and a gray stroke can be a little heavier. \verb|\bcancel| slants the other way, and \verb|\xcancel| does both. When a thing goes to a value, and not away, \verb|\cancelto{0}{h}| draws an arrow through it with the value at its head: $\cancelto{0}{h}$. In a paper, whose readers can strike things out for themselves, write only what is left.
+Miles and hours are gone, feet and seconds are left, and so the fractions were the right way up. The color of the strokes is \mono{cancelcolor}. In gray they leave the letters easy to read. Their thickness is \mono{cancelrule}, 0.4 points unless you set it, and a gray stroke can be a little heavier. \verb|\bcancel| slants the other way, and \verb|\xcancel| does both.
+
+When a fraction is reduced, each number is struck and a smaller one takes its place. \verb|\cancelto| draws an arrow through it, with the new number at the head. The new number comes first, in braces of its own:
+
+\begin{example}
+\set cancelcolor {gray}
+The first two cards of a shuffled deck are both aces with the
+probability
+$$ \frac{\cancelto{1}{4}}{\cancelto{13}{52}} \cdot
+   \frac{\cancelto{1}{3}}{\cancelto{17}{51}}
+   = \frac{1}{13} \cdot \frac{1}{17} = \frac{1}{221}. $$
+\end{example}
+
+In a paper, whose readers can strike things out for themselves, write only what is left.
 
 \mono{align*} leaves its lines without numbers. \mono{align}, without the star, gives each line one. For a single formula, \mono{equation} does the same. A number is there to be referred to, and you do that as in Chapter~\ref{ch:parts}: put a \verb|\label| in the formula, and \verb|\eqref| where you mention it.
 

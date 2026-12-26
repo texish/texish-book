@@ -337,7 +337,7 @@ If one page of a book needs a bleed, all of them get it. Write \mono{bleed:0.125
 
 The cut can also miss inward. So keep words, and anything that must not be lost, at least a quarter of an inch inside the edge.
 
-On the screen of \mono{texish --view}, and in a PNG, you see the page as it will be after the cut. The larger sheet is only in the PDF. Ask the printer how wide the bleed is to be, and whether to leave the marks out. Many want none, because the PDF also records where the page ends, and their programs can read that. Then leave out \mono{marks:on} and keep the bleed. And if nothing in your book touches an edge, you need neither. Send the pages as they are.
+The larger sheet is only in the PDF. A PNG shows the page as it will be after the cut, and \mono{texish --view -t png cover.texish} makes one and opens it. Ask the printer how wide the bleed is to be, and whether to leave the marks out. Many want none, because the PDF also records where the page ends, and their programs can read that. Then leave out \mono{marks:on} and keep the bleed. And if nothing in your book touches an edge, you need neither. Send the pages as they are.
 
 \section{Before You Print}
 

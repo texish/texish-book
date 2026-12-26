@@ -128,7 +128,7 @@ You can draw in a plot yourself, with the commands for pictures that Section~\re
 \begin{center}
 \plot{
   \plotclipped{
-    \nostroke \fill{steelblue} \opacity{0.25}
+    \nostroke \fill{#d1e0ec}
     \polygon{(\px{-999}, \py{-999}) (\px{-2.2}, \py{-999})
              (\px{-2.2}, \py{999}) (\px{-999}, \py{999})}
   }
@@ -140,7 +140,7 @@ You can draw in a plot yourself, with the commands for pictures that Section~\re
 \end{center}
 \end{example}
 
-\verb|\polygon| draws a shape with the corners you give it. \verb|\fill| gives it a color, \verb|\nostroke| leaves off its outline, and \verb|\opacity{0.25}| makes the color a quarter as strong, so that the axis shows through. This shape is far larger than the plot. \verb|\plotclipped| cuts off whatever is in its braces at the edges of the plot, so you need not work out where they are, and the tint still fits if you change the ranges, as long as they stay within its corners. The curves need no such help, for they are always cut there. The three settings before the shape end with the braces of \verb|\plotclipped|. What comes first lies underneath, so the tint is written before the curve.
+\verb|\polygon| draws a shape with the corners you give it. \verb|\fill| gives it a color, and \verb|\nostroke| leaves off its outline. This shape is far larger than the plot. \verb|\plotclipped| cuts off whatever is in its braces at the edges of the plot, so you need not work out where they are, and the tint still fits if you change the ranges, as long as they stay within its corners. The curves need no such help, for they are always cut there. The two settings before the shape end with the braces of \verb|\plotclipped|. What comes first lies underneath, so the tint is written before the curve. There it lies under the axes too.
 
 The dashed line meets the curve to the right of the tint, a little under four degrees away, and those degrees are all the warning the grower gets.
 
@@ -234,14 +234,14 @@ A battery runs down, and as its voltage falls, so does that of the divider. The 
 \picture {
   \resistor{(0,50)}{(50,100)}{$R_1$}
   \resistor{(50,100)}{(100,50)}{$R_2$}
-  \resistor{(0,50)}{(50,0)}{$R_T$}
-  \resistor{(50,0)}{(100,50)}{$R_3$}
+  \resistor[below]{(0,50)}{(50,0)}{$R_T$}
+  \resistor[below]{(50,0)}{(100,50)}{$R_3$}
   \voltmeter{(0,50)}{(100,50)}{}
 }
 \end{center}
 \end{example}
 
-A part may run at any slant, as you see. The diamond is handsome, and shows that the two sides are alike. But this one leaves out the battery, whose wires would have to go around the outside, and there is no good place to go on from it.
+A part may run at any slant, as you see. The label of a slanted part goes above it, which for the two lower ones is inside the diamond, where the meter is. \verb|\resistor[below]| puts it outside. The diamond is handsome, and shows that the two sides are alike. But this one leaves out the battery, whose wires would have to go around the outside, and there is no good place to go on from it.
 
 An engineer's drawing reads like a sentence, as it keeps to a few customs:
 

@@ -114,21 +114,19 @@ Now look for \mono{letter.pdf}. It is gone. After an error no PDF is written, an
 
 A \italic{warning} is milder. The page is made, but something on it may not be what you want: a line too long for the \italic{measure}, the width that lines are set to, or a character that the typeface does not have. Read every one before you print.
 
-\section{Watching the Page}
+\section{Seeing the Page}
 
-You need not run texish by hand after every change. Ask for a window instead:
+Texish can open the page for you as soon as it is made:
 
 \begin{verbatim}
 $ texish --view tides.texish
 \end{verbatim}
 
-Put the window beside your editor. Change a word in the file and save it, and the page changes too. Texish sets it again at every save, and keeps your place.
+This writes \mono{tides.pdf}, as a plain run does, and then opens it in the program that your computer uses for PDF files.
 
-The arrow keys, left and right, turn the pages. Press \mono{p} to see the whole page, \mono{w} to fit its width to the window, \mono{+} and \mono{-} to make it larger and smaller, and \mono{q} to close the window. The command \mono{texish --help} lists the other keys.
+Texish has then done its work, and does not wait for your next change. After you change a word, save the file and give the command again. In most terminals the up arrow brings back the last one, so that is two keys.
 
-A mistake does less harm here than in a plain run. The message appears below the page, and the last good page stays where it is until you have mended the file and saved it. Warnings are not shown in the window. They are printed in the terminal, which is busy until you close the window, so glance at it now and then.
-
-The window writes no PDF. For that, run texish without \mono{--view}.
+If there is a mistake in the file, nothing is opened. The page of an earlier run may still be on the screen, though its file is gone. So look at the terminal first, and at the page after it. Warnings are printed there too, and they do not keep the page from being opened.
 
 While you are still writing, look at the words and let the lines be. The next sentence you add will move them. A line that ends badly is worth your attention when the text is finished, and by then it has often mended itself.
 
