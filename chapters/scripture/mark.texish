@@ -1,0 +1,30 @@
+\def docfont {ebgaramond}
+\use{book}
+\use{usfm}
+\geometry paper:digest inner:0.75in outer:0.65in top:0.8in bottom:0.8in
+\arrange two-up-booklet
+
+// tag::look[]
+\font \docfont 11 regular
+\set baselineskip {13.25pt}
+\hyphenation{Beth-any}
+\def usfmwjstyle {}
+\def runninghead {\headlinestyle\hfil\usfmbook\hfil}
+// end::look[]
+
+\frontcover{
+  \at{198 420}{\font \docfont 14 regular The Good News According to}
+  \at{198 370}{\font \docfont 56 regular Mark}
+  \at{198 60}{\font \docfont 11 regular World English Bible}
+}
+\set pageno {2}
+// tag::inside[]
+\copyrightpage{The World English Bible is in the public domain.
+You may copy this booklet and give it away.
+
+In the notes, NU is the Greek New Testament of Nestle and Aland
+and of the United Bible Societies, and TR the Textus Receptus,
+from which the King James Version was translated.}
+// end::inside[]
+\usfm{mark.usfm}
+\backcover{\at{198 60}{\font \docfont 11 regular worldenglish.bible}}

@@ -1,0 +1,298 @@
+\chapter{Scripture}\label{ch:scripture}
+
+// The pages come from sources in chapters/scripture, set by its pages.zsh, whose USFM files are made by take.zsh.
+\def scriptureframe content {\set fboxsep {0.5pt}\set fboxrule {0.5pt}\fcolorbox{#b0b0b0}{white}{\content}}
+\def scripturepicture wide file {\scriptureframe{\includegraphics[width=\wide]{chapters/scripture/\file.png}}}
+\def scripturefigure wide file name words {
+  \begin{figure}[h]
+    \centerline{\scripturepicture{\wide}{\file}}\caption{\words}\label{\name}
+  \end{figure}
+}
+\def scripturepair wide left right name words {
+  \begin{figure}[h]
+    \centerline{\scripturepicture{\wide}{\left}\quad\scripturepicture{\wide}{\right}}\caption{\words}\label{\name}
+  \end{figure}
+}
+// One side of a sheet of letter paper, 153 by 198 points, with the line of the fold and that of the cut.
+\def markedsheet file name {
+  \picture {
+    \at anchor:southwest {0 0}{\scripturepicture{153pt}{\file}}
+    \linewidth{0.8}
+    \group{\linetype{dashed}\stroke{#1f5fa8}\polyline{77.5 -4  77.5 204}}
+    \group{\stroke{#b0321e}\polyline{-4 100  158 100}}
+    \at anchor:south {77.5 208}{\small \name}
+    \at anchor:west {161 100}{\small\color{#b0321e}cut}
+    \at anchor:north {77.5 -5}{\small\color{#1f5fa8}fold}
+  }
+}
+
+People who translate the Bible keep it in files of plain text, one for each book, and those files outlive every edition that is made from them. Perhaps you have one: a Gospel in a language that has just received it, or a psalm in your own that you would like to put into somebody's hand. This chapter goes from such a file to a stack of small booklets, printed on an office printer and folded at a table.
+
+Two of them are made here. One is the fifteenth chapter of Luke on a single sheet of paper, and the other the whole of Mark on ten. The text of both is the World English Bible. Along the way you will need what you know about pages and type from \autoref{ch:page}, \autoref{ch:type} and \autoref{ch:book}.
+
+\section{The File of a Translation}
+
+The files are written in \italic{USFM}, short for Unified Standard Format Markers. It says what each piece of text is, a verse or a heading or a line of poetry, and nothing about how it should look. Psalm 23 begins like this:
+
+\codefile[lang:{}, lines:1-18]{scripture/psalm23.usfm}
+
+\noindent A \italic{marker} is a backslash and a short name. Many are one letter, for they are typed thousands of times: \verb|\c| begins a chapter and \verb|\v| a verse, each with its number after it. A line of poetry begins with \verb|\q1|, and one that is set in further with \verb|\q2|. The \verb|\d| is the title that the psalm has in the Hebrew text. At the top, \verb|\id| says which book this is, by a code of three letters, and \verb|\h| gives the name for the head of the page.
+
+Where a line of the file ends does not matter. The end of a line counts as a space, and only the markers divide the text. A blank line does nothing either. So these files are not texish, though both have backslashes, and you will not mix the two.
+
+This one was taken from the file of all the Psalms, which can be fetched from \mono{ebible.org} with the rest of the translation. For a part of a book, make a file of your own. Copy the lines from one \verb|\c| to the next, and put an \verb|\id| and an \verb|\h| at the head of them.
+
+If you open the publisher's file, you may take fright, because the first verse looks like this:
+
+\codefile[lang:{}]{scripture/raw.usfm}
+
+\noindent Each word is marked with \verb|\w| and has the number of the Hebrew word behind it, for those who make concordances. None of this is printed. The files shown in this chapter were rid of it, so that you can read them. On the page it makes no difference.
+
+\subsection*{Whose Text It Is}
+
+Before you print a translation, find out whether you may. Most modern ones belong to a publisher or a Bible society, which has rules about how much may be copied, and will usually answer a letter. The King James Version is free to print in most of the world, but not in the United Kingdom, where the Crown holds the right. The World English Bible is in the public domain. Its translators ask one thing, in a file that comes with the text:
+
+\begin{quote}
+All we ask is that if you CHANGE the actual text of the World English Bible in any way, you not call the result the World English Bible any more.
+\end{quote}
+
+\noindent That is a good rule for any translation, whatever its license says. Do not mend a comma. If you find a mistake, tell the publisher, and print what the file has until they have corrected it.
+
+\section{Setting the File}
+
+The package \mono{usfm} reads such a file and sets it. The document needs very little:
+
+\codefile{scripture/psalm.texish}
+
+\noindent \verb|\usfm| takes the name of the file and does the rest. There is no \verb|\use{document}|, since \mono{usfm} loads it. The page is a quarter of a sheet of letter paper, a size that will come up again. \autoref{fig:psalm} is the result.
+
+\scripturefigure{4.05in}{psalm}{fig:psalm}{The psalm as the package sets it, nearly at its real size.}
+
+The number of the chapter stands beside its first two lines, and takes the place of the number of verse 1. The other verses have theirs raised and small, and in another typeface, so that no reader takes one for a part of the sentence. The lines of poetry are ragged at the right and never divided at their ends by a hyphen. Three of them are too long for the page and run over.
+
+A chapter in prose has more to it. The next file is Luke 15, and begins like this:
+
+\codefile[lang:{}, lines:1-17]{scripture/luke15.usfm}
+
+\noindent \verb|\p| begins a paragraph. In a translation the paragraphs are what divides the text, and the verses are only counted along them. \verb|\s1| is a heading. The World English Bible has none, and the three in this file were added for the booklet, which will say so. Then there are markers in pairs. What stands between \verb|\wj| and \verb|\wj*| is what Jesus says, and a star always closes what the same name has opened.
+
+A note is written in the middle of its sentence. This is the one on the coin:
+
+\codefile[lang:{}, lines:26-30]{scripture/luke15.usfm}
+
+\noindent It goes from \verb|\f| to \verb|\f*|. The plus sign asks for a number, \verb|\fr| gives the verse that the note belongs to, and \verb|\ft| begins its words. (``A days wages'' is what the file has. It is on the list of things to write to the publisher about.) A reference to another passage is written in the same way, from \verb|\x| to \verb|\x*|, with \verb|\xo| and \verb|\xt| inside.
+
+If you set this file as you did the psalm, its first page is the one in \autoref{fig:luke}.
+
+\scripturefigure{3.1in}{plain}{fig:luke}{The first page of Luke 15. The words of Jesus are red.}
+
+The red is a custom that began in America in 1899, and many readers expect it. Others find it hard on the eyes, and in this chapter, where Jesus speaks nearly all the time, almost nothing is left in black. A printer without colors turns it into a middle gray, which is worse. The next section takes it away.
+
+\section{Changing the Look}
+
+Everything you see on these pages has a name, and the name is made from the marker: \mono{usfm}, then the marker, then the word for what you want to change. After \autoref{ch:type} you can nearly guess them. The style of a section's heading, \verb|\s|, is \verb|\usfmsstyle|, and the space above it \mono{usfmsabove}. Here are some changes, to be written between \verb|\geometry| and \verb|\usfm|:
+
+\codefile region:look {scripture/look.texish}
+
+\noindent \autoref{fig:look} shows the first page of Luke again, and the psalm, with these lines in front of them.
+
+\scripturepair{2.42in}{look-luke}{look-psalm}{fig:look}{Luke 15 and Psalm 23 with another look.}
+
+The first line makes the words of Jesus look like the rest, by giving them a style with nothing in it. \mono{usfmcsep} is the space between the number of a chapter and the text, and \verb|\usfmcstyle| says how the number looks. It names no size. The number is as tall as the lines it spans, which are two unless you \verb|\set usfmclines| to something else. For the numbers of the verses there is \verb|\usfmversestyle|, a whole \verb|\font| command. A color lets them be light and still be found.
+
+The style of a heading also says where it stands. \verb|\usfmcenter| puts it in the middle, and \verb|\usfmleftpar| at the left. Begin with one of the two whenever you write such a style anew. If you only want to add a color, use \verb|\addto|, and what was there remains.
+
+In poetry, \mono{usfmqindent} is how far the lines of the first level are set in, and \mono{usfmqlevelindent} what each further level adds. On a narrow page make both small. The psalm now begins at the margin, and has more room for its long lines.
+
+\subsection*{Leaving Things Out}
+
+A translation has more in its file than every reader needs. The notes, the references and even the numbers can be left out without touching the file. You define what sets them as nothing:
+
+\begin{code}
+\def usfmfootnote caller text {}
+\def usfmxref caller text {}
+\def usfmv number {}
+\end{code}
+
+\noindent The first line drops the footnotes, the second the references to other passages, and the third the numbers of the verses. If the file has an introduction or pictures that you do not want, \verb|\set usfmintro {0}| and \verb|\set usfmfigures {0}| leave them out.
+
+Think about whom the booklet is for. The numbers are not part of what was written: the chapters were divided in the thirteenth century, and the verses numbered as we have them in the sixteenth. A story reads better without them. But a group that studies together cannot do without, since ``look at verse 20'' is how such a group talks. A note is different again. It may say that a word is uncertain, or that some manuscripts lack a verse, and whoever leaves it out takes that knowledge from the reader. For a first booklet the references can go, and the notes should stay.
+
+\section{Scripture on a Small Page}
+
+A Bible has some three quarters of a million words, and to get them between two covers its printers use small type, thin paper and two columns. You are printing one chapter, or one book of sixteen chapters, and need none of this. Give the text the room of any other book that you would like people to read.
+
+Begin with the width of the line. On a page as wide as a hand, with margins of half an inch, a line is 3.25 inches long. In type of 10 points about 50 characters fit, a good number for a small page. With 12 points it would be about 40, and gaps would begin to open between the words. So a small page wants a moderate size. Give it the comfort of a larger one through the leading, with 14 points for type of 10. For old people, or for children, take larger type and a larger page.
+
+There is a difficulty here that you do not have with a text of your own. When a line comes out loose, \autoref{ch:paragraphs} told you to change a word, and in Scripture you may not. What you can change is the size, the measure or the typeface. Half a point, or a twentieth of an inch on a margin, breaks all the lines anew. Try a few values, and keep the one with the fewest warnings. For a name that texish cannot divide, tell it where it may, as in \verb|\hyphenation{Beth-any}|. The patterns were made for English words, and know little of Galilee.
+
+As for the typeface, look for one that has all your letters. A language that got its alphabet from linguists may need signs that few faces have, and texish warns you when one is missing. Gentium and Gentium Book were drawn for languages all over the world that are written with Latin letters, by an organization that works with Bible translators, and are a safe beginning. Whichever you take, set \verb|\docfont| before \verb|\use{usfm}|, and the numbers, notes and headings follow it.
+
+\subsection*{Two Columns}
+
+A larger page is another matter. If you print Mark for a group on ordinary letter paper, with one line across it, nobody will find the way back to the next. Two columns are right for that:
+
+\codefile region:columns {scripture/columns.texish}
+
+\noindent \autoref{fig:columns} is a page of it. The whole Gospel takes 16 pages.
+
+\scripturefigure{3.3in}{columns}{fig:columns}{A page of Mark in two columns, on letter paper.}
+
+Here the columns have about 48 characters to the line, as the small page did. Do not divide the small page itself. Half of 3.25 inches is a column for a newspaper, and long lines of poetry are broken to pieces in it.
+
+\section{The Markers That Texish Knows}\label{sec:markers}
+
+If you did not write the file yourself, look which markers are in it before you print. \autoref{tab:markers} has the ones that the package knows. Those with levels, such as \verb|\s1| and \verb|\s2|, are given without the number.
+
+\begin{table}[h]
+\centering
+\caption{The markers of USFM that the package sets.}
+\label{tab:markers}
+{\small
+\begin{tabular}{l >{\raggedright}p{3.2in}}
+\toprule
+What they mark & Markers \\
+\midrule
+Titles of the book & \verb|\mt| \verb|\mte| \\[3pt]
+Divisions of the book & \verb|\ms| \verb|\mr| \\[3pt]
+Headings, passages under them & \verb|\s| \verb|\sr| \verb|\r| \verb|\sp| \verb|\qa| \verb|\d| \\[3pt]
+Chapters and verses & \verb|\c| \verb|\cl| \verb|\v| \\[3pt]
+Paragraphs & \verb|\p| \verb|\m| \verb|\nb| \verb|\pi| \verb|\ph| \verb|\pc| \verb|\pr| \verb|\pm| \verb|\pmo| \verb|\pmc| \verb|\pmr| \verb|\po| \verb|\mi| \verb|\cls| \\[3pt]
+Poetry & \verb|\q| \verb|\qr| \verb|\qc| \verb|\qm| \verb|\qd| \verb|\b|, and within a line \verb|\qs| \verb|\qac| \\[3pt]
+Lists and tables & \verb|\li| \verb|\lim| \verb|\lh| \verb|\lf|, \verb|\tr| \verb|\th| \verb|\tc| \\[3pt]
+Kinds of words & \verb|\wj| \verb|\nd| \verb|\add| \verb|\qt| \verb|\tl| \verb|\bk| \verb|\k| \verb|\sig| \verb|\sls| \verb|\pn| \verb|\w| \\[3pt]
+Letters & \verb|\it| \verb|\bd| \verb|\bdit| \verb|\em| \verb|\sc| \verb|\sup| \verb|\no| \\[3pt]
+Notes and references & \verb|\f| \verb|\fe| \verb|\x| \verb|\rq| \\[3pt]
+Pictures & \verb|\fig| \\[3pt]
+Introductions & \verb|\imt| \verb|\is| \verb|\ip| \verb|\im| \verb|\iq| \verb|\ili| \verb|\iot| \verb|\io| \verb|\ie| \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+A few of them deserve a word. \verb|\nd| is the name of God, set in small capitals. \verb|\add| marks words that the translators added for the sense, and is italic, as the older Bibles have it. \verb|\b| is a blank line between stanzas. A \verb|\fe|, a note for the end of the book, is set as a footnote. The words of \verb|\pn|, a proper name, look like all others until you give \verb|\usfmpnstyle| something to do.
+
+A marker that is not in the package gives no warning. Texish passes over it and sets the words behind it as plain text. For an unknown kind of word this is what you want. It is not what you want for \verb|\va| and \verb|\vp|, other numbers for a verse, which then stand in the sentence as numbers. Nor does texish tell you of a pair that was never closed. After an \verb|\f| without its \verb|\f*|, the rest of the chapter is in the note.
+
+USFM 3 also has \italic{milestones}, marks such as \verb|\qt-s| that carry details after an upright bar. These the package does not read yet, and the text after one can be lost. If your file has them, set a copy from which they have been taken out.
+
+So compare the pages with the file, every time. The last verse of each chapter must be there, and no backslash, upright bar or stray number in the text. A program that checks USFM will find an open pair faster than you will. Most people who translate have one, in the editor in which they work.
+
+\section{How Pages Fall on a Sheet}\label{sec:sheet}
+
+Take a sheet of paper and fold it once. You have four pages. Write the numbers 1 to 4 on them as you would turn them, and unfold the sheet: 4 and 1 are on one side, and 2 and 3 on the other. Put a second sheet inside the first, and number the pages from 1 to 8. The outer sheet now has 8 and 1 on one side, 2 and 7 on the other. The inner one has 6 and 3, and 4 and 5. Two pages that lie side by side always add up to one more than the number of pages. \autoref{fig:nest} is the booklet seen from its foot.
+
+\begin{figure}[h]
+\centerline{\picture width:300 height:112 {
+  \linewidth{1.4}
+  \group{\stroke{#1f5fa8}\polyline{36 88  150 8  264 88}}
+  \group{\stroke{#8a8a8a}\polyline{74 98  150 45  226 98}}
+  \at{66 48}{1} \at{70 80}{2} \at{98 66}{\phantom{2}}
+  \at{98 92}{3} \at{128 78}{4}
+  \at{172 78}{5} \at{202 92}{6}
+  \at{230 80}{7} \at{234 48}{8}
+}}
+\caption{Two folded sheets, one inside the other, and the pages on their sides.}
+\label{fig:nest}
+\end{figure}
+
+Printers call this order an \italic{imposition}, and texish works it out. You write the pages as they will be read, and one line says how they are to lie on the paper:
+
+\begin{code}
+\arrange two-up-booklet
+\end{code}
+
+\noindent This puts two pages side by side on each side of a sheet, which is twice as wide as a page. For a page half as large as letter paper, \mono{paper:digest}, the sheet is letter paper on its side. The other arrangement is \mono{four-up-booklet}. It has two such pairs, one above the other, and is for pages that are a quarter of the sheet. Print it on both sides, cut it across the middle, and you have two smaller sheets to fold. In countries that use the A sizes, pages of \mono{paper:a5} fall two to a sheet of A4, and those of \mono{paper:a6} four.
+
+Before you print a real booklet, make one of numbers:
+
+\codefile{scripture/dummy.texish}
+
+\noindent \verb|\leaf| is a name that is made up here for a page with nothing on it but its number, and it is written eight times. The one sheet that comes out is in \autoref{fig:sheet}.
+
+\begin{figure}[h]
+\centerline{\markedsheet{dummy-front}{Front}\quad\markedsheet{dummy-back}{Back}}
+\caption{Eight pages on one sheet of letter paper. The lines are not printed. They show where to cut the sheet and where to fold it.}
+\label{fig:sheet}
+\end{figure}
+
+Print it, and follow these steps with the paper in your hands:
+
+\begin{enumerate}
+\item Print on both sides. In the dialog, choose \italic{actual size}, or 100 percent, and to flip on the \italic{long edge}. (For \mono{two-up-booklet} it is the \italic{short edge}.)
+\item Cut the sheet in half along the solid line. The upper half has the pages 1, 2, 7 and 8, and the lower half the other four.
+\item Lay the upper half before you with 2 and 7 facing up. Lay the lower half on it with 4 and 5 facing up.
+\item Fold both together along the dashed line, so that 1 is outside, and turn the pages.
+\end{enumerate}
+
+\noindent You should read 1 to 8. If 2 is not behind 1, or is upside down, the printer has turned the paper about the other edge, so change that setting and try again. Some printers want the paper put in a second time by hand. Find out with this one sheet, and not with fifty, which way it must go. When the back is always a little to one side of the front, texish can move the fronts to meet it: \verb|\arrange four-up-booklet duplexshift:3pt| moves them three points to the left, and a number below zero moves them to the right.
+
+\section{Luke 15 on One Sheet}
+
+Eight pages, then, are one sheet of letter paper. The cover takes one of them, its inside another, and the back a third. Luke 15 fills three pages and a part of the fourth, in type of 10 points with 14 points of leading, and so one page is left, enough for the psalm. This is the whole document:
+
+\codefile{scripture/luke.texish}
+
+\noindent The package \mono{book} is there for its covers and its \verb|\copyrightpage|. Load it before \mono{usfm}. A cover does not count as a page, as you know from \autoref{ch:book}, but here it is the outside of page 2, printed on the same sheet. So the line \verb|\set pageno {2}| puts the count right. Without it all the odd numbers would be on the left.
+
+\verb|\runninghead| is empty, since four pages of one chapter need no signpost. Between the two \verb|\usfm| lines, \verb|\eject| begins a new page. \autoref{fig:lukesheet} shows what comes out of the printer.
+
+\scripturepair{2.42in}{luke-front}{luke-back}{fig:lukesheet}{The booklet as it is printed, on the two sides of one sheet.}
+
+The page inside the cover is small print, but for a booklet of Scripture it has work to do. It names the translation, for a reader who wants to go on. It says that the text may be copied, and what in the booklet is not from the translation. A name or an address that a reader could turn to belongs here, or on the back.
+
+Keep the cover quiet: the name of the passage, large, and a line that says what is in it. A cover whose color runs to the edge cannot be done this way. An office printer leaves a strip of a quarter of an inch white on all sides, and the pages on a folded sheet have no room for a bleed. That is also why no margin here is less than half an inch. For a colored cover, print the outer sheet on colored paper.
+
+To make fifty copies, print fifty sheets and cut them in small stacks. Lay the lower halves on the upper ones, and then staple, before you fold. The staples go through the line of the fold, two of them, from the outside, so that their points close at the middle opening. An ordinary stapler does not reach that far in from the edge. Ask for a \italic{long-reach} stapler, which costs little, or borrow the one at a copy shop. Then fold, and rub the fold down with something hard, such as the back of a spoon.
+
+\section{A Whole Gospel}
+
+The Gospel of Mark has sixteen chapters and about fourteen thousand words. On quarter pages that would be a thick little block. On half pages it is a booklet for a coat pocket, which can be read aloud in about an hour and a half. The document is made like the last one, with \verb|\use{book}|, \verb|\use{usfm}|, the two covers, a page inside the first and \verb|\usfm{mark.usfm}|. The paper and the arrangement are other ones:
+
+\begin{code}
+\geometry paper:digest inner:0.75in outer:0.65in
+  top:0.8in bottom:0.8in
+\arrange two-up-booklet
+\end{code}
+
+\noindent And these lines take care of the look:
+
+\codefile region:look {scripture/mark.texish}
+
+\noindent In the head, \verb|\usfmbook| is the name that the file gives with \verb|\h|. \autoref{fig:mark} is an opening of the booklet.
+
+\scripturepair{2.42in}{mark-6}{mark-7}{fig:mark}{Pages 6 and 7 of Mark, half a letter sheet each.}
+
+\subsection*{Counting in Fours}
+
+A sheet that is folded once has four pages, so a booklet has 4 of them, or 8, or 12, and never 10. If your text comes to 41 pages, you will print 44. Texish puts the three empty ones in front of the last page, so that your back cover stays on the outside, and three white pages look to a reader as if something were missing. It is better to come out even. In \mono{four-up-booklet} each sheet has eight pages. When the number is a multiple of four and not of eight, the lower half of the last sheet is left over.
+
+Mark, in EB Garamond at 11 points, first took 41 pages with 13.5 points of leading, and the last page of the text had four lines on it. With 13.25 points it takes 40, which is ten sheets of paper. Nobody will see a quarter of a point, and at two hundred copies it saves two hundred sheets. Try the leading first, then the bottom margin, and the size of the type last. If you are far below the next four, go the other way, and give the text more room.
+
+A sheet of office paper is about 0.004 inch thick. In a booklet of ten sheets the innermost is therefore pushed out by about a twenty-fifth of an inch, and the edge opposite the fold comes to a slight point. You can leave it so. A copy shop can also trim it, with one cut through the whole booklet. In any case the outer margin of the middle pages is a little smaller than you made it, and the inner margin needs some room for the curve of the paper, more as the sheets become more. Three quarters of an inch does for ten. Beyond fifteen or so a booklet of office paper will not stay shut, and staples have trouble getting through it. A longer book is folded in several groups that are sewn together: \mono{signature:16}, after \mono{two-up-booklet}, makes groups of 16 pages.
+
+Paper folds well along its grain, the direction in which most of its fibers lie, and cracks a little across it. The grain of letter paper usually runs along the longer side. So the small booklet folds with it, and this one against it. With ordinary paper it does not matter much. If you take heavier paper for the cover, draw a blunt knife along a ruler where the fold will be, and it will fold there.
+
+\subsection*{What a Reader Must Be Told}
+
+The notes in Mark speak of ``NU'' and ``TR,'' which are explained nowhere in the Gospel, because the translators do it in the front of their Bible. When you take one book out of the whole, look for such things, and bring along what explains them. Here it is on the page inside the cover:
+
+\codefile region:inside {scripture/mark.texish}
+
+\noindent The other question is a harder one, namely what to add of your own. A booklet of Scripture tempts one to explain. Set apart whatever is yours, on the inside of the cover or the last page, in other type than the text, and let it be short. A reader should be able to see at a glance which words are the translation's.
+
+\section{Before You Give It Away}
+
+Print one copy and make it up completely, folded and stapled. Then go through it with someone who knows the text, and if the language is not yours, with someone whose language it is:
+
+\begin{enumerate}
+\item The pages follow one another, and nothing was cut off at an edge.
+\item Every chapter is there, and has its last verse. The notes are where their numbers say.
+\item Every line of poetry is one line, or plainly one that runs over.
+\item All the letters are right, with their accents. Read a page aloud, slowly. A wrong letter in a word that you know well is easy to pass over with the eye.
+\item The name of the translation stands in the booklet, spelled as its publisher spells it, and the words are those of the file.
+\item It can be read where it will be read: in a bus, in a ward, by a lamp.
+\end{enumerate}
+
+\noindent Then print a few more, and give them to people of the kind you have in mind. Do not ask whether they like it. Ask them to read you a verse, and to find another by its number, and watch their hands and eyes. If they hold it at arm's length, the type is too small.
+
+Keep the document with the file of the translation. When the translators send a corrected one, put it in the place of the old. Set it again, and the next fifty have the better text.

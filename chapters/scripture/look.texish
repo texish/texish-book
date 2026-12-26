@@ -1,0 +1,16 @@
+// Luke 15 and Psalm 23 with another look.
+\use{usfm}
+\geometry paper:4.25x5.5 margin:0.5in
+// tag::look[]
+\def usfmwjstyle {}
+\set usfmcsep {8pt}
+\addto usfmcstyle {\color{#7a1f1f}}
+\def usfmversestyle {\font \docfont 7 regular\color{#7a1f1f}}
+\def usfmsstyle {\usfmcenter\font \headingfont 10 italic}
+\set usfmsabove {10pt plus 3pt}
+\set usfmqindent {0pt}
+\set usfmqlevelindent {0.2in}
+// end::look[]
+\usfm{luke15.usfm}
+\eject
+\usfm{psalm23.usfm}

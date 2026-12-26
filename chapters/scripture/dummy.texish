@@ -1,0 +1,7 @@
+\use{document}
+\geometry paper:4.25x5.5 margin:0.5in
+\arrange four-up-booklet
+\def footline {}
+\def leaf {\centerline{\font lmroman 96 bold \folio}\eject}
+\leaf \leaf \leaf \leaf
+\leaf \leaf \leaf \leaf

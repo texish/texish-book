@@ -1,0 +1,4 @@
+// Luke 15 as the package sets it.
+\use{usfm}
+\geometry paper:4.25x5.5 margin:0.5in
+\usfm{luke15.usfm}

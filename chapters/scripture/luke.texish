@@ -1,0 +1,34 @@
+\def docfont {alegreya}
+\use{book}
+\use{usfm}
+\geometry paper:4.25x5.5 margin:0.5in bottom:0.7in footskip:20pt
+\arrange four-up-booklet
+
+\font \docfont 10 regular
+\set baselineskip {14pt}
+\def runninghead {}
+\def usfmwjstyle {}
+
+\frontcover{
+  \at{153 285}{\font \docfont 40 regular Luke 15}
+  \at{153 250}{\hrule width:90 ascent:1}
+  \at{153 222}{\font \docfont 12 italic The lost sheep,}
+  \at{153 205}{\font \docfont 12 italic the lost coin,}
+  \at{153 188}{\font \docfont 12 italic and the lost son}
+  \at{153 50}{\font \docfont 9 regular World English Bible}
+}
+\set pageno {2}
+\copyrightpage{This is the fifteenth chapter of the Gospel of
+Luke, with Psalm 23 after it, in the World English Bible. The
+translation is in the public domain. You may copy this booklet
+and give it away.
+
+The headings and the words on the cover are not part of the
+translation.}
+\usfm{luke15.usfm}
+\eject
+\usfm{psalm23.usfm}
+\backcover{
+  \at{153 62}{\font \docfont 9 regular The translation is at}
+  \at{153 50}{\font \docfont 9 regular worldenglish.bible}
+}
