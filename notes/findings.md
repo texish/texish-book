@@ -103,6 +103,7 @@ Faults and gaps in texish met while writing the book. They are reported to the t
 | 2026-12-26 | Ch. "Science": ticks | They are counted from the start of the range and not from zero: `\use{plot}\xrange{-25}{45}\xstep{20}\yrange{0}{10}\plot{\scatter{0 5}}` has ticks at −25, −5, 15 and 35, and none at 0. So a range cannot have a little room at its ends, which is what points on the edge want | to report |
 | 2026-12-26 | Ch. "Science": tick labels | Their decimals differ along an axis: `\xrange{3.1}{4}\xstep{0.3}` prints 3.1, 3.4, 3.7, 4, and `\yrange{0}{1}\ystep{0.5}` prints 0, 0.5, 1. Wanted: 4.0, and 0.0, 0.5, 1.0 | to report |
 | 2026-12-26 | Ch. "Science": points at the edge | `\scatter` cuts a marker in half that lies on the edge of the range, as the first and the last point often do: `\use{plot}\xrange{0}{1}\yrange{0}{1}\plot{\scatter{0 0  1 1}}`. The chapter has to teach `\set plotclip {0}` early. A curve should be clipped, and a marker whose center is inside should not | to report |
+| 2026-12-26 | Ch. "Science": two faces for one chemistry | `\up` and `\dn` set a formula in the typeface of the text, `\ce` and `\mathrm` in that of mathematics, so OH⁻ and MnO₂ on one page differ: `\use{chemistry}SO\dn{4}\up{$2-$} \ce{SO4}` | to report |
 | 2026-12-26 | Ch. "Science": labels of slanted parts | The label of a slanted part touches or covers the symbol if it is put below: `\use{circuit}\picture{\resistor[below]{(0,50)}{(50,0)}{$R_T$}}`. On the side above it is close, but clear | to report |
 
 ## Wishes

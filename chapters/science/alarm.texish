@@ -1,45 +1,53 @@
 \picture {
   // The bridge: two dividers side by side.
-  \supply{(20,215)}{4.5 V}
-  \resistor{(20,215)}{(20,155)}{30 kΩ}
-  \resistor{(20,155)}{(20,90)}{$R_T$}
-  \ground{(20,90)}
-  \supply{(85,215)}{4.5 V}
-  \resistor{(85,215)}{(85,135)}{100 kΩ}
-  \resistor{(85,135)}{(85,90)}{100 kΩ}
-  \ground{(85,90)}
+  \supply{(0,200)}{4.5 V}
+  \resistor{(0,200)}{(0,140)}{$R_1$ 30 kΩ}
+  \resistor{(0,140)}{(0,75)}{$R_T$}
+  \ground{(0,75)}
+  \supply{(65,200)}{4.5 V}
+  \resistor{(65,200)}{(65,120)}{$R_2$ 100 kΩ}
+  \resistor{(65,120)}{(65,75)}{$R_3$ 100 kΩ}
+  \ground{(65,75)}
 
   // The comparator: is it colder than it should be?
-  \opamp[plus]{K}{(175,145)}{}
-  \wire{(20,155)}{(K.plus)}    \junction{(20,155)}
-  \wire{(85,135)}{(K.minus)}   \junction{(85,135)}
-
-  // The switch that silences the horn, and its lamp.
-  \supply{(50,45)}{4.5 V}
-  \switch{(50,45)}{(50,5)}{silence}
-  \junction{(50,5)}
-  \resistor{(50,5)}{(50,-50)}{100 kΩ}
-  \ground{(50,-50)}
-  \resistor{(130,5)}{(130,-25)}{1 kΩ}
-  \led{(130,-25)}{(130,-50)}{}
-  \ground{(130,-50)}
-  \junction{(130,5)}
-
-  // The switch that tests it.
-  \supply{(265,45)}{4.5 V}
-  \switch{(265,45)}{(265,5)}{test}
-  \junction{(265,5)}
-  \resistor{(265,5)}{(265,-50)}{100 kΩ}
-  \ground{(265,-50)}
+  \opamp[plus]{K}{(154,130)}{}
+  \wire{(0,140)}{(K.plus)}    \junction{(0,140)}
+  \wire{(65,120)}{(K.minus)}  \junction{(65,120)}
 
   // The gates.
-  \notgate{N}{(190,5)}
-  \andgate{A}{(265,140)}
-  \orgate{O}{(325,135)}
-  \wire{(50,5)}{(N.in)}
+  \andgate{A}{(217,125)}
+  \orgate{O}{(268,120)}
   \wire{(K.out)}{(A.in1)}
-  \wires{(N.out) (228,5) (228,135) (A.in2)}
   \wire{(A.out)}{(O.in1)}
-  \wires{(265,5) (298,5) (298,130) (O.in2)}
-  \terminal[above]{(O.out)}{horn}
+
+  // The switch that silences the horn, and its lamp.
+  \supply{(65,30)}{4.5 V}
+  \resistor{(65,30)}{(65,0)}{1 kΩ}
+  \led{(65,0)}{(65,-25)}{}
+  \wire{(65,-25)}{(130,-25)}
+  \supply{(130,30)}{4.5 V}
+  \resistor{(130,30)}{(130,-25)}{100 kΩ}
+  \junction{(130,-25)}
+  \switch{(130,-25)}{(130,-65)}{silence}
+  \ground{(130,-65)}
+  \wires{(130,-25) (184,-25) (184,120) (A.in2)}
+
+  // The switch that tests it.
+  \supply{(212,30)}{4.5 V}
+  \switch{(212,30)}{(212,-10)}{test}
+  \junction{(212,-10)}
+  \resistor{(212,-10)}{(212,-65)}{100 kΩ}
+  \ground{(212,-65)}
+  \wires{(212,-10) (243,-10) (243,115) (O.in2)}
+
+  // The horn, and the transistor that feeds it.
+  \npn{Q}{(340,120)}{}
+  \resistor{(O.out)}{(Q.B)}{1 kΩ}
+  \supply{(346,200)}{4.5 V}
+  \wire{(346,200)}{(346,183)}
+  \terminal[left]{(346,181)}{horn $+$}
+  \terminal[left]{(346,160)}{horn $-$}
+  \wire{(346,158)}{(Q.C)}
+  \wire{(Q.E)}{(346,85)}
+  \ground{(346,85)}
 }
