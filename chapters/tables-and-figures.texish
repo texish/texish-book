@@ -19,7 +19,7 @@ Callisto & 4,821 \\
 
 The second argument, \verb|{l r}|, says what columns there are. Each letter is one column and says where its entries stand: \mono{l} at the left, \mono{r} at the right, and \mono{c} in the center. There are as many letters as columns, and every row must have an entry for each of them. An entry may be empty, but its ampersand must be there. If a row has too many or too few, texish stops and shows you which.
 
-You did not say how wide the columns are. Each is as wide as its widest entry, with a little space on both sides. Nor do the spaces in your file count: the ampersands above are lined up only to be easy to read. To print an ampersand inside a table, type \verb|\&|.
+You did not say how wide the columns are. Each is as wide as its widest entry, with a little space on both sides. Nor do the spaces in your file count: the ampersands above are lined up only to be easy to read. To print an ampersand inside a table, type \verb|\&|. A number sign, \mono{#}, needs nothing in front of it.
 
 As for which letter to choose, words go at the left, where reading begins, and whole numbers at the right, so that units stand under units and thousands under thousands. Centering looks tempting and seldom helps. A column of centered words has no edge to follow, and centered numbers of different lengths are hard to compare.
 
@@ -181,10 +181,8 @@ One that is wider than the page is another matter. Texish sets it, warns you tha
 \item Turn it around. Twelve columns and four rows are often better as four columns and twelve rows. Numbers are also easier to compare down a column than along a row.
 \item Shorten the headings, or spread each over two rows, with \mono{Distance} in the first and \mono{(1000 km)} under it. A long heading over short numbers is the most common cause of a wide table.
 \item Bring the columns closer together, or make the type smaller. Go down one size and no more: a table that needs a magnifying glass is still too big.
+\item If none of this is enough, give the table a page to itself, on its side. \autoref{sec:odd} shows how.
 \end{enumerate}
-
-// To come here, once the engine has them (long-tables): tables that go on from page to page, with their headings repeated.
-There is also a table that is too long. What \mono{tabular} makes is one piece, and no page ends inside it. If it does not fit in what is left of a page, it goes to the next one, and if it is taller than a whole page it runs off the foot, with a warning. Divide such a table yourself, at a place where the matter divides, and repeat the headings over the second part.
 
 For closer columns and smaller type there are two settings. The space on each side of a column is \mono{tabcolsep}, which is six points unless you change it, and \verb|\small| makes the letters one size smaller. A pair of braces around the whole keeps the change from the rest of the document:
 
@@ -202,6 +200,35 @@ Europa & 3,122 & 671.1 & 3.551 \\
 \end{center}
 \end{example}
 
+\subsection*{Tables That Go On}
+
+A table can also be too long. What \mono{tabular} makes is one piece, and no page ends inside it. If it does not fit in what is left of a page, it goes to the next one, and if it is taller than a whole page it runs off the foot, with a warning. A table of that length is written as a \mono{longtable}. Everything in it is as you know it. This one begins like this:
+
+\codefile lines:10-21 {tables-and-figures/moons.texish}
+
+\noindent Fifteen more rows follow, and then \verb|\bottomrule| and \verb|\end{longtable}|. The two pages that come of it are in \autoref{fig:moons}.
+
+\begin{figure}[h]
+  \centering
+  \set fboxsep {1pt}\set fboxrule {0.5pt}
+  \fbox{\includegraphics[width=2.4in]{images/moons_1.png}}\quad\fbox{\includegraphics[width=2.4in]{images/moons_2.png}}
+  \caption{A table that goes on from one page to the next.}
+  \label{fig:moons}
+\end{figure}
+
+The headings stand on both pages. Texish takes the first rule that comes after a row, here the \verb|\midrule|, for the end of the headings, and repeats them on every page. Without such a rule it repeats nothing, and does not warn you. The caption and its label are written inside, before the first rule, and need nothing around them. The caption is printed once. Later pages have its number and ``continued.''
+
+Write a long table between two paragraphs, where it is to begin. It fills the rest of the page and goes on from there. Its rows are kept whole, and texish does not leave a single row alone if it can help it. If two rows must stay together, end the first with \verb|\\*| in place of \verb|\\|. A \verb|\newpage| between two rows ends the page there, which is good at a place where the matter divides. Put a very long table at the end of a paper.
+
+You can change the two lines that texish adds, first the one at the head and then the one at the foot. One that you make empty is left out:
+
+\begin{code}
+\def continuedname {from the page before}
+\def tobecontinuedname {}
+\end{code}
+
+\noindent If the headings are to differ on the first page, or if you want a foot of your own, write these parts at the top of the table, and end each with its mark: \verb|\endfirsthead|, \verb|\endhead|, \verb|\endfoot| and, for the last page, \verb|\endlastfoot|. Texish's line at the foot comes under yours, unless it is empty.
+
 \section{Pictures from Files}
 
 If you have a photograph or a drawing as a file, \verb|\includegraphics| brings it in. In brackets you say how large it is to be, and in braces which file:
@@ -214,7 +241,7 @@ If you have a photograph or a drawing as a file, \verb|\includegraphics| brings 
 \end{center}
 \end{example}
 
-The file is looked for beside your document. This book keeps its pictures in a folder named \mono{images}, and so the name begins with that. If a part of your document is in a file of its own, called in with \verb|\include|, the path still starts from the folder of the main file. Two kinds of file can be read. JPEG, whose names end in \mono{.jpg} or \mono{.jpeg}, is what cameras make, and is right for photographs. PNG keeps every dot exactly as it was, and is right for drawings, maps, and pictures of a screen, whose sharp edges JPEG would smear. A picture of another kind must be converted to one of these first. A photograph taken with the camera on its side is set upright, if the camera noted how it was held.
+This book keeps its pictures in a folder named \mono{images}, and so the name begins with that. Texish looks for the file beside the one in which you name it, then beside your main document, and last in the folder where you started texish. So a chapter that is called in with \verb|\include| may have its pictures in its own folder, or share those of the whole document. Two kinds of file can be read. JPEG, whose names end in \mono{.jpg} or \mono{.jpeg}, is what cameras make, and is right for photographs. PNG keeps every dot exactly as it was, and is right for drawings, maps, and pictures of a screen, whose sharp edges JPEG would smear. A picture of another kind must be converted to one of these first. A photograph taken with the camera on its side is set upright, if the camera noted how it was held.
 
 Give a \mono{height} or a \mono{width}, and the other follows from it. If you give both, the picture is stretched to fit them, which no lighthouse deserves. Pictures that stand side by side look best with the same height, as here. The \verb|\quad| between these two is a space as wide as the type is high. A picture that stands by itself is usually given a width, and it need not be in inches: \verb|[width=0.6\linewidth]| is six tenths of the line, whatever that is, and still right after you change the margins.
 
@@ -261,9 +288,9 @@ The environment \mono{figure} holds a picture and what belongs to it, and inside
 \end{figure}
 \end{placed}
 
-This time the result is not in a frame. It is a real figure of this book, with a number that counts, and so are the others in the rest of this chapter. The caption says ``Figure'' and gives the number itself. In a book the first part of that is the chapter, and in a paper there is only the one number.
+This time the result, \autoref{fig:sunrise}, is not in a frame. It is a real figure of this book, with a number that counts, and so are the others in the rest of this chapter. The caption says ``Figure'' and gives the number itself. In a book the first part of that is the chapter, and in a paper there is only the one number.
 
-Three small things in it are worth knowing. \verb|\centering| centers all that follows it, up to the end of the figure. The \mono{h} in brackets has to do with where the figure goes, and the next section explains it. And \verb|\label| comes \italic{after} the caption, because it is the caption that makes the number. Put before it, the label has nothing to name yet, and texish warns you.
+Three small things in it are worth knowing. \verb|\centering| centers all that follows it, up to the end of the figure. The \mono{h} in brackets has to do with where the figure goes, and the next section explains it. And \verb|\label| comes \italic{after} the caption, because it is the caption that makes the number. Put before it, the label has nothing to name yet, and texish warns you. After the end of the figure it would name the section.
 
 With the label you can speak of the figure from anywhere, as \autoref{ch:parts} does with sections: \verb|\autoref{fig:sunrise}| gives \autoref{fig:sunrise}, and goes on being right when you add another figure before it.
 
@@ -314,7 +341,7 @@ Printers solved this long ago by letting the picture go and the text stay. A fig
   \label{fig:floats}
 \end{figure}
 
-There was no room for the figure after the second paragraph. Texish put it at the top of the next page, and filled the first page with the paragraph that comes after it. No space is wasted, and the reader who has come to ``Figure 1'' finds it at the head of the page, where the eye falls first. This is also why figures have numbers: the words that point to one must hold wherever it has gone.
+There was no room for the figure after the second paragraph. Texish put it at the top of the next page, and filled the first page with the text that comes after it. No space is wasted, and the reader who has come to ``Figure 1'' finds it at the head of the page, where the eye falls first. This is also why figures have numbers: the words that point to one must hold wherever it has gone.
 
 That is what happens when you say nothing. A figure goes to the top of the page you are on if there is still room for it there, and otherwise to the top of the next one. No figure stands above the title of a paper or of a chapter. On such a page a small one goes to the foot, and a large one waits for the next page. If you want something else, give the places you would accept in brackets, in the order you would like them:
 
@@ -328,7 +355,7 @@ So \verb|\begin{figure}[hb]| means here if it fits, and if not, at the foot of a
 
 Mostly, say nothing. Write the figure after the paragraph that first speaks of it, and leave the place to texish. The time to ask for \mono{h} is when the text goes through the thing step by step and would make no sense without it on the spot, as in this chapter. And do not argue about any of it while you are still writing. Every sentence that you add moves the page breaks, and yesterday's careful placing with them. Settle it once, when the words are done.
 
-Figures never pass one another. If one has to wait, those after it wait too, so that Figure 5 does not come before Figure 4. A few large ones in a row can thus end up some way behind their text. It helps to make them smaller, to spread them out, or to put two in one: several pictures may share a \mono{figure}, and one caption. The end of a chapter sets all those that are still waiting, so none strays into the next. Anywhere else \verb|\eject| does it, and ends the page there. The gentler \verb|\newpage| ends the page and lets the figures wait.
+Figures never pass one another. If one has to wait, those after it wait too, so that Figure 5 does not come before Figure 4. Tables keep their own order, and one of them may go ahead of a figure that waits. A few large ones in a row can thus end up some way behind their text. It helps to make them smaller, to spread them out, or to put two in one: several pictures may share a \mono{figure}, and one caption. The end of a chapter sets all those that are still waiting, so none strays into the next. Anywhere else \verb|\eject| does it, and ends the page there. The gentler \verb|\newpage| ends the page and lets the figures wait.
 
 \section{Text beside a Picture}
 
@@ -346,7 +373,7 @@ The environment takes the side, \mono{l} for left or \mono{r} for right, and the
 \begin{placed}
 \begin{wrapfigure}{r}{1.9in}
   \includegraphics[width=\linewidth]{images/lighthouse.jpg}
-  \caption{The tower at Cape Canaveral, October 2020.
+  \caption{The tower in October 2020.
     Photograph: NASA/Ben Smegelsky.}
   \label{fig:tower}
 \end{wrapfigure}
@@ -371,7 +398,7 @@ the same.
 
 Inside it \verb|\linewidth| is the width of the figure, so the picture fills it exactly. The lines beside it are shorter, and as soon as they have passed its foot they are full again. Such a figure is no float. \autoref{fig:tower} stays with the paragraph it was written before, and if there is no room for it on the page, both go to the next.
 
-Not everything can stand beside it. A new section, a listing, a framed box, or a figure or table with an \mono{h} begins below the picture, and if the text is short it leaves a hole. A small table or a formula stands beside it. One too wide for that runs across the picture, with a warning of an overfull line. Write \verb|\clearwrap| in front of it, and it begins below.
+Not everything can stand beside it. A new section, a listing, a framed box, or a figure or table with an \mono{h} begins below the picture, and if the text is short it leaves a hole. A small table or a formula stands beside it. If one is too wide for that, it goes below the picture, and the rest of the paragraph comes after it. To have a paragraph begin below the picture although there is room, write \verb|\clearwrap| on a line of its own before it, with a blank line on either side. The space under the picture is the same in both cases.
 
 For a small table there is \mono{wraptable}, which works the same way.
 

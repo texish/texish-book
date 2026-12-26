@@ -1,0 +1,15 @@
+// Citations by number. Set on a sheet of 6 by 9 inches, and shown in the chapter as a part of it.
+\use{document}
+\use{bibliography}
+\bibliographydata{worms.bib}
+
+// tag::text[]
+\citationscheme{numeric}
+
+Forty years after an early paper on worms \cite{darwin1840},
+Darwin put their work at more than ten tons of earth an acre
+in a year \cite[305]{darwin1881}. \Citet{vanrhee1977} studied
+what they do for the trees of an orchard.
+
+\printbibliography
+// end::text[]

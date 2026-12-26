@@ -17,3 +17,4 @@ picture() {
 # The curve comes first, since the pages show it.
 picture tide-curve 600
 picture floats 300
+picture moons 300

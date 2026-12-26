@@ -1,0 +1,27 @@
+// The opening with a table on its side. The rows are in calendar.texish.
+\include{look.texish}
+\arrange nup cols:2
+\setcounter{chapter}{2}
+\set pageno {24}
+\mark{The Beds}
+\include{sowing.texish}
+// tag::sideways[]
+\autoref{tab:year} has the whole year in the garden.
+
+\landscape{
+\begin{table}[h]
+\centering
+\caption{When to sow (s) and when to pick (p).}
+\label{tab:year}
+\begin{tabular}{lcccccccccccc}
+\toprule
+& Jan & Feb & Mar & Apr & May & Jun
+& Jul & Aug & Sep & Oct & Nov & Dec \\
+\midrule
+\include{calendar.texish}
+\bottomrule
+\end{tabular}
+\end{table}
+}
+// end::sideways[]
+\include{thinning.texish}

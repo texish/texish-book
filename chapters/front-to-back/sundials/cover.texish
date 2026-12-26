@@ -1,0 +1,9 @@
+\include{look.texish}
+\geometry bleed:0.125in marks:on
+\coversheet spine:0.3in {
+  \backcover[#1f3a4d]{\include{covers/back.texish}
+    \barcodearea{}}
+  \spine[#1f3a4d]{\at {252 10.8}
+    {\font cinzel 10 regular \color{white}{\thetitle}}}
+  \frontcover[#1f3a4d]{\include{covers/front.texish}}
+}

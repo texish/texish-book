@@ -1,0 +1,15 @@
+// A cover whose colors run to the edge. pages.zsh makes three pictures of it: the sheet that the printer gets, the page
+// cut out of it, and what a cut that is a sixteenth of an inch off makes of the same page without a bleed.
+\include{look.texish}
+// tag::edge[]
+\geometry bleed:0.125in marks:on
+\frontcover[#2f5d3a]{
+  \nostroke
+  \fill{#e08a2e}
+  \circle{290 130 190}
+  \at anchor:west {44 500}
+    {\font ebgaramond 44 regular \color{white}{The Kitchen}}
+  \at anchor:west {44 450}
+    {\font ebgaramond 44 regular \color{white}{Garden}}
+}
+// end::edge[]

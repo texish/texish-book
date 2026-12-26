@@ -16,7 +16,7 @@ A proposal, to be changed freely. For someone who writes and wants good pages: n
 7. **The Page**: paper, margins, two sides, running heads, columns, page breaks and how to argue with them.
 8. **Type**: choosing faces, sizes and leading, `\docfont` and `\headingfont`, small capitals, color.
 9. **Front to Back**: parts, front and back matter, covers, exercises with solutions at the back.
-10. **Finding Things**: bibliography, index, glossary, links and the outline of the PDF.
+10. **Finding Things**: bibliography, index, glossary, links and the outline of the PDF. *Proofread.*
 
 ## Part III. Programming the Page
 

@@ -1,0 +1,58 @@
+// A paper of four small pages about Darwin and his worms. The chapter shows its index, which is the last page.
+\use{document}
+\use{bibliography}
+\geometry paper:6x5.4 margin:1in top:0.6in bottom:0.6in
+\bibliographydata{worms.bib}
+
+// tag::hearing[]
+\section{Worms and Music}
+Charles Darwin\index{Darwin, Charles!experiments of} tried
+whether worms can hear.\index{worms!hearing of} They took no
+notice of a whistle, nor of the deepest notes of a bassoon, and
+lay still beside a piano\index{piano} that was played as loudly
+as possible \cite[26]{darwin1881}. But when their pots stood on
+the piano and a single note was struck, they fled into their
+burrows \cite[27]{darwin1881}.\index{burrows!flight into} They
+had felt it.\index{vibration, sense of}
+\index{deafness|see{worms!hearing of}}
+// end::hearing[]
+
+\newpage
+\section{Paper Triangles}
+Worms stop up the mouths of their burrows\index{burrows!plugging of}
+with leaves. To see whether they choose how to draw them
+in, Darwin strewed triangles of paper on the ground, night after
+night.\index{paper triangles}\index{Darwin, Charles!experiments of} The worms took in 303 of them, and 62 in
+a hundred went in by the apex \cite[86]{darwin1881}. It was, he
+concluded, not a matter of chance.\index{worms!intelligence of}
+
+\newpage
+\section{The Work Done}
+Cinders strewn on a meadow lay some inches under
+the turf a few years later, for the worms had covered them with their
+castings \cite{darwin1840}, the earth that they swallow and leave
+above ground.\index{castings|bold}\index{worms!work of|(} So
+all the vegetable mould\index{mould}\index{soil|seealso{mould}}
+of the country, Darwin thought, has passed through worms many times
+over.
+
+He put a figure to it at the end of his life. In many parts of England,
+worms bring more than ten tons of dry earth to the surface of each acre
+in a year.\index{castings!weight of} And Victor
+Hensen's\index{Hensen, Victor} count, which was made in a garden, came to
+53,767 worms in an acre \cite[159, 305]{darwin1881}.\index{worms!number of}
+
+\newpage
+\section{Since Then}
+What the critics thought is described by
+\citet{graff1983}.\index{Darwin, Charles!critics of}
+In an orchard, \citet{vanrhee1977}\index{Rhee, J. A. van}\index{van Rhee|see{Rhee, J. A. van}}
+studied what worms do for the trees.\index{worms!in orchards}\index{worms!work of|)} The
+castings\index{castings} are the part that a gardener sees, a soil
+as fine as if it had been sifted.\index{soil}
+
+\printbibliography
+\newpage
+// tag::index[]
+\printindex note:{A number in bold is the page to read first.}
+// end::index[]

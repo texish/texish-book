@@ -209,7 +209,7 @@ called ``\nameref{sec:quotations}.''
 
 The name is yours to choose, and the reader never sees it. Name a place for what it is about and not for where it is: \mono{sec:delay} will still be true when \mono{sec:three} has become the fifth. The \mono{sec:} in front is only a habit, but a good one. With \mono{fig:} for figures and \mono{tab:} for tables, a name says what it leads to.
 
-A label belongs to the nearest numbered thing before it: a heading, the caption of a figure or a table, a numbered formula, or an entry of an \mono{enumerate}. With a label after the \verb|\item| you can write \verb|step~\ref{step:lull}| and get ``step 1.'' For the same entry \verb|\autoref| says ``item 1.'' A heading with a star has no number to give. \verb|\autoref| prints its title instead, as \verb|\nameref| does, and \verb|\pageref| works with it as with any other. Only \verb|\ref| has nothing to print, and leaves two question marks.
+A label belongs to the numbered thing that it stands in: the section, or a figure or a table, if it comes after the caption and before the end, or a numbered formula, a footnote, or an entry of an \mono{enumerate}. With a label after the \verb|\item| you can write \verb|step~\ref{step:lull}| and get ``step 1.'' For the same entry \verb|\autoref| says ``item 1.'' A heading with a star has no number to give. \verb|\autoref| prints its title instead, as \verb|\nameref| does, and \verb|\pageref| works with it as with any other. Only \verb|\ref| has nothing to print, and leaves two question marks.
 
 If you refer to a name that is nowhere in the document, as here, you get two question marks:
 

@@ -1,0 +1,14 @@
+// Citations as notes. Set on a sheet of 6 by 4 inches, and shown in the chapter as a part of it.
+\use{document}
+\use{bibliography}
+\bibliographydata{worms.bib}
+
+// tag::text[]
+\citationscheme{notes}
+
+Worms took no notice of a bassoon \cite[26]{darwin1881}, but
+a note struck on the piano sent them into their burrows
+\cite[27]{darwin1881}. The land was ploughed by worms long
+before we ploughed it \cite{@darwin1881, 313; see also
+@feller2003}.
+// end::text[]

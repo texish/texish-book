@@ -21,7 +21,8 @@
 \def note size colour {\font ebgaramond {\size} italic \color{\colour}}
 
 // The grid the letter is drawn on, `step` units to a square. It comes up out of the paper from left to right, and goes
-// down again towards the top and the foot. Each line is drawn in pieces, each piece as strong as its place asks.
+// down again towards the top and the foot. Each line is drawn in pieces, each piece as strong as its place asks. What
+// reaches the edge of the page goes on by coverbleed, for a printer who cuts there; without a bleed that is nothing.
 \def gridstrength u v most {\strokeopacity{\round{\calc{
   \most * (max(0, \u - edge) / (pagewide - edge)) ^ 0.8 * max(0, 1 - (abs(\v - 333) / 330) ^ 3)
 }}{3}}}
@@ -30,7 +31,7 @@
   \set piecewide {\calc{(pagewide - edge) / 18}}
   \set piecehigh {\calc{pagehigh / 18}}
   \stroke{\skyblue}\linewidth{\thickness}
-  \for\i{\range{\calc{ceil((edge - startx) / square)}}{\calc{floor((pagewide - startx) / square)}}}{
+  \for\i{\range{\calc{ceil((edge - startx) / square)}}{\calc{floor((pagewide + coverbleed - startx) / square)}}}{
     \set u {\calc{startx + square * i}}
     \for\k{\range{0}{17}}{
       \set v {\calc{piecehigh * k}}
@@ -45,13 +46,17 @@
       \gridstrength{\calc{u + piecewide / 2}}{\v}{\most}
       \line{\u \v \calc{u + piecewide} \v}
     }
+    \if {\> {\coverbleed} {0}}
+      \gridstrength{\pagewide}{\v}{\most}
+      \line{\pagewide \v \calc{pagewide + coverbleed} \v}
+    \fi
   }
 }
 
 // One of the lines all letters stand between, `height` units up.
 \def guide height name {
   \set v {\calc{starty + \height * unit}}
-  \line{0 \v \pagewide \v}
+  \line{\calc{0 - coverbleed} \v \calc{pagewide + coverbleed} \v}
   \at anchor:southwest {14 \calc{v + 2}}{\note{9}{\orange}\name}
   \at anchor:southeast {\calc{pagewide - 6} \calc{v + 2}}{\note{8}{\orange}\height}
 }

@@ -5,7 +5,8 @@
 #     chapters/front-to-back/pages.zsh
 #     tools/pages.zsh front-to-back cover-1 cover-2 cover-3
 #
-# Run both again when a source changes, or what the engine makes of it.
+# Run both again when a source changes, or what the engine makes of it. It needs pdftoppm, of poppler: the sheet of the
+# cover, with its bleed and its marks, is in the PDF alone.
 set -e
 here=${0:A:h}
 engine=${here:h:h}/.engine/bin/texish
@@ -31,3 +32,6 @@ cd sundials
 rm sundials.pdf
 # The first page is the cover, and the numbers count it.
 pages sundials 2=half-title 4=title 5=copyright 8=contents 10=preface 12=part 14=chapter 15=figure 16=epigraph 20=lines 26=solutions
+said=$($engine cover.texish -o $work/cover.pdf 2>&1)
+[[ "$said" != *Warning:* ]] || { print -r -- "$said"; exit 1 }
+pdftoppm -png -r 300 -singlefile $work/cover.pdf $here/cover-sheet

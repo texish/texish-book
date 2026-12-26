@@ -99,6 +99,9 @@
   \fi
 }
 
+// What stands in the corner for the bar code: nothing in the book itself, and on the printer's sheet the room for one.
+\def barcodecorner {}
+
 \def thebackcover {{
   // The page before the cover ends here, while its own measures are in force.
   \eject
@@ -139,5 +142,6 @@
       \at anchor:center {\calc{hsize / 2} -26}{\say{1}{8.5}hsize = \the\hsize}
     }
     \at anchor:west {50 44}{\font ebgaramond 13 italic \color{#c9d8e8}{This cover was drawn and set with texish.}}
+    \barcodecorner
   }
 }}
