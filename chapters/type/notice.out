@@ -1,5 +1,5 @@
 $ texish notice.texish
 texish: notice.texish: font for typeface 'garamond' not found 
-(line 2, column 1):
+(did you mean 'ebgaramond'?) (line 2, column 1):
 \font garamond 11 regular
 ^

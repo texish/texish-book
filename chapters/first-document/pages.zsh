@@ -10,7 +10,7 @@ work=$(mktemp -d)
 trap 'rm -rf $work' EXIT
 
 # The top of the page of tides.texish: left, top, width and height in hundredths of an inch.
-part=(90 105 420 340)
+part=(90 105 420 323)
 $engine -p 6x9 -o $work/tides.pdf $here/tides.texish
 pdftoppm -gray -png -r 300 -singlefile -x $(($part[1] * 3)) -y $(($part[2] * 3)) -W $(($part[3] * 3)) -H $(($part[4] * 3)) $work/tides.pdf $here/tides
 

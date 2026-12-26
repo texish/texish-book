@@ -14,10 +14,10 @@ part() {
   $engine -p 6x9 -o $work/$1.pdf $here/$1.texish
   pdftoppm -gray -png -r 300 -singlefile -x $(($2 * 3)) -y $(($3 * 3)) -W $(($4 * 3)) -H $(($5 * 3)) $work/$1.pdf $here/$1
 }
-part sections 90 95 420 358
-part contents 90 95 420 222
+part sections 90 85 420 348
+part contents 90 95 420 205
 # The whole paper again, with a section in front of the first.
-part late-tide-again 90 280 420 344
+part late-tide-again 90 280 420 333
 part margin 95 90 500 100
 
 cd $here

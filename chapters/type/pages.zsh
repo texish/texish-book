@@ -19,10 +19,10 @@ part() {
   pdftoppm -png -r 300 -singlefile -x $(($2 * 3)) -y $(($3 * 3)) -W $(($4 * 3)) -H $(($5 * 3)) $work/$1.pdf $1
 }
 part own 90 88 420 78
-part plain 90 108 420 166
-part styled 90 108 420 166
-part layout 90 108 420 176
-part themed 90 108 420 178
+part plain 90 88 420 166
+part styled 90 88 420 166
+part layout 90 88 420 176
+part themed 90 88 420 178
 
 # What the misnamed face gives, under the command itself, folded to the width of a listing.
 said=$($engine -o $work/notice.pdf notice.texish 2>&1 || true)
