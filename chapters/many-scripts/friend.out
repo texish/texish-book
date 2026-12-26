@@ -3,4 +3,4 @@ Warning: friend.texish: No Hebrew in typeface 'lmroman': it
 is set in 'hebrew', which \typeface{hebrew} chooses (line 1,
 column 46):
 My friend in Tel Aviv ends every letter with שלום.
-                                             ^
+                                             ^^^^

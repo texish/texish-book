@@ -51,7 +51,7 @@ What if you forget the face? Texish then borrows the letters from a face that ha
 
 \verbatimfile{many-scripts/friend.out}
 
-The word is on the page and can be read. But the face is one that you did not choose, and no one has looked at how it sits beside the rest. The warning names the command that settles it. (Its mark stands at the left end of the Hebrew word, which is where the word ends.)
+The word is on the page and can be read. But the face is one that you did not choose, and no one has looked at how it sits beside the rest. The warning names the command that settles it.
 
 The second thing to say is the language. A script is not a language: Russian and Serbian share one, and so do Arabic, Persian and Urdu. The command is \verb|\language|, the one you know from \autoref{ch:paragraphs}, and it settles more than where words are divided. The spaces after sentences follow it, which are wider in English and in few other languages. So does the order of an index and of a list of works. If you name no face for Chinese characters, the language settles whether they come from the Chinese, the Japanese or the Korean one. And where the typeface offers it, the shapes of letters follow the language as well. In Turkish, for one, an \italic{i} with a dot and one without are two letters, so the dot may not be lost in a joined \italic{fi}:
 
@@ -97,8 +97,7 @@ Korean & \mono{cjkkr} & \mono{ko} \\
 \end{tabular}
 \end{center}
 
-// LOOK AGAIN: Tibetan should be able to end a line after the dot between syllables (U+0F0B); once it does, the last sentence goes.
-Seven more scripts have no face in the list: Khmer (\mono{km}), Burmese (\mono{my}), Lao (\mono{lo}), Tibetan (\mono{bo}), Sinhala (\mono{si}), Odia (\mono{or}) and Malayalam (\mono{ml}). Without a face for them, their letters come out as small empty boxes, with a warning for each. But texish knows how these scripts are put together. Load a face of your own, as in \autoref{ch:type}, and the letters and signs join and stack correctly. \autoref{sec:ethiopic} does it for Khmer. Only Tibetan still lacks something: a line of it should be able to end after the dot that parts two syllables, and texish ends it only at a space.
+Seven more scripts have no face in the list: Khmer (\mono{km}), Burmese (\mono{my}), Lao (\mono{lo}), Tibetan (\mono{bo}), Sinhala (\mono{si}), Odia (\mono{or}) and Malayalam (\mono{ml}). Without a face for them, their letters come out as small empty boxes, with a warning for each. But texish knows how these scripts are put together. Load a face of your own, as in \autoref{ch:type}, and the letters and signs join and stack correctly. \autoref{sec:ethiopic} does it for Khmer.
 
 A tag that texish does not know is an error. For a few languages, among them Armenian, Romanian, Macedonian (\mono{mk}), Nepali (\mono{ne}) and Sinhala, it has no patterns for hyphens. It says so once and divides no words, and all the rest is done.
 
@@ -439,7 +438,6 @@ The four dots at the end are the period. The comma is \ethi{፣}, the semicolon 
 
 Thai has letters that stand apart too. Some vowels stand above or below their consonant, others before or after it, and marks of tone stand on top. You type what you see: a vowel that stands before its consonant is typed before it, unlike in the scripts of India. This is Article 3 of the Declaration, on the right to life, liberty and security:
 
-// LOOK AGAIN: in the listing the marks of the Thai line run into the line above it, a fault of listings (notes/findings.md).
 \begin{example}
 \typeface{charm}\fontsize{14}\language{th}
 \set baselineskip {24}
@@ -449,8 +447,7 @@ Thai has letters that stand apart too. Some vowels stand above or below their co
 
 This is the only Thai face that comes with texish, and it is drawn after handwriting with a broad pen. It will do for an invitation or a title. A page of text in it looks as an English one would in script, so for a report or a book load a plain face of your own. Give it a name such as \mono{plainthai}, because \mono{thai} is already a second name of \mono{charm}.
 
-// LOOK AGAIN: a line should be able to end beside an \mbox in Thai; once it can, the sentence on the words that touch it goes.
-Thai puts spaces between phrases and none between words, and yet a line should end between two words. Texish finds the words with the help of a long list of them, and ends its lines there. The first line of the example ends between two words with no space between them, the word for \italic{and} and the word for \italic{security}. No list has every name in it, though. If a line ends inside a name, put the name in \verb|\mbox|, which keeps it whole. The words that touch it stay on its line as well.
+Thai puts spaces between phrases and none between words, and yet a line should end between two words. Texish finds the words with the help of a long list of them, and ends its lines there. The first line of the example ends between two words with no space between them, the word for \italic{and} and the word for \italic{security}. No list has every name in it, though. If a line ends inside a name, put the name in \verb|\mbox|, which keeps it whole. A line may still end before it or after it.
 
 You can also say yourself where the words end. The character for it is the \italic{zero-width space}, number 8203, which you can write as \verb|\char{8203}|. It is never seen, and a line may end after it. Some Thai texts come with it already. If a paragraph has one between two Thai letters, texish leaves its list aside and ends the lines of that paragraph only there and at the ordinary spaces. A stretch between two of these places that is too long for the line is cut where the line is full, even inside a word. So mark all the words of a paragraph or none of them. Either way, let someone who reads Thai look at the ends of the lines.
 
@@ -465,9 +462,12 @@ None of the three has a face here, so load one. For Khmer this is Noto Serif Khm
 
 \noindent And this is the first sentence of the article, on a leading of 22 points, since the letters reach far below the line:
 
-\smallskip
-{\typeface{khmer}\language{km}\set baselineskip {22}\raggedright\noindent មនុស្សទាំងអស់ កើតមកមានសេរីភាព និងសមភាព ក្នុងផ្នែកសេចក្ដីថ្លៃថ្នូរនិងសិទ្ធិ។\par}
-\smallskip
+\begin{example}
+{\typeface{khmer}\language{km}
+\set baselineskip {22}\raggedright
+មនុស្សទាំងអស់ កើតមកមានសេរីភាព
+និងសមភាព ក្នុងផ្នែកសេចក្ដីថ្លៃថ្នូរនិងសិទ្ធិ។\par}
+\end{example}
 
 \noindent The name of the language shows how it works. \khm{ខ្មែរ} is five characters: \italic{kh}, a sign that says that the next consonant goes below, \italic{m}, a vowel, and \italic{r}. On the page the \italic{m} hangs under the \italic{kh}, and the vowel stands to the left of both, though it was typed after them. If you see such a sign by itself, or a letter that should hang and does not, the characters are in the wrong order or the face has no rules for the script. Some wrong orders look right all the same, and are noticed only when a search does not find the word. With Burmese there is one more thing to ask. Many older files are in an encoding called \italic{Zawgyi}, which uses some of the same numbers for other signs. In a face made for Unicode it comes out garbled, with wrong signs and dotted circles. Such a text has to be converted before you set it, and there are free converters.
 
