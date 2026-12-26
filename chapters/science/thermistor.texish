@@ -1,0 +1,40 @@
+\begin{figure}[h]
+\set plotareaw {135} \set plotareah {120} \set plotml {38}
+\set plotmr {8} \set plotmb {34} \set plotzeroaxis {0}
+\centerline{
+// tag::line[]
+\xrange{3.1}{4}   \xstep{0.3}
+\yrange{1}{5}     \ystep{1}
+\xlabel{$1000/T$ (K$^{-1}$)}
+\ylabel{$\ln(R/\text{kΩ})$}
+\plot{
+  \trendline[gray]{3.193 1.673  3.245 1.877  3.299 2.087
+    3.354 2.303  3.411 2.525  3.470 2.754  3.532 2.989
+    3.595 3.232  3.661 3.483  3.729 3.741  3.800 4.008
+    3.874 4.284  3.950 4.568}
+  \scatter[black]{3.193 1.673  3.245 1.877  3.299 2.087
+    3.354 2.303  3.411 2.525  3.470 2.754  3.532 2.989
+    3.595 3.232  3.661 3.483  3.729 3.741  3.800 4.008
+    3.874 4.284  3.950 4.568}
+  \annotate[black]{3.15}{4.6}{(a)}
+}
+// end::line[]
+\xrange{-20}{40}  \xstep{20}
+\yrange{-1}{2}    \ystep{1}
+\xlabel{temperature (°C)}
+\ylabel{line above table (percent)}
+\plot{
+  \yline{0}
+  \scatter[black]{-20 1.45  -15 0.61  -10 -0.02  -5 -0.46
+    0 -0.73  5 -0.85  10 -0.84  15 -0.72  20 -0.49
+    25 -0.17  30 0.24  35 0.73  40 1.29}
+  \annotate[black]{-16.7}{1.7}{(b)}
+}}
+\caption{Resistance of a thermistor of 10 kΩ, from the table of
+  its maker (Vishay, NTCLE100E3). (a) The logarithm of the
+  resistance against the reciprocal of the temperature, and the
+  straight line that fits best, with $B = 3827$ K. (b) How far
+  the line lies above the table. The largest difference is the
+  same as an error of 0.3 °C.}
+\label{fig:thermistor}
+\end{figure}

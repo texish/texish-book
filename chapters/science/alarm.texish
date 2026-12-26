@@ -1,0 +1,45 @@
+\picture {
+  // The bridge: two dividers side by side.
+  \supply{(20,215)}{4.5 V}
+  \resistor{(20,215)}{(20,155)}{30 kΩ}
+  \resistor{(20,155)}{(20,90)}{$R_T$}
+  \ground{(20,90)}
+  \supply{(85,215)}{4.5 V}
+  \resistor{(85,215)}{(85,135)}{100 kΩ}
+  \resistor{(85,135)}{(85,90)}{100 kΩ}
+  \ground{(85,90)}
+
+  // The comparator: is it colder than it should be?
+  \opamp[plus]{K}{(175,145)}{}
+  \wire{(20,155)}{(K.plus)}    \junction{(20,155)}
+  \wire{(85,135)}{(K.minus)}   \junction{(85,135)}
+
+  // The switch that silences the horn, and its lamp.
+  \supply{(50,45)}{4.5 V}
+  \switch{(50,45)}{(50,5)}{silence}
+  \junction{(50,5)}
+  \resistor{(50,5)}{(50,-50)}{100 kΩ}
+  \ground{(50,-50)}
+  \resistor{(130,5)}{(130,-25)}{1 kΩ}
+  \led{(130,-25)}{(130,-50)}{}
+  \ground{(130,-50)}
+  \junction{(130,5)}
+
+  // The switch that tests it.
+  \supply{(265,45)}{4.5 V}
+  \switch{(265,45)}{(265,5)}{test}
+  \junction{(265,5)}
+  \resistor{(265,5)}{(265,-50)}{100 kΩ}
+  \ground{(265,-50)}
+
+  // The gates.
+  \notgate{N}{(190,5)}
+  \andgate{A}{(265,140)}
+  \orgate{O}{(325,135)}
+  \wire{(50,5)}{(N.in)}
+  \wire{(K.out)}{(A.in1)}
+  \wires{(N.out) (228,5) (228,135) (A.in2)}
+  \wire{(A.out)}{(O.in1)}
+  \wires{(265,5) (298,5) (298,130) (O.in2)}
+  \terminal[above]{(O.out)}{horn}
+}
