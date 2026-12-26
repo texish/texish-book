@@ -1,0 +1,4 @@
+\use{document}
+\use{chess}
+\newgame
+\mainline{1.e4 e5 2.Nf3 d6 3.Bd4}

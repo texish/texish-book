@@ -1,0 +1,7 @@
+Warning: move.texish: chess: cannot read the move 'Bd4' in 
+the position 
+rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w (line 4, 
+column 1):
+\mainline{1.e4 e5 2.Nf3 d6 3.Bd4}
+^
+
