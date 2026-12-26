@@ -20,7 +20,7 @@ The \verb|$| is the terminal's prompt and not part of what you type. The second 
 
 Open \mono{letter.pdf} and compare it with what you typed. The words are the same, but the lines are not. Texish took your three lines for one paragraph and broke it afresh to fit the page. Where a line ends in your file makes no difference to it, so end your lines wherever you find them easiest to edit.
 
-What does matter is a \italic{blank} line. That is how you say that one paragraph is over and another begins. One blank line or five, the effect is the same.
+What does matter is a \italic{blank} line. That is how you say that one paragraph is over and another begins. One blank line or five, the effect is the same. If a line has to end at a certain place, as in an address, put two backslashes there, \verb|\\|.
 
 The first line of the file is a \italic{command}: a backslash and a name. Most commands take something in braces after the name, called an \italic{argument}. This one loads a \italic{package}, a file of further commands, and its argument says which. The package \mono{document} knows about titles, sections, lists and the other parts of an ordinary paper, and nearly everything you write will begin with it.
 
@@ -96,7 +96,7 @@ $$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}. $$
 
 If you never write mathematics, one thing here still concerns you: the dollar sign of a price is typed \verb|\$|. Forget the backslash once, and texish stops and tells you. Forget it twice in a paragraph, and what stands between the two signs is set as a formula, without a complaint.
 
-The backslash and the braces have work to do as well. To print them, type \verb|\\|, \verb|\{| and \verb|\}|. Signs such as \verb|%|, \verb|&|, \verb|#| and \verb|_| stand for themselves.
+The backslash and the braces have work to do as well. To print them, type \verb|\textbackslash|, \verb|\{| and \verb|\}|. Signs such as \verb|%|, \verb|&|, \verb|#| and \verb|_| stand for themselves.
 
 \section{When Something Is Wrong}
 

@@ -1,0 +1,37 @@
+// The two small pages shown in the section on floats. pages.zsh takes their pictures.
+// The folder images beside this file is a link to that of the book.
+\use{document}
+\geometry paper:3.5x4.4 margin:0.4in
+
+\section{Springs and Neaps}
+Twice in a month, near the new moon and near the full, the
+tide runs higher and falls lower than usual. These are the
+\italic{spring} tides, and they have nothing to do with the
+season. The Moon and the Sun are then in line with the Earth,
+and pull together.
+
+A week later the two are at right angles, and the Sun works
+against the Moon. High water is then not so high, and low
+water not so low. These are the \italic{neap} tides.
+\autoref{fig:month} shows half a month.
+
+\begin{figure}
+  \includegraphics[width=\linewidth]{images/tide-curve.png}
+  \caption{Fifteen days of tide, from springs to neaps
+    and back.}
+  \label{fig:month}
+\end{figure}
+
+The Moon has the larger part in this. The Sun is far heavier,
+but it is also far away, and what raises a tide is not the
+pull itself but the difference in pull between the near side
+of the Earth and the far side. That difference shrinks very
+quickly with distance.
+
+So the Sun by itself would raise a tide a little less than
+half as high as the Moon does. When they work together the
+two are added, and when they are at odds the smaller is taken
+from the larger.
+
+On most coasts the highest springs come a day or two after
+the new or the full moon, for the water takes time to answer.

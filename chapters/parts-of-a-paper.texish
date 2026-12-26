@@ -139,23 +139,19 @@ Some readers have asked whether he needed the second word.
 
 The same is true after a list. It is a small thing, and often wrong in print, because the blank line was put there to make the file look tidy.
 
-Verse is different from prose in one respect: its lines end where the poet ended them. In texish a line that must end is a paragraph, so leave a blank line after each. Paragraphs are indented, though, and lines of verse should not be. \verb|\set parindent {0}| takes the indent away, and because it is written inside the environment, it lasts only to the end of the quotation:
+Verse is different from prose in one respect: its lines end where the poet ended them. It has an environment of its own, \mono{verse}, in which two backslashes end a line:
 
 \begin{example}
 In \italic{Julius Caesar}, Brutus wants to march at once:
-\begin{quote}
-\set parindent {0}
-There is a tide in the affairs of men,
-
-Which, taken at the flood, leads on to fortune;
-
-Omitted, all the voyage of their life
-
+\begin{verse}
+There is a tide in the affairs of men,\\
+Which, taken at the flood, leads on to fortune;\\
+Omitted, all the voyage of their life\\
 Is bound in shallows and in miseries.
-\end{quote}
+\end{verse}
 \end{example}
 
-Between two stanzas write \verb|\medskip|, which leaves a space of half a line.
+The last line needs no backslashes, and a blank line begins a new stanza. A line of verse that is too long for the page goes on below, set in further, so that nobody takes the rest of it for a line of the poem. If the poet set a line in, begin it with \verb|\quad|, a space as wide as the type is high.
 
 \section{Notes at the Foot and in the Margin}
 
@@ -183,7 +179,7 @@ On the page it looks like this:
 \centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.9in]{chapters/parts-of-a-paper/margin.png}}}
 \medskip
 
-The note begins beside the line it was written in, and takes no room from the text, whose lines and pages are the same with it as without it. It has no number, and so no way to say which word it means. Keep it to a few words, as there is not much margin to write in, and do not put two of them close together, or the second may be printed over the end of the first. Margin notes are good for a date, a keyword, or a question to a colleague who is reading a draft.
+The note begins beside the line it was written in, and takes no room from the text, whose lines and pages are the same with it as without it. It has no number, and so no way to say which word it means. Keep it to a few words, as there is not much margin to write in, and do not put two of them close together, or the second is moved down to make room, away from the line it belongs to. Margin notes are good for a date, a keyword, or a question to a colleague who is reading a draft.
 
 \section{Names in Place of Numbers}\label{sec:labels}
 
@@ -209,25 +205,27 @@ See \autoref{sec:labels}. Verse has its place in the section
 called ``\nameref{sec:quotations}.''
 \end{example}
 
-\verb|\autoref| supplies the word as well as the number: \italic{Section} here, and \italic{Subsection}, \italic{Chapter}, \italic{Figure} or \italic{Table} where the label belongs to one of those. The space inside it never breaks, so it needs no tilde. \verb|\nameref| prints the title, exactly as it stands in the heading. Change the title, and the reference changes.
+\verb|\autoref| supplies the word as well as the number. It is \italic{Section} here, and \italic{Subsection}, \italic{Chapter}, \italic{Figure} or \italic{Table} where the label belongs to one of those. The space inside it never breaks, so it needs no tilde. \verb|\nameref| prints the title of the heading. Change the title, and the reference changes.
 
 The name is yours to choose, and the reader never sees it. Name a place for what it is about and not for where it is: \mono{sec:delay} will still be true when \mono{sec:three} has become the fifth. The \mono{sec:} in front is only a habit, but a good one. With \mono{fig:} for figures and \mono{tab:} for tables, a name says what it leads to.
 
-A label belongs to the nearest numbered thing before it: a heading, the caption of a figure or a table, or a numbered formula. The entries of a list are not among these. A label written in one belongs to the section around the list, so refer to an entry in words, as ``the third step.'' A heading with a star has no number to give, but \verb|\nameref| and \verb|\pageref| work with it as with any other. \verb|\ref| and \verb|\autoref| print nothing for it, and leave a hole in the sentence.
+A label belongs to the nearest numbered thing before it: a heading, the caption of a figure or a table, a numbered formula, or an entry of an \mono{enumerate}. With a label after the \verb|\item| you can write \verb|step~\ref{step:lull}| and get ``step 1.'' For the same entry \verb|\autoref| says ``item 1.'' A heading with a star has no number to give. \verb|\autoref| prints its title instead, as \verb|\nameref| does, and \verb|\pageref| works with it as with any other. Only \verb|\ref| has nothing to print, and leaves two question marks.
 
-If you refer to a name that is nowhere in the document, you get two question marks:
+If you refer to a name that is nowhere in the document, as here, you get two question marks:
 
-\begin{example}
-The harbors of Brittany are in \autoref{sec:britanny}.
-\end{example}
+\codefile lines:3 {parts-of-a-paper/harbors.texish}
 
-Here it is a misspelling, but it may also be a section that you have not written yet, or one that you took out. Search the finished paper for \mono{??} before you let it go. The opposite mistake is one name given to two places. Then texish warns you that the label is defined more than once, and every reference to it leads to the last of them.
+The page is made, and texish warns you:
+
+\verbatimfile lines:1-5 {parts-of-a-paper/harbors.out}
+
+Here it is a misspelling, but it may also be a section that you have not written yet, or one that you took out. You need not search the paper for question marks, since the warnings name the line of each. The opposite mistake is one name given to two places. Then texish warns you that the label is defined more than once, and every reference to it leads to the last of them.
 
 Write with labels from the first day. In a paper of three sections the numbers are easy to keep in your head, and labels look like more trouble than they are worth. But sections get moved, and then every number typed by hand has to be found and checked. A label costs a few letters at the time of writing. It also gives something to those who read on a screen: in the PDF every reference is a link to the place it names.
 
 \section{The Table of Contents}\label{sec:contents}
 
-With the headings in place, a table of contents is one word, \verb|\contents|, put where the table is to stand. Here is the file from Section~\ref{sec:sections} again, with a title and a table of contents before its first heading:
+With the headings in place, a table of contents is one word, \verb|\tableofcontents|, put where the table is to stand. Here is the file from Section~\ref{sec:sections} again, with a title and a table of contents before its first heading:
 
 \codefile lines:1-7 {parts-of-a-paper/contents.texish}
 
@@ -239,7 +237,9 @@ The headings and their text follow as they were. The page now begins so:
 
 Every numbered heading is listed, down to the third size, with the page it is on. The thanks at the end have no number and are left out. In the PDF each line is a link. A paper of a few pages needs no such table, because the reader can turn the pages faster than read it. From ten pages or so it begins to be useful, and in a report that people consult and do not read through, it is the most used page of all.
 
-There is something odd about that table. It stands before the sections it lists, so when texish sets it, the headings have not been read yet and their pages are not known. The same goes for ``see page 12'' in a paragraph on page 2.
+A title that is too long for the table can be given a short form in square brackets: \verb|\section[The Delay]{Why the Tide Is Late}|. The section keeps the long one. The contents have the short one, and so do \verb|\nameref| and the head of a book's page.
+
+There is something odd about a table of contents. It stands before the sections it lists, so when texish sets it, the headings have not been read yet and their pages are not known. The same goes for ``see page 12'' in a paragraph on page 2.
 
 Texish deals with this by setting the document more than once. The first time through, it does not know the numbers, and notes where each heading and each label comes to stand. The second time it fills in what it noted. That can move things: a table of contents that was empty now takes up half a page, and pushes a section onto the next. So texish compares, and if anything has moved it sets the document again, until all the numbers agree with the pages.
 
@@ -247,17 +247,15 @@ You see none of this, except that a long paper with a table of contents takes lo
 
 \section{Appendices and Long Papers}\label{sec:long}
 
-An \italic{appendix} holds what supports a paper but would hold up its reader: the full table of readings, a long calculation, the questions that were asked. Write \verb|\appendix| once, after the last ordinary section. It prints nothing. From there on, \verb|\section| counts with letters:
+An \italic{appendix} holds what supports a paper but would hold up its reader: the full table of readings, a long calculation, the list of questions asked. Write \verb|\appendix| once, after the last ordinary section. It prints nothing. From there on, \verb|\section| counts with letters:
 
 \begin{code}
-\section{What Is Left Out}
-
 \appendix
 \section{The Sum}\label{app:sum}
 \section{The Readings}\label{app:readings}
 \end{code}
 
-These two are A and B, and their subsections A.1, A.2 and so on. They are listed that way in the contents as well. For \verb|\autoref| they are still sections, and it would print ``Section A.'' To call one an appendix, write the word yourself, with a tilde: \verb|Appendix~\ref{app:sum}|.
+These two are A and B, and their subsections A.1, A.2 and so on. They are listed that way in the contents as well, and \verb|\autoref| says ``Appendix A.''
 
 When you spend more time looking for a paragraph than mending it, the file has grown too long. Put each section in a file of its own, and let one short file call them in:
 
@@ -267,7 +265,7 @@ When you spend more time looking for a paragraph than mending it, the file has g
 \title{The Tides of the North Coast}
 \author{Ann Shore}
 \maketitle
-\contents
+\tableofcontents
 
 \include{parts/moon.texish}
 \include{parts/coast.texish}
@@ -288,11 +286,11 @@ While you work on one section, you may not want to wait for the others. Two slas
 // \include{parts/readings.texish}
 \end{code}
 
-What refers to the missing parts will show question marks, and the sections will have other numbers. Both are put right as soon as the slashes are gone.
+What refers to missing parts will show question marks, with a warning, and the sections will have other numbers. Both are put right once the slashes are gone.
 
 This book is in parts too. Its main file is some twenty lines long, and each chapter is a file.
 
-A web address has two slashes in it as well. Write it as \verb|\url{https://…}|, in the text and in notes, or the rest of its line is lost.
+A web address has two slashes in it as well, but after a colon they begin no comment. Write it as \verb|\url{https://…}| all the same, to make it a link in the PDF.
 
 \section{A Whole Paper}
 
@@ -303,19 +301,19 @@ Here is a complete paper, \mono{late-tide.texish}. Everything in it has been in 
 The source of each page stands before the page.
 
 \eject
-\codefile lines:1-44 {parts-of-a-paper/late-tide.texish}
+\codefile lines:1-42 {parts-of-a-paper/late-tide.texish}
 
 \medskip
 \centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.85in]{chapters/parts-of-a-paper/late-tide-1.png}}}
 \medskip
 
-\codefile lines:46-80 {parts-of-a-paper/late-tide.texish}
+\codefile lines:44-78 {parts-of-a-paper/late-tide.texish}
 
 \medskip
 \centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.85in]{chapters/parts-of-a-paper/late-tide-2.png}}}
 \medskip
 
-Go through the source with the pages beside it, and see how little of it says anything about looks. There is no size in it, no typeface, and no space except the one setting for the verse. It says that this is a title, that these are steps, that this belongs in a note. How such things should look was decided once, in the package, and can be decided differently later without touching a word of the paper. That is worth holding on to when you are tempted to put something in bold because it is important. Ask what it \italic{is}, and there is often a part of the paper made for it.
+Go through the source with the pages beside it, and see how little of it says anything about looks. There is no size in it, no typeface and no space. It says that this is a title, that these are steps, that this belongs in a note. How such things should look was decided once, in the package, and can be decided differently later without touching a word of the paper. That is worth holding on to when you are tempted to put something in bold because it is important. Ask what it \italic{is}, and there is often a part of the paper made for it.
 
 Then try the paper out. Put a new section in front of the first:
 

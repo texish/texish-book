@@ -1,0 +1,51 @@
+\chapter{The Noon Mark}\label{ch:noon}
+
+The oldest sundial is a stick. Put one upright in level
+ground on a clear morning, and mark where the tip of its
+shadow falls. Do so again every quarter of an hour. The marks
+draw in toward the stick until the middle of the day, and
+then they draw away.
+
+\section{The Shortest Shadow}
+
+The shortest shadow of the day falls when the Sun stands
+highest. At that moment the Sun is due south, so the shadow
+points due north. A line drawn along it is a \italic{noon
+mark}. Cut into a window sill or a church floor, it tells
+noon on every sunny day of the year.
+
+It is hard to see when a shadow is shortest, for at noon its
+length hardly changes. There is a better way. Draw a circle
+with the foot of the stick at its center, wide enough that
+the noon shadow ends well inside it. Mark where the tip of
+the shadow crosses it before noon, and where it crosses it
+again after. A line from the stick to the point halfway
+between the two runs north, as Figure~\ref{fig:circle} shows
+from above.
+
+// tag::figure[]
+\begin{figure}[h]
+  \centerline{\include{drawings/circle.texish}}
+  \caption{Finding north with a stick and a circle}
+  \label{fig:circle}
+\end{figure}
+// end::figure[]
+
+// tag::exercise[]
+\begin{exercise}
+A stick one meter high throws a noon shadow one meter long.
+How high is the Sun?
+\end{exercise}
+\begin{solution}
+The stick and its shadow are the two equal sides of a right
+triangle, so the Sun stands 45 degrees above the horizon.
+\end{solution}
+// end::exercise[]
+
+\section{What the Mark Is Good For}
+
+Before the railways, a town took its time from marks like
+these. The clock in the tower was set by the noon mark below
+it, and nobody minded that noon in the next town came a
+minute earlier. A mark of your own will show you how far the
+time on your wrist has moved away from the time in the sky.

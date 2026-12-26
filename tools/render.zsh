@@ -3,6 +3,8 @@
 #
 #     tools/render.zsh                    main.pdf
 #     tools/render.zsh first-document     that chapter alone, as chapter-first-document.pdf
+#
+# A chapter alone lacks the labels of the others, so a warning that there is no such label does not count there.
 here=${0:A:h:h}
 engine=$here/.engine/bin/texish
 [[ -x $engine ]] || { echo "no engine: run tools/engine.zsh first"; exit 1 }
@@ -19,4 +21,5 @@ fi
 result=$?
 print -r -- "$said"
 [[ $result == 0 ]] || exit $result
+[[ -z $1 ]] || said=$(print -r -- "$said" | grep -v 'Warning: .*: there is no label ')
 [[ "$said" != *Warning:* ]] || exit 1

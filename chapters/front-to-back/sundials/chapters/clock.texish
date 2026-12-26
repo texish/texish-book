@@ -1,0 +1,39 @@
+// tag::opening[]
+\chapter{Why the Dial Is Not the Clock}\label{ch:clock}
+
+\epigraph{I count only the sunny hours.}
+  {a motto of old sundials}
+// end::opening[]
+
+A good sundial and a good clock seldom agree. Neither of them
+is wrong. They are telling two kinds of time, and there are
+two reasons why these differ.
+
+\section{The Place}
+
+The Sun takes four minutes to pass from one degree of
+longitude to the next. A clock shows the time of a whole
+zone, which is that of one meridian in it. If you live a
+degree west of that meridian, your noon comes four minutes
+after the clock's.
+
+\begin{exercise}
+A town lies seven and a half degrees west of the meridian
+that its clocks keep. By how much is its sundial behind them,
+on this account alone?
+\end{exercise}
+\begin{solution}
+Four minutes for each degree makes $4 \times 7.5 = 30$
+minutes. The dial shows noon when the clocks show half past
+twelve.
+\end{solution}
+
+\section{The Season}
+
+The Earth goes round the Sun on a path that is not quite a
+circle, and its axis leans. For both reasons the days from
+one noon to the next are not all equally long. The dial falls
+behind and catches up again in the course of a year. In the
+middle of February it is some fourteen minutes slow, and at
+the beginning of November sixteen minutes fast. The figures
+are in Appendix~\ref{app:year}.

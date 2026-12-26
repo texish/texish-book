@@ -20,14 +20,12 @@ Anyone who spends a week by the sea finds that the tide does
 not keep our hours. If it is high at noon on Monday, it is
 high at ten to one on Tuesday, and on Saturday not until after
 four. Longfellow noticed the return and left out the delay:
-\begin{quote}
-\set parindent {0}
-The tide rises, the tide falls,
-
+\begin{verse}
+The tide rises, the tide falls,\\
 The twilight darkens, the curlew calls.\footnote{Henry
 Wadsworth Longfellow, ``The Tide Rises, the Tide Falls,''
 1880.}
-\end{quote}
+\end{verse}
 The reason is in \autoref{sec:moon}, and its limits are in
 \autoref{sec:limits}.
 
@@ -49,7 +47,7 @@ times every day. It does not:
 
 There are two tides in that time, so high waters are about
 12 hours and 25 minutes apart.\marginpar{The sum is in
-Appendix~\ref{app:sum}.}
+\autoref{app:sum}.}
 
 \section{What Is Left Out}\label{sec:limits}
 The Sun raises a tide too, a little less than half as strong

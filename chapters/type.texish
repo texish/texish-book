@@ -1,0 +1,381 @@
+\chapter{Type}\label{ch:type}
+
+// A line of the specimen: what the face is called in English, its name in texish, what there is of it, and a sample.
+\def specimen title name cuts sample {
+  \needspace{48pt}
+  \vskip 5pt plus 2pt
+  \noindent\bold{\title}\quad\mono{\name}\hfill{\small\italic{\cuts}}\par
+  \nobreak\vskip 2pt
+  {\font \name 11 regular\noindent\ignorespaces\sample\par}
+}
+// The top of a page from chapters/type, in the frame that such pictures have in the other chapters.
+\def smallpage file {
+  \par\nobreak\medskip
+  \centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.2in]{chapters/type/\file.png}}}
+  \medskip
+}
+
+A reader takes in the type before the first word. It says that this is a novel, or a report, or a notice about parking, and then, if it is any good, it gets out of the way. Up to now you have let texish choose. In this chapter you choose: the letters themselves, how large they are and how far apart the lines stand, and what the headings look like above them.
+
+There are fewer decisions here than there seem to be. One face for the text, a size, a leading, and perhaps a second face for the headings will settle nearly everything, and they are a few lines at the top of the file.
+
+\section{Faces and Families}
+
+A \italic{typeface}, or \italic{face} for short, is one design of the alphabet: its capitals, small letters, figures and marks, drawn to be used together. The face you are reading is called EB Garamond. Faces come in \italic{families}, whose members are drawn to go with one another. This is the family of Latin Modern, the face of your letter in the first chapter:
+
+\begin{example}
+\font lmroman 12 regular
+High water. \italic{High water.} \bold{High water.}
+\sans{High water.} \mono{High water.}
+\end{example}
+
+The first line of the example chooses the face, in a way the next section explains. The members differ in several respects. \italic{Weight} is how heavy the strokes are: regular and bold here, and in some families light, medium, semibold and black as well. \italic{Slope} is upright or italic. An italic is not the upright letters pushed over: look at the \italic{a} and the \italic{e} above, which are drawn afresh. Upright letters that are pushed over are called \italic{slanted}, and a few families have those too. A \italic{serif} is the small stroke that finishes the end of a larger one, and a face without them is a \italic{sans serif}. In a \italic{typewriter} face every letter has the same width.
+
+\italic{Size} is measured in points, of which there are 72 to the inch. It is the height of the block of metal, the \italic{body}, that once carried the letter, and not of any letter you could put a ruler to, so two faces of one size may not look equally large. The specimens below show that plainly, for every one of them is set at 11 points.
+
+These are the faces for ordinary text that come with texish. The name in typewriter type is the one you use for it in a document.
+
+\specimen{Latin Modern}{lmroman}{regular, bold, italic, slanted, small capitals; sans; typewriter}{High water at the quay is at 6:40 and 19:05. \italic{The ebb begins within the hour.} \bold{Keep clear of the bar.} \smallcaps{Harbor Office}}
+\specimen{New Computer Modern}{newcm}{regular, bold, italic, small capitals}{High water at the quay is at 6:40 and 19:05. \italic{The ebb begins within the hour.} \bold{Keep clear of the bar.} \smallcaps{Harbor Office}}
+\specimen{EB Garamond}{ebgaramond}{five weights, each with an italic; small capitals}{High water at the quay is at 6:40 and 19:05. \italic{The ebb begins within the hour.} \bold{Keep clear of the bar.} \smallcaps{Harbor Office}}
+\specimen{Alegreya}{alegreya}{six weights, each with an italic; small capitals}{High water at the quay is at 6:40 and 19:05. \italic{The ebb begins within the hour.} \bold{Keep clear of the bar.} \smallcaps{Harbor Office}}
+\specimen{Gentium Plus}{gentium}{regular, bold, italic, small capitals}{High water at the quay is at 6:40 and 19:05. \italic{The ebb begins within the hour.} \bold{Keep clear of the bar.} \smallcaps{Harbor Office}}
+\specimen{Gentium Book Plus}{gentiumbook}{regular, bold, italic, small capitals}{High water at the quay is at 6:40 and 19:05. \italic{The ebb begins within the hour.} \bold{Keep clear of the bar.} \smallcaps{Harbor Office}}
+\specimen{Noto Serif}{noto}{regular, bold, italic; a sans in nine weights}{High water at the quay is at 6:40 and 19:05. \italic{The ebb begins within the hour.} \bold{Keep clear of the bar.} \sans{Harbor Office}}
+\specimen{PT Sans Narrow}{pt}{regular and bold}{High water at the quay is at 6:40 and 19:05. \bold{Keep clear of the bar.}}
+\specimen{Cinzel}{cinzel}{capitals, with smaller ones for the small letters; six weights}{High water at the quay is at 6:40 and 19:05. \bold{Harbor Office}}
+\specimen{JetBrains Mono}{jetbrains}{eight weights, each with an italic}{High water is at 6:40 and 19:05. \italic{Mind the ebb.}}
+\vskip 8pt plus 2pt
+
+Noto looks a size larger than Garamond, though it is not. Its small letters are taller for its size. The height of a letter such as \italic{x} is called the \italic{x-height}, and it says more about how large a face looks than the number of points does.
+
+There are more faces than these. Some are for scripts such as Hebrew, Arabic, Hindi and Chinese, which have a later chapter to themselves. Others hold signs for music and chess.
+
+\section{Choosing a Face}
+
+The line that chooses the face of your text is this one:
+
+\begin{code}
+\use{document}
+\font ebgaramond 11 regular
+\end{code}
+
+The command \verb|\font| takes the name of the face, the size in points, and the style. It must come after \verb|\use{document}|, because the package chooses a face too, Latin Modern at 10 points, and the later choice holds. A name texish does not have is an error, and no page is made:
+
+\verbatimfile{type/notice.out}
+
+Not everything on the page is your text. Headings, page numbers and running heads are set by the package, which must be told separately:
+
+\begin{code}
+\use{document}
+\def docfont {ebgaramond}
+\def headingfont {cinzel}
+\font \docfont 11 regular
+\end{code}
+
+The line \verb|\def docfont| does not change the text. That is the work of the \verb|\font| line, which may name \verb|\docfont| in place of the face, so that the name is written once.
+
+The face of all that the packages set for you is \verb|\docfont|, and that of titles and headings is \verb|\headingfont|. If you leave the second out, headings are in \verb|\docfont|, which is what most documents want. A line with \verb|\def| gives a meaning to a name; a later chapter explains it fully, and until then you can use it as it stands here. Mind that the name after \verb|\def| is written without its backslash.
+
+Which face, then? Begin with what the page is for.
+
+\bold{A book} is read for hours. Choose a face with a true italic and small capitals, and nothing that calls attention to itself. EB Garamond is light, narrow and at home with history and fiction; set it at 11 or 12 points, for it looks small. Alegreya has more life in it, and was drawn for literature. Gentium is the plain one of the three, and has a very wide range of accented letters.
+
+\bold{A paper} is searched as much as it is read, and may be full of formulas. Those are set in Latin Modern whatever the text is in, so Latin Modern text is the safe choice for mathematics: the \italic{x} in the sentence and the $x$ in the formula are then the same letter. For a report without formulas, Noto Serif stays clear on a screen and on an office printer.
+
+\bold{A notice} is read standing up, in a few seconds. A sans serif in a heavy weight does that well, large, with much white around it. PT Sans Narrow gets a long line onto a small sheet. Cinzel, whose letters are after the inscriptions of Rome, has only capitals and is for a title or a plaque, never for a paragraph.
+
+If you want a second face for the headings, choose one that is plainly different from the first, a sans serif above a serif or capitals above small letters. Two faces that are nearly alike look like a mistake. A third is seldom needed. As \verb|\headingfont|, PT Sans Narrow can be named as it is. The sans serif member of a family is asked for in the style of the heading, as the last section of this chapter shows.
+
+\subsection*{The Typewriter Face}
+
+The words you set with \verb|\mono| are in the typewriter member of the family. Few families have one, and for the others texish uses Latin Modern's. (The same goes for \verb|\sans|.) Beside a face with a small x-height it looks too large, and you can ask for it to be fitted:
+
+\begin{example}
+\font ebgaramond 12 regular
+Send the file \mono{tides.texish} to the printer.
+
+\set monoscale {matchlowercase}
+Send the file \mono{tides.texish} to the printer.
+\end{example}
+
+The second line makes the small letters of both faces equally tall. To use another typewriter face altogether, name it: \verb|\set monofont {jetbrains}|. The listings that \mono{code} sets are in JetBrains Mono already.
+
+\section{A Change in One Place}
+
+For a word or two, the commands you know are enough: \verb|\italic|, \verb|\bold| and the rest take the braces after them as the text to change. The command \verb|\font| works another way. It changes everything that follows, until the end of the group it is in. A \italic{group} is whatever stands between a brace and its partner, or between \verb|\begin| and \verb|\end|:
+
+\begin{example}
+The sign on the door said {\font cinzel 11 bold closed}, and the
+one in the window {\font lmroman 11 {sans bold} back at two}.
+\end{example}
+
+The opening brace comes before the command, not after it. A style of more than one word, such as \mono{sans bold}, goes in braces of its own.
+
+A family may lack the weight or the italic you ask for. Noto Serif has no semibold, and Cinzel no italic. You then get the nearest it does have, and a warning that says what was missing and what was set in its place: for these two, the bold and the upright letters.
+
+If you want another face and nothing else changed, there is \verb|\typeface|. After \verb|\typeface{noto}| the text goes on in Noto, in the size and style it had.
+
+To change only the size, there is \verb|\fontsize|, as in \verb|\fontsize{8}|, and there are names for a set of sizes that go together:
+
+\begin{example}
+{\footnotesize footnotesize} {\small small}
+{\normalsize normalsize} {\large large}
+{\Large Large} {\LARGE LARGE} {\huge huge}
+\end{example}
+
+These run from 8 points to 20, with \verb|\normalsize| at 10. Being fixed, they suit a text of 10 points or so. In a text of 12 points \verb|\small| is a great deal smaller, and \verb|\fontsize{0.9em}| is the better way to say it: an \italic{em} is the size of the type around it, so this is nine tenths of that, whatever it is.
+
+A whole paragraph in another size needs one more thing. The distance between lines changes with the size, but texish spaces the lines of a paragraph when the paragraph ends. If the group has closed by then, small type is set with the spacing of the large. End the paragraph inside the group, with a blank line before the closing brace:
+
+\begin{example}
+{\small
+The harbor office posts the times of high water every morning, and
+by eight o'clock there is always somebody reading them who has no
+boat at all.
+
+}
+\end{example}
+
+\subsection*{Color}
+
+Color works in the same two ways. There is a command for a few words and one for the rest of the group:
+
+\begin{example}
+The flags for a gale are \textcolor{firebrick}{red}.
+{\color{#1f3a5f}Everything in this group is dark blue,} and this
+is not.
+\end{example}
+
+A color is given by one of the names that web pages use, such as \mono{navy}, \mono{firebrick} or \mono{darkgreen}, or by a number sign and six digits, two each for red, green and blue. The digits count in sixteens, from 0 to 9 and on from \italic{a} to \italic{f}, so that \mono{00} is none of a color and \mono{ff} is all of it. Text in color has to stay dark to be read, since thin strokes give the eye very little of it to see. One color besides black is usually enough, kept for one purpose, such as headings. If the pages may be printed in black, do not let a meaning depend on it.
+
+\section{Size, Leading and Measure}
+
+Three numbers decide whether a page of text is pleasant to read. The first is the size. The second is the \italic{leading}, the distance from the foot of one line to the foot of the next, named after the strips of lead that printers put between their lines. The third is the \italic{measure}, the length of a line.
+
+They cannot be chosen one at a time. At the end of each line the eye goes back and finds the next. The longer the line, the farther it travels, and the more white it needs between the lines to arrive at the right one. Here is a paragraph that ignores this:
+
+\begin{example}
+\font ebgaramond 9 regular
+\set baselineskip {9.5pt}
+Call me Ishmael. Some years ago---never mind how long
+precisely---having little or no money in my purse, and nothing
+particular to interest me on shore, I thought I would sail about a
+little and see the watery part of the world. It is a way I have of
+driving off the spleen and regulating the circulation.
+\end{example}
+
+The lines are long, the letters small, and the rows so close that it is easy to read one twice.
+
+The leading is the setting \mono{baselineskip}, for the line that letters stand on is their \italic{baseline}. You need not always set it. Whenever you choose a size, texish makes the leading one and a fifth times the size: 12 points for type of 10, and 13.2 for type of 11. That is a sound middle. To have another, set it after the size:
+
+\begin{code}
+\font ebgaramond 11 regular
+\set baselineskip {14pt}
+\end{code}
+
+It then holds through italics, bold and other faces, until you choose another size or the group ends. A new size puts it back to one and a fifth, so a leading of your own has to be set again after it.
+
+Here are the same words, with the three numbers changed:
+
+\begin{example}
+\noindent
+\parbox{4.2in}{\font ebgaramond 11 regular
+\set baselineskip {14pt}
+Call me Ishmael. Some years ago---never mind how long
+precisely---having little or no money in my purse, and nothing
+particular to interest me on shore, I thought I would sail about a
+little and see the watery part of the world. It is a way I have of
+driving off the spleen and regulating the circulation.}
+\end{example}
+
+The command \verb|\parbox| sets its text to the width you give, here only to show a shorter line.
+
+Give more leading to long lines, to heavy type, and to faces with a tall x-height, which fill the space between the lines. Give less to short lines, as in a narrow column, and to large type: a title in two lines wants hardly more leading than its size.
+
+For the measure, count characters, with the spaces among them. A line of 45 to 75 is comfortable, the longer ones in a book and the shorter in a column. Below 40, justified lines have too few spaces to stretch, and gaps open between the words. The second example has about 70 to the line, and the first some 105. This book goes past the upper limit, with 80 and more, and has 15 points of leading for type of 12. You do not set the measure itself; it is what the margins leave of the paper, as the last chapter showed. So if your lines come out too long, you have three cures: larger type, wider margins, or two columns.
+
+A good order to work in is this. Choose the face, and the size at which it reads well: 10 to 12 points for a book, and 9 to 11 for a paper. Set the margins until a line holds about 66 characters. Then print a page, on paper, and adjust the leading by half a point at a time until neither the lines nor the white between them is what you notice first.
+
+\section{Small Capitals and Figures}
+
+\italic{Small capitals} are capitals about as tall as an \italic{x}. They let you set a word in capitals without shouting:
+
+\begin{example}
+\smallcaps{Call me Ishmael.} Some years ago---never mind how long
+precisely---having little or no money in my purse, \dots
+
+The \allsmallcaps{RMS} \italic{Titanic} struck the ice at 11:40
+\allsmallcaps{PM} on 14 April 1912.
+\end{example}
+
+The command \verb|\smallcaps| changes the small letters and leaves the capitals at full height, which suits names and the opening words of a chapter. The command \verb|\allsmallcaps| changes the capitals too, and is the one for abbreviations. A whole row of capitals such as \allsmallcaps{NATO} or \allsmallcaps{RMS} otherwise stands out from its line more than its meaning deserves. Small capitals are good in running heads as well. For stressing a word in a sentence, italics are the custom.
+
+True small capitals are drawn for the purpose, with strokes as heavy as those of the letters around them. Made ones are only capitals set in a smaller size, and they come out thin:
+
+\begin{example}
+\font ebgaramond 16 regular
+True: \smallcaps{Harbor Office}
+
+Made: H{\fontsize{11}ARBOR} O{\fontsize{11}FFICE}
+\end{example}
+
+Texish does not make them for you. In a face that has none, such as Noto Serif, the words are set in ordinary small letters, and a warning tells you so. The specimen says which faces have them.
+
+Figures come in two kinds. \italic{Lining} figures are all as tall as capitals and stand in a row. \italic{Old-style} figures rise and fall as small letters do, so a date in a sentence blends with the words. Which you get depends on the face:
+
+\begin{example}
+{\font ebgaramond 12 regular Krakatoa erupted in 1883, and the
+earth shook San Francisco in 1906.}
+
+{\font alegreya 12 regular Krakatoa erupted in 1883, and the
+earth shook San Francisco in 1906.}
+\end{example}
+
+Both sentences ask for nothing, and get what the designer thought usual. Alegreya begins with old-style figures, and the other faces for text with lining ones. Several faces have both, and let you choose. Such a choice is called a \italic{feature} of the face, and you ask for it with \verb|\fontfeatures|:
+
+\begin{example}
+\font ebgaramond 12 regular
+\fontfeatures{oldstyle proportional}
+Krakatoa erupted in 1883, and the earth shook \italic{San
+Francisco in 1906}.
+\end{example}
+
+The choice holds to the end of the group, through every change of face, size and style. Near the top of the document it reaches the headings, the notes and the page numbers as well, and only formulas keep their own figures. In EB Garamond the old-style 1 is like a small capital \allsmallcaps{I}. The form is an old one, and not every reader will know it, so look at your own dates before you decide.
+
+The second word is about width. \italic{Proportional} figures are each as wide as they need to be, which suits a sentence. \italic{Tabular} ones are all of one width, so that in a column every digit stands under another. That is what a table wants, or a list of years:
+
+\begin{example}
+\font alegreya 16 regular
+\set parindent {0}
+1911 The South Pole
+
+1953 Mount Everest
+
+\medskip
+\fontfeatures{lining tabular}
+1911 The South Pole
+
+1953 Mount Everest
+\end{example}
+
+Latin Modern, New Computer Modern, EB Garamond and Alegreya have both lining and old-style figures. Gentium, Noto Serif and PT Sans Narrow have lining ones only, and if you ask them for the others, a warning says that the feature is not there. If you are setting a history, full of dates, that may be the thing that decides the face.
+
+Other features have names of four letters, which the makers of a face list in its description. \mono{zero}, for one, puts a stroke through the zero in some typewriter faces, so that nobody takes it for the letter. Listings do not follow \verb|\fontfeatures|, because figures chosen for a sentence would be out of place in them. They have settings of their own, \mono{codefeatures} for \mono{code} and \mono{verbatimfeatures} for \mono{verbatim}:
+
+\begin{example}
+\set verbatimfeatures {zero}
+\begin{verbatim}
+Buoy O7, channel 10
+\end{verbatim}
+\end{example}
+
+\section{Letters That Touch}
+
+Certain letters get in each other's way. The hook of an \italic{f} runs into the dot of an \italic{i}, and for more than five centuries printers have cast such pairs as one piece of type, called a \italic{ligature}. Texish uses the ones that a face has, without being asked:
+
+\begin{example}
+\font ebgaramond 20 regular
+The office, a fjord, five waffles.
+\end{example}
+
+There is one place where a ligature is wrong. When a word is made of two parts, the parts should not be tied together where they meet: a \italic{shelfful} is a shelf and a \italic{-ful}. Texish knows the common endings and some such words, but not all. If it joins two letters that ought to stay apart, put an empty pair of braces between them:
+
+\begin{example}
+\font lmroman 24 regular
+shelfful, cufflinks, cuff{}links
+\end{example}
+
+The first word came out right by itself. In the second the \italic{l} is tied to the letters before it, and in the third it stands clear. You will seldom need this, but look for it in a title, where a wrong tie is easily seen.
+
+\italic{Kerning} is the other half of the matter. Some pairs of letters leave a hole between them if each keeps its full width, so a face carries a list of pairs to be moved together, and texish follows it. Here are a few words with their kerning, and then with each letter in a box of its own, which prevents it:
+
+\begin{example}
+\font ebgaramond 24 regular
+AVAST, Toby
+
+\mbox{A}\mbox{V}\mbox{A}\mbox{S}\mbox{T}, \mbox{T}\mbox{o}by
+\end{example}
+
+In the size of a text you would hardly notice the difference in one word, but you would feel it in a page. In a large title the pairs can be seen one by one. If one of them still looks loose there, close it by hand with a small negative \verb|\kern|, as in \verb|L\kern{-2pt}Y|. What you write takes the place of the pair's own kerning and is not added to it, so a small number may leave the pair looser than before. Go on by half a point at a time until it looks right.
+
+\section{A Face of Your Own}
+
+A face that does not come with texish is a file, ending in \mono{.otf} or \mono{.ttf}, or more often several, one for each member of the family. Put them beside your document and load each under one name, which you choose:
+
+\codefile region:own {type/own.texish}
+
+\smallpage{own}
+
+From there on \mono{playfair} is a face like any other, and may be the \verb|\docfont| or the \verb|\headingfont| of the whole document. You need not say which file is the italic and which the bold, because each file says so itself. Load what you use. If the text asks for a member you have not loaded, you get the nearest and a warning, as with any other family. Without the file for the bold, the regular would be thickened to stand in for it, which is a makeshift.
+
+The place of a file is reckoned from the folder of your main document, so the folder can be moved to another computer and still work. That is a good reason to keep the files with the document and not to rely on what happens to be installed.
+
+Before you load a face, read its license. Many that may be used on your own computer may not be put in a document that is sold or passed on, and a PDF carries its faces inside it. The Playfair Display above is under the Open Font License, as many good faces are, and that allows both.
+
+\section{The Look of Headings}
+
+By now the text is as you want it, and the headings are still as \mono{document} makes them. Here is the top of a page with two sections:
+
+\smallpage{plain}
+
+To change them, you do not touch the sections. You say once, at the top, how a section is to look, and every one follows. There are three things to say it with:
+
+\codefile region:style {type/styled.texish}
+
+With these lines in front of it, the same page becomes this one:
+
+\smallpage{styled}
+
+The first line is a \italic{style}. It holds the commands that say how the letters look, a \verb|\font| and here a \verb|\color|, and texish runs them each time it sets the title of a section. Everything between the outer braces is the style, and it replaces the old one whole, which is why the face and the size are named again. Because the face is given as \verb|\headingfont|, it still follows that setting if you change your mind. To have headings in a sans serif, name a family that has one, and say \mono{sans} in the style: \verb|\font noto 13 {sans bold}|.
+
+The other two lines are the space above and the space below. The first length is what you want, and \mono{plus} and \mono{minus} say how much it may grow or shrink to help a page come out even. Whatever you choose, keep more space above a heading than below, so that it belongs to the text it introduces.
+
+If you want only to add to a style and keep what is there, use \verb|\addto|:
+
+\begin{example}
+\addto quotestyle {\color{#1f3a5f}}
+\set quoteindent {40pt}
+\begin{quote}
+Yes, as every one knows, meditation and water are wedded for ever.
+\end{quote}
+\end{example}
+
+The names follow a pattern, first the thing and then the part of it. The look of a subsection is \verb|\subsectionstyle|, that of a caption \verb|\captionstyle|, and there are \verb|\titlestyle|, \verb|\chapterstyle| and \verb|\quotestyle|. The space above goes by names such as \mono{subsectionabove} and \mono{quoteabove}. In \mono{book}, \verb|\headlinestyle| is the running head. A style is made with \verb|\def|, and a measure or a color with \verb|\set|.
+
+\subsection*{Another Arrangement}
+
+A style cannot move a heading to the middle or put a line under it. That is the business of its \italic{layout}, which is given the number and the title and arranges them:
+
+\codefile region:layout {type/layout.texish}
+
+Read it as a recipe. The words \mono{num} and \mono{title} after the name stand for what texish hands over, and \verb|\num| and \verb|\title| inside the braces say where they go. This layout leaves the number out, by not mentioning it. The command \verb|\centerpar| centers what it is given, in several lines if it needs them. A layout has to ask for the style itself, as \verb|\sectionstyle| does here. The \verb|\strut| is an invisible upright as tall as a line, which keeps the rule at one distance whether or not the title has a \italic{p} or a \italic{g} that hangs down, and \verb|\hrule| is the rule. The result:
+
+\smallpage{layout}
+
+A layout changes nothing but the look. Sections are still counted, still listed in the contents, and still kept on the same page as the text below them, whatever you do here.
+
+\subsection*{A Theme}
+
+When you have a look that pleases you, move it out of the document into a file of its own. This is \mono{harbor.texish}, whole:
+
+\codefile{type/harbor.texish}
+
+There is one thing in it you have not met. The command \verb|\ifgiven| looks whether there is a number, and sets it with a space after it if there is; a section made with \verb|\section*| has none, and then the title stands alone.
+
+Such a file is called a \italic{theme}. Put it beside the document and use it as you use a package:
+
+\begin{code}
+\use{document}
+\use{harbor}
+\end{code}
+
+The same two sections, with the theme:
+
+\smallpage{themed}
+
+The theme loads \mono{document} itself, so that it can be sure of having something to change. Anything you say after \verb|\use{harbor}| holds over the theme, so one document can depart from it in one respect and keep the rest. To change the face of the text, say \verb|\font| again too, for the one in the theme has already done its work. The next report needs only the same line, and when you decide that the blue is too bright, you change it in one place for all of them.
+
+Set a long document with your theme, and look at ten pages side by side. If the headings are the first thing you see on every one, they are too large or too dark. When what you see is the text, in even gray blocks, with the headings to be found as soon as you look for them, leave it alone.
+
+You have now decided about the page and about the type on it. A book needs more than good pages: a title page, a table of contents, front matter with numbers of its own, an end as well as a beginning. The next chapter puts those around the text.

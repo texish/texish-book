@@ -1,0 +1,6 @@
+\include{look.texish}
+\include{labels.texish}
+\mainmatter
+\setcounter{chapter}{3}
+\set pageno {11}
+\include{chapters/setting-up.texish}

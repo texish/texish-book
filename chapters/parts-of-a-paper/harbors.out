@@ -1,0 +1,7 @@
+$ texish harbors.texish
+Warning: harbors.texish: \autoref: there is no label
+'sec:britanny' (line 3, column 32):
+The harbors of Brittany are in \autoref{sec:britanny}.
+                               ^
+
+wrote harbors.pdf

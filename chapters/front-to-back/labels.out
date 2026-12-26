@@ -1,0 +1,3 @@
+$ texish sundials.texish --write-labels labels.texish
+wrote labels.texish
+wrote sundials.pdf

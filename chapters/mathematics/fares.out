@@ -1,0 +1,6 @@
+$ texish fares.texish
+texish: fares.texish: a formula cannot have a blank line in
+it: the sign that ends the one that begins here is missing
+(line 2, column 17):
+The ferry costs $4 each way.
+                ^

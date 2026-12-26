@@ -10,11 +10,21 @@
 \copyrightpage{Copyright © 2026 Edward A. Maxedon, Sr.
 
 Draft. Set with texish.}
-\contents
+\tableofcontents
 
 \mainmatter
 \include{chapters/first-document.texish}
+\include{chapters/paragraphs.texish}
 \include{chapters/parts-of-a-paper.texish}
+<<<<<<< HEAD
 \include{chapters/many-scripts.texish}
+=======
+\include{chapters/tables-and-figures.texish}
+\include{chapters/mathematics.texish}
+\include{chapters/code.texish}
+\include{chapters/the-page.texish}
+\include{chapters/type.texish}
+\include{chapters/front-to-back.texish}
+>>>>>>> third-group
 
 {\include{covers/back.texish}\thebackcover}
