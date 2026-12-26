@@ -7,7 +7,7 @@
 \font \docfont 10 regular
 \set baselineskip {14pt}
 \def runninghead {}
-\def usfmwjstyle {}
+\set usfmredletter {0}
 
 \frontcover{
   \at{153 285}{\font \docfont 40 regular Luke 15}
@@ -17,7 +17,6 @@
   \at{153 188}{\font \docfont 12 italic and the lost son}
   \at{153 50}{\font \docfont 9 regular World English Bible}
 }
-\set pageno {2}
 \copyrightpage{This is the fifteenth chapter of the Gospel of
 Luke, with Psalm 23 after it, in the World English Bible. The
 translation is in the public domain. You may copy this booklet
@@ -25,9 +24,9 @@ and give it away.
 
 The headings and the words on the cover are not part of the
 translation.}
-\usfm{luke15.usfm}
+\usfm[chapters:15]{luke.usfm}
 \eject
-\usfm{psalm23.usfm}
+\usfm[chapters:23]{psalms.usfm}
 \backcover{
   \at{153 62}{\font \docfont 9 regular The translation is at}
   \at{153 50}{\font \docfont 9 regular worldenglish.bible}

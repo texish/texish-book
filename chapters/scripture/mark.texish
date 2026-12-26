@@ -8,8 +8,9 @@
 \font \docfont 11 regular
 \set baselineskip {13.25pt}
 \hyphenation{Beth-any}
-\def usfmwjstyle {}
-\def runninghead {\headlinestyle\hfil\usfmbook\hfil}
+\set usfmredletter {0}
+\set usfmnotesby {page}
+\def runninghead {\headlinestyle\hfil\usfmbook~\usfmrange\hfil}
 // end::look[]
 
 \frontcover{
@@ -17,7 +18,6 @@
   \at{198 370}{\font \docfont 56 regular Mark}
   \at{198 60}{\font \docfont 11 regular World English Bible}
 }
-\set pageno {2}
 // tag::inside[]
 \copyrightpage{The World English Bible is in the public domain.
 You may copy this booklet and give it away.

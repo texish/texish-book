@@ -1,5 +1,6 @@
 #!/bin/zsh
-# pages.zsh: set the files of this chapter and take the pictures of their pages that the chapter shows.
+# pages.zsh: set the files of this chapter and take the pictures of their pages that the chapter shows,
+# and what texish says of two of them.
 # Run it again when one of the files or the engine changes. It needs pdftoppm, of poppler.
 #
 #     chapters/scripture/pages.zsh
@@ -29,7 +30,7 @@ made look
 page look 1 look-luke
 page look 5 look-psalm
 made columns
-page columns 2 columns
+page columns 1 columns
 made dummy
 page dummy 1 dummy-front
 page dummy 2 dummy-back
@@ -37,10 +38,19 @@ made luke
 page luke 1 luke-front
 page luke 2 luke-back
 made mark
-page mark 2 mark-cover
-# An opening of Mark: two pages of the file without \arrange, side by side.
-sed '/^\\arrange/d' mark.texish > mark-pages.texish
-trap 'rm -rf $work $here/mark-pages.texish' EXIT
-made mark-pages
-for n in 6 7; do page mark-pages $n mark-$n; done
-echo "sheets of mark: $(pdfinfo $work/mark.pdf | grep Pages), pages: $(pdfinfo $work/mark-pages.pdf | grep Pages)"
+# An opening of Mark, cut from the sheets: page n of a booklet is on side n of the sheets, the even ones at the left.
+half() { pdftoppm -png -r 300 -singlefile -f $2 -l $2 -x $(($2 % 2 * 1650)) -y 0 -W 1650 -H 2550 $work/$1.pdf $3 }
+for n in 8 9; do half mark $n mark-$n; done
+echo "sides of mark: $(pdfinfo $work/mark.pdf | grep Pages)"
+
+# said <name>: what texish says of a file in the current directory, folded as a terminal would fold it.
+said() {
+  { print -r -- "$ texish $1.texish"; $engine $1.texish 2>&1 } | fold -s -w 62 | sed 's/ *$//' > $here/$1.out
+  rm -f $1.pdf
+}
+# A file with two faults, and Mark with a leading that makes it a page too long.
+said jonah
+sed 's/13[.]25pt/13.5pt/' mark.texish > $work/mark.texish
+cp mark.usfm $work
+cd $work
+said mark

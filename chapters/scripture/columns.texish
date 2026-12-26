@@ -3,6 +3,6 @@
 \hyphenation{Beth-any}
 // tag::columns[]
 \geometry paper:letter margin:0.7in
-\def usfmwjstyle {}
+\set usfmredletter {0}
 \columns gap:0.3in {2}{\usfm{mark.usfm}}
 // end::columns[]

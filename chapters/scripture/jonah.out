@@ -1,0 +1,13 @@
+$ texish jonah.texish
+Warning: jonah.texish: \usfm: jonah.usfm, 1:6: there is no
+marker \emph in USFM that texish knows; its text is set as it
+is (line 3, column 1):
+\usfm{jonah.usfm}
+^
+
+Warning: jonah.texish: \usfm: jonah.usfm, 1:6: \f is not
+closed, and ends at \p (line 3, column 1):
+\usfm{jonah.usfm}
+^
+
+wrote jonah.pdf
