@@ -1,0 +1,387 @@
+\use{diagram}
+\use{flowchart}
+\use{automaton}
+\use{er}
+\use{railroad}
+\use{timing}
+
+\chapter{Diagrams}\label{ch:diagrams}
+
+Beside a railroad line in the days of steam stood small houses with large windows, one every few miles. In each sat a signalman with a clock, a bell, a dial and a book. No train could pass unless the next house agreed to take it, and the two spoke to each other by strokes on the bell. The system is British. It became law for passenger lines there in 1889, and some lines still use it.
+
+How such a thing works is hard to say in a sentence, because it is several things at once. It has parts that speak to one another. It has steps to be taken in order, a dial that can point to three places, a book with something to be written in it, and a clock that runs while all this happens. This chapter draws it from each of these sides, with six packages that have one kind of diagram each.
+
+\section{Whether to Draw}\label{sec:draw}
+
+First, the story in words. We call three of the houses, or \italic{signal boxes}, Ash, Birch and Cedar. The names are made up, and what happens in them is not. An express is on its way from Ash through Birch to Cedar.
+
+Ash rings Birch once, to call attention, and then four times. Four beats ask: \italic{Is the line clear for an express?} If it is, Birch rings four beats back and turns a dial, the \italic{block indicator}, from \italic{Line closed} to \italic{Line clear}. A second needle, in Ash, moves with it. Now Ash may set its signals for the train. When the train passes, Ash rings two beats, \italic{train entering section}, and Birch turns the indicator to \italic{Train on line}. When the train has gone by Birch, complete, Birch rings two beats, a pause and one, \italic{train out of section}, and turns the indicator back to \italic{Line closed}. Only then can Ash ask again.
+
+If you could follow that, you did not need a diagram. A story with one thread is best told as a story, and a drawing of it would be a row of boxes with an arrow from each to the next, which is a sentence with more ink. Draw when something comes back to where it was, when there are two ways to go on, when several things happen at the same time, or when a reader will want to find one place in the whole without reading the rest.
+
+Then ask which question the drawing answers. Each kind of diagram answers one:
+
+\begin{center}
+\begin{tabular}{l l l}
+\toprule
+The question & The diagram & The package \\
+\midrule
+Who deals with whom? & boxes and arrows & \mono{diagram} \\
+What is done, and in what order? & a flowchart & \mono{flowchart} \\
+What states can it be in? & an automaton & \mono{automaton} \\
+What is recorded, and about what? & entities and relationships & \mono{er} \\
+How is it written? & a railroad diagram & \mono{railroad} \\
+What happens when? & a timing diagram & \mono{timing} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A drawing that tries to answer two of them at once answers neither. If an arrow means ``speaks to'' in one corner and ``comes after'' in another, make two diagrams.
+
+\section{Boxes and Arrows}\label{sec:boxes}
+
+The package \mono{diagram} has the general kind. Load it at the head of the file with \verb|\use{diagram}|. A diagram is then written inside \verb|\picture|, in braces:
+
+\begin{example}
+\picture {
+  \node{ash}{at 0 0}{Ash}
+  \node{birch}{right ash 90}{Birch}
+  \edge[Is line clear?]{ash}{birch}
+}
+\end{example}
+
+A \italic{node} is a thing, and an \italic{edge} is an arrow between two of them. A \verb|\node| takes three arguments: a name, a place, and the words to be printed. The name is only for you. It never appears on the page, and the edges use it to say what they join. Keep it to one word.
+
+The place needs an explanation. In a picture a point is given by two numbers, how far it is to the right and how far up, counted in points from wherever you put \mono{0 0}. You need this once, for the first node, and \mono{at 0 0} will always do, because the picture is made as large as what is in it.
+
+Every other node is placed by one that is there already: \mono{right ash 90} is to the right of Ash, with 90 points between the two borders. The other words are \mono{left}, \mono{above} and \mono{below}. Without a number the distance is 28 points. The size of a node is not your concern either. It is as large as its words need. If you change ``Birch'' to ``Birch Junction,'' the box grows, what is placed to the right of it moves along, and every arrow still ends at a border.
+
+The words beside an arrow stand in square brackets before the two names. They need room. If the arrow is too short for them, texish warns you, and the remedy is a larger number for the distance.
+
+An answer goes the other way. Two straight arrows between the same boxes would lie on top of each other, so bend them:
+
+\begin{example}
+\picture {
+  \node{ash}{at 0 0}{Ash}
+  \node{birch}{right ash 95}{Birch}
+  \node{cedar}{right birch 95}{Cedar}
+  \edge bend:20 [Is line clear?]{ash}{birch}
+  \edge bend:20 [Line clear]{birch}{ash}
+  \edge bend:20 [Is line clear?]{birch}{cedar}
+  \edge bend:20 [Line clear]{cedar}{birch}
+}
+\end{example}
+
+\verb|bend:20| makes an arrow leave 20 degrees to the left of the straight way, as someone walking along it would see it. The arrow back has its own left, so the same number for both puts them on opposite sides. An option like this stands between the command and the two names. In this chapter it always comes before the brackets.
+
+For a line without a head there is \verb|\link|, which takes all that \verb|\edge| does. Use it where the relation has no direction, as between two neighbors. For an arrow with two heads, write \verb|\edge arrow:both|. It says that both give and both take, so if they do not do it in the same way, two arrows say more.
+
+An arrow need not be straight. \verb|route:hv| goes across first and then up or down, for horizontal and vertical, and \verb|route:vh| the other way around. A thing that turns to itself is an edge from a node to the same node, and is drawn as a loop.
+
+\section{The Order of Reading}\label{sec:reading}
+
+A page of text tells the eye where to begin. A drawing does not, unless you see to it. Here is a drawing in which nothing is wrong, except that it was made as the things came to mind:
+
+\begin{example}
+\picture {
+  \node[ellipse]{cedar}{at 0 0}{Cedar}
+  \node{ash}{at 110 62}{Ash}
+  \node[hexagon]{driver}{at 240 0}{Driver}
+  \node[rounded]{birch}{at 250 62}{Birch}
+  \edge[signals]{ash}{driver}
+  \edge[bell]{birch}{cedar}
+  \edge[bell]{ash}{birch}
+}
+\end{example}
+
+Where does it begin? The eye tries Cedar, because it is at the left, and finds that nothing starts there. It tries Ash, and has to choose between two arrows, one of which runs through the words of the other. Five rules would have helped.
+
+\begin{itemize}
+\item Let the main line run one way, from left to right or from top to bottom. Readers begin at the top left, so what comes first belongs there.
+\item Put in one row what is of one rank. The three signal boxes are equals, and should look it.
+\item Let no arrows cross. In a small diagram there is nearly always an arrangement in which they do not. If you cannot find it, the diagram is probably two.
+\item Give each shape one meaning, and use few. There are four shapes above, and a reader will wonder what it is about Cedar that makes it round.
+\item Keep the words short. One or two are enough for a node, and fewer for an arrow. The sentence belongs in the text or in the caption.
+\end{itemize}
+
+\noindent Here are the same four things and the same three arrows, put in order:
+
+\begin{example}
+\picture {
+  \node{ash}{at 0 0}{Ash}
+  \node{birch}{right ash 80}{Birch}
+  \node{cedar}{right birch 80}{Cedar}
+  \node[rounded]{driver}{below ash 36}{Driver}
+  \edge[bell]{ash}{birch}
+  \edge[bell]{birch}{cedar}
+  \edge[signals]{ash}{driver}
+}
+\end{example}
+
+Now it says something. The boxes with square corners are signal boxes, and they speak to one another along the top. The driver of the train is below and apart, and hears no bell. Whatever Birch has agreed to reaches the train only through the signals of Ash.
+
+There is a difference in the source, too. The first drawing places its nodes by numbers, each on its own. If you move Ash, you have to work out where the others go. In the second the only numbers are distances, and the whole hangs on Ash. Another box between Ash and Birch means one more line and one changed name. So sketch on paper first, choose the node that everything else hangs on, and write that one first.
+
+To choose a shape, write its name in square brackets directly after \verb|\node|, as above. Besides \mono{rounded}, \mono{ellipse} and \mono{hexagon} there are \mono{circle}, \mono{diamond}, \mono{stadium}, whose ends are half circles, and \mono{parallelogram}. Where nothing speaks for one of them, a plain box is right. In several kinds of diagram custom has settled what they mean, and the first of these is the flowchart.
+
+\section{Step by Step}\label{sec:steps}
+
+A flowchart shows what somebody does, or a machine. The package \mono{flowchart} has the shapes that an international standard gives it, and you name them by what they are for and not by how they look:
+
+\begin{example}
+\picture {
+  \set dggap {18}
+  \start{offer}{at 0 0}{Ash offers a train}
+  \decision{clear}{below offer}{Line clear?}
+  \process{repeat}{below clear}{Repeat the beats}
+  \process{turn}{below repeat}{Turn the indicator}
+  \stop{wait}{below turn}{Wait for the train}
+  \process{hold}{right clear 60}{Give no answer}
+  \flow{offer}{clear}
+  \flow[yes]{clear}{repeat}
+  \flow{repeat}{turn}
+  \flow{turn}{wait}
+  \flow[no]{clear}{hold}
+  \rejoin{hold}{offer}
+}
+\end{example}
+
+This is Birch, answering the bell. \verb|\start| and \verb|\stop| are the two ends, \verb|\process| is something done, and \verb|\decision| is a question. All of them take what \verb|\node| takes, a name, a place and the words. \verb|\flow| is an arrow, and takes what \verb|\edge| takes.
+
+A silence is an answer too. If the line is not clear, Birch does nothing, and Ash will ask again later. A flowchart makes you say what happens in every case, and that is the best reason to draw one, even if no one else will ever see it.
+
+Two arrows are for the ways around. \verb|\branch| leaves a box at its side and then turns up or down. \verb|\rejoin| goes up or down first and enters at the side, as the arrow back to the top does here. \verb|\set dggap {18}| sets the distances in it.
+
+A diamond needs a question that can be answered by the words on its arrows. ``Line clear?'' can. ``Check the line'' cannot, and is something done. Label every arrow that leaves a diamond, and let \italic{yes} go the same way in all the diamonds of a chart, so that the usual course of things is a straight line.
+
+What happens after the train has passed is less simple. At the end of the last car hangs a red lamp. The signalman looks for it, because it proves that the train is all there. A train without one may have left some of its cars on the line behind it.
+
+\begin{placed}
+\begin{figure}[h]
+  \centering
+  \picture {
+    \set dggap {18}
+    \start{pass}{at 0 0}{The train passes}
+    \decision{lamp}{below pass}{Tail lamp?}
+    \process{out}{below lamp}{Ring 2-1 to Ash}
+    \process{closed}{below out}{Close the line}
+    \io{note}{below closed}{Write it down}
+    \stop{done}{below note}{Next train}
+    \process{back}{right lamp 80}{Ring 4-5 to Ash}
+    \process{ahead}{below back}{Ring 9 to Cedar}
+    \subroutine{warn}{below ahead}{Warn other trains}
+    \flow{pass}{lamp}
+    \flow[yes]{lamp}{out}
+    \flow{out}{closed}
+    \flow{closed}{note}
+    \flow{note}{done}
+    \flow[no]{lamp}{back}
+    \flow{back}{ahead}
+    \flow{ahead}{warn}
+    \rejoin{warn}{note}
+  }
+  \caption{What Birch does when a train has passed.}
+  \label{fig:lamp}
+\end{figure}
+\end{placed}
+
+Two shapes are new in \autoref{fig:lamp}. The slanted one, \verb|\io|, is for what is read or written, and the box with double sides, \verb|\subroutine|, is for work that is described in a place of its own. The rules for warning the other trains fill a page, and here they would hide the rest. The usual course goes straight down at the left. The trouble goes down beside it and comes back, so a reader who wants to know only what happens on a good day need not look at it at all.
+
+A chart of ten boxes, like this one, is about as large as a reader will take in. When yours grows past that, put a part of it into a \verb|\subroutine| and draw that part by itself. And if a chart has no diamond at all, it is a list, and an \mono{enumerate} is easier to read and to write.
+
+\section{Every State It Can Be In}\label{sec:states}
+
+Look away now from what the signalman does, and at the dial. It points to one of three places, and never to anything else. A thing of which this is true, a dial, a door, a vending machine, is called an \italic{automaton}, or a \italic{state machine}. It is drawn with a circle for each \italic{state} and an arrow for each way to get from one to another:
+
+\begin{placed}
+\begin{figure}[h]
+  \centering
+  \picture {
+    \set dgminh {60}
+    \state{closed}{at 0 0}{Line closed}
+    \state{clear}{right closed 54}{Line clear}
+    \state{train}{right clear 54}{Train on line}
+    \initial{closed}
+    \trans[agreed]{closed}{clear}
+    \trans[entered]{clear}{train}
+    \trans bend:35 [canceled]{clear}{closed}
+    \trans bend:60 [out of section]{train}{closed}
+  }
+  \caption{The block indicator between Ash and Birch.}
+  \label{fig:indicator}
+\end{figure}
+\end{placed}
+
+The package is \mono{automaton}. \verb|\state| is a node that is a circle, and \verb|\trans|, for \italic{transition}, is an edge. \verb|\initial| marks the state in which all begins, with a short arrow from nowhere. It takes only the name of the state, which must be there already.
+
+A flowchart and an automaton look alike, and are read quite differently. In a flowchart the boxes are what is done, and the arrows say only what comes next. In an automaton the circles are where the thing rests, and what is done, or what happens, is written on the arrows. The words show the difference. In a box stands a verb, \italic{Turn the indicator}, and in a circle a condition, \italic{Line clear}. If you find verbs in your circles, you are drawing a flowchart.
+
+The most useful part of such a drawing is the arrows that are not there. In \autoref{fig:indicator} none leads from \italic{Train on line} to \italic{Line clear}. While there is a train between Ash and Birch, a second one cannot be let in. The only way out of that state goes through \italic{Line closed}, and to get there somebody must have seen a red lamp. A page of rules says what to do. This figure shows what cannot happen, and the whole safety of the line is in it.
+
+So go through the circles of your own drawing one after another, and ask of each what might happen there. Look for a state that nothing leads to, and for one from which there is no way out, unless it is meant to be the end. An end is drawn with a double line, by \verb|\accepting| in place of \verb|\state|. The indicator has none, since the next train always comes.
+
+If an event changes nothing, it is an arrow from a state to itself. Here is a smaller machine, a signal that is worked by a lever. Pulling a lever that has been pulled does nothing:
+
+\begin{example}
+\picture {
+  \state{danger}{at 0 0}{Danger}
+  \state{clear}{right danger 90}{Clear}
+  \initial{danger}
+  \trans bend:20 [pull]{danger}{clear}
+  \trans bend:20 [put back]{clear}{danger}
+  \trans loop:east [pull]{clear}{clear}
+}
+\end{example}
+
+A loop stands above its state unless you give it a side, as \verb|loop:east| does. In all these packages the sides of a node are called \mono{north}, \mono{east}, \mono{south} and \mono{west}. The circles in the example differ in size, because each is as large as its word needs. In \autoref{fig:indicator}, where the difference would have been larger, \verb|\set dgminh {60}| makes all of them at least 60 points across.
+
+\section{What Is Written Down}\label{sec:records}
+
+What was said on the bell went into a book, the \italic{train register}, a line for each train with the time of every step. It is how we know, on a day long ago, which train was where.
+
+Suppose you are to keep such books on a computer, or to explain them. What is there to be recorded? There are trains, and there are signal boxes. Of each train there is the number it has in the timetable and the bell code for its class, and of each box there is its name. Then there are the times. Where do they belong?
+
+\begin{example}
+\picture {
+  \set dggap {20}
+  \entity{train}{at 0 0}{Train}
+  \relationship{passes}{right train 50}{passes}
+  \entity{box}{right passes 50}{Box}
+  \keyattribute{number}{above train}{number}
+  \attribute{code}{below train}{code}
+  \keyattribute{name}{above box}{name}
+  \attribute{entered}{above passes}{entered}
+  \attribute{left}{below passes}{out}
+  \connect[M]{train}{passes}
+  \connect[N]{passes}{box}
+  \connect{train}{number}
+  \connect{train}{code}
+  \connect{box}{name}
+  \connect{passes}{entered}
+  \connect{passes}{left}
+}
+\end{example}
+
+A rectangle is an \italic{entity}, a kind of thing about which something is recorded. An ellipse is an \italic{attribute}, one of the facts about it, and is underlined if it is what tells one such thing from another. The diamond is a \italic{relationship} between two entities. It is not a question here, and its lines have no heads. This notation is Peter Chen's, from 1976, and the package is named \mono{er}, for \italic{entity} and \italic{relationship}.
+
+The drawing answers what the paragraph before it asked. The times belong neither to the train, which has many of them, nor to the box, which has many too. They belong to the meeting of the two, and hang on the diamond. In a database this diamond becomes a table of its own, and that is the register.
+
+The letters beside the lines say how many. One train passes many boxes, and one box sees many trains, so there is an \mono{M} on one side and an \mono{N} on the other. If a train could pass only one box, a \mono{1} would stand on the side of the box.
+
+The package has the rest of the notation: \verb|\weakentity| for what cannot be told apart without another entity, \verb|\multivalued| for a fact that has several values at once, \verb|\derived| for one that can be worked out, such as the minutes between two times, and \verb|\connecttotal| for a line that every one of an entity must have. Use them if your readers do. A drawing with three entities and their relationships is worth looking at, and one with forty ellipses is a table that has been spilled.
+
+\section{How It Is Written}\label{sec:railroad}
+
+A line in the register had a set form, and so did the code on the bell. When a reader has to write something in a set form, examples go a long way, but they leave doubts. Must there be a second number? Can there be four? A \italic{railroad diagram} settles that, and this chapter could hardly leave it out.
+
+You do not draw it. You write down the rule, and the package \mono{railroad} lays the tracks:
+
+\begin{example}
+\railroad{
+  code ::= beats ("-" beats)*
+}
+\end{example}
+
+Read it as a train would. Come in at the left, follow the rails without ever turning sharply, and go out at the right. What you pass on the way is a correct code. The shortest way gives a single group of beats, such as 4. Go around by the loop and there is a hyphen and another group, 2-1 or 4-5, and again for 5-5-5, which is how a box said that it was opening for the day.
+
+In the rule, the name of what is described stands before the sign \mono{::=}. After it come the parts in their order. What is in quotation marks is written exactly so, and has round ends in the drawing. A plain word is the name of something that is described by another rule, and has square corners. The marks between and after them are few:
+
+\begin{center}
+\begin{tabular}{l l}
+\toprule
+In the rule & Its meaning \\
+\midrule
+\verb"a b" & \mono{a} and then \mono{b} \\
+\verb"a | b" & either \mono{a} or \mono{b} \\
+\verb"a?" & \mono{a}, or nothing \\
+\verb"a*" & \mono{a} any number of times, or not at all \\
+\verb"a+" & \mono{a} once or more \\
+\verb"( )" & what is inside counts as one part \\
+\verb"[0-9]" & one of the characters from 0 to 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This way of writing rules is an old one, with many dialects. It is called EBNF, and you will meet it in the descriptions of programming languages.
+
+The rules are easy to get wrong in one respect. If you forget a bracket or a quotation mark, or write \mono{=} for \mono{::=}, texish draws what it can make of it and says nothing. So when a diagram is done, take a pencil and go along the tracks with two or three examples that you know to be right, and with one that is wrong and must find no way through.
+
+Such a diagram is worth its room when a form has choices in it, or parts that may be repeated or left out. If it has none of these, as a date has none, an example says everything. And give a rule of its own to any part that has a name. One long track with loops inside loops is as hard to follow as the rule it was drawn from, and three short ones are read in a moment.
+
+Several rules may stand in one \verb|\railroad|, and each gets its own track. Here is a line of the register at Birch, in a form simpler than the real one: the code of the train, when it was offered, when it entered the section, and when it left. The last can go wrong, as you know, and then the line ends with 4-5 and the time of that:
+
+\begin{example}
+\railroad{
+  line ::= code time time end
+  end  ::= time | "4-5" time remark?
+  time ::= hour "." minute
+}
+\end{example}
+
+So \mono{4 10.01 10.03 10.07} is a line for an express that took four minutes. The drawing shows at a glance which parts can be left out, since there is a way past them.
+
+\section{What Happens When}\label{sec:timing}
+
+The last side of the matter is the clock. So far you have seen that the train enters the section after the line is clear, but not how long after, nor what the signal is doing meanwhile. For this there is a drawing that is read like a sheet of music. Time runs from left to right, everything that changes has a line of its own, and what stands in one column happens at one moment.
+
+\begin{placed}
+\begin{figure}[h]
+  \centering
+  \set timingstep {0.5}
+  \timing{
+    \states[0.5]{10.01 10.02 10.03 10.04 10.05 10.06 10.07}
+    \signal{Bell}{l.hl..hl......hl.}
+    \bus{Dial}{=.=...=.......=..}
+      {closed {line clear} {train on line} closed}
+    \signal{Signal}{l..h...l.........}
+    \signal{Train}{l.....h.......l..}
+    \timearrow{Train 3}{Train 7}{4 minutes}
+  }
+  \caption{An express between Ash and Birch.}
+  \label{fig:express}
+\end{figure}
+\end{placed}
+
+In \autoref{fig:express} follow the bell. It rings three times, and each time the dial moves. The line of the signal goes up after the dial has moved to \italic{line clear}, never before, and down again behind the train. Such things are what a timing diagram is for: that one change waits for another, and that two states overlap or must not.
+
+The package is \mono{timing}, and here the diagram is not a \verb|\picture| but a \verb|\timing|. Each \verb|\signal| has a name, and then a word in which every letter is one step of time: \mono{h} for high, \mono{l} for low, and a period for ``as before.'' High means yes: the bell is ringing, the signal is clear, there is a train between the boxes. The length of a step is set with \mono{timingstep}, here half a minute, and the words of all the lines should have the same number of letters.
+
+Something with more than two states is a \verb|\bus|. The word means a bundle of wires in a computer, and it is with computers that such drawings are used most. In its row an equals sign begins a new value, and the values follow in braces, with braces of their own around those of several words. Check that there are as many values as equals signs, since texish does not do it for you.
+
+\verb|\states| puts names along the top. The names are set in the middle of the steps they belong to, and as these are times, which belong to a moment and not to a stretch, the \verb|[0.5]| moves them half a minute on. \verb|\timearrow| measures. Its two ends are each a row and a time, counted from the left edge, where it is 0, and it has a label. One or two of these are enough, for the times that matter.
+
+Of all six kinds this one is the most work to read. If things happen strictly one after another, a table of times is better.
+
+\section{In the Book}\label{sec:look}
+
+A diagram is a picture like any other, so what \autoref{ch:tables} says of pictures holds for it. Give it a caption and a number if the text speaks of it, and put it into a \mono{figure}, as was done with some of those above. Say in the caption what it is a drawing of.
+
+Several diagrams in one paper should look as if one hand had drawn them. Do not dress each by itself. Set the look once, at the head of the document, for all:
+
+\begin{code}
+\set dgfill {#f3efe6}
+\set rrfill {#f3efe6}
+\set timingbusfill {#f3efe6}
+\end{code}
+
+\noindent There are three settings because the packages have three names for the same thing. Those that begin with \mono{dg} are for \mono{diagram}, and for \mono{flowchart}, \mono{automaton} and \mono{er}, which are built on it. Those of \mono{railroad} begin with \mono{rr}.
+
+Watch the width. A diagram that is too wide for the page runs off its edge, and texish gives no warning. Look at each of them on the page itself. If one is too wide, turn it so that its main line runs down and not across, shorten its words, or bring its nodes closer together. Smaller type is the last resort.
+
+Color can carry a meaning, as a shape can. A single node in another color is what a reader sees first. In braces, a setting is for that node alone:
+
+\begin{example}
+\picture {
+  \node{ash}{at 0 0}{Ash}
+  {\set dgfill {#f6d5cb}\node{birch}{right ash 80}{Birch}}
+  \node{cedar}{right birch 80}{Cedar}
+  \edge[2 beats]{ash}{birch}
+  \edge[4 beats]{birch}{cedar}
+}
+\end{example}
+
+\noindent Use it for the thing the text is about, and make sure that the drawing can be understood without it, since not every printer has color and not every eye sees it.
+
+When a drawing is done, give it to someone who does not know the thing, without a word, and ask to be told what it says. What you have to explain is what the drawing leaves out. Then look once more at whether it is needed. The four beats and the red lamp took one paragraph at the beginning of this chapter, and you followed it. The drawings showed what a reader of that paragraph could have missed.
+
+One kind of picture has been left out here, the one that is drawn from numbers: a curve, a scale, a cloud of points. It belongs to the sciences, and so does the next chapter.

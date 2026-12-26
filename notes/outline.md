@@ -28,7 +28,7 @@ A proposal, to be changed freely. For someone who writes and wants good pages: n
 
 ## Part IV. The Packages
 
-16. **Diagrams**: node diagrams, flowcharts, automata, entities, railroad, timing.
+16. **Diagrams**: node diagrams, flowcharts, automata, entities, railroad, timing. *Drafted; it stands after Chapter 10 until Part III is written.*
 17. **Science**: plots, chemistry, circuits, logic.
 18. **Music, Chess and Other Pleasures**: music, chords, chess, calendars, maps, bar codes.
 19. **Many Scripts**: right to left, Indian scripts, Ethiopic, Chinese, Japanese and Korean. *After text shaping is in the engine.*
