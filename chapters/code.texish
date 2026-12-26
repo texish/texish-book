@@ -256,14 +256,12 @@ Code in the line is in another typeface here than the listings. If you want one 
   \mono{codeleading} & from line to line & 1.2 times the size \\
   \mono{codenumbers} & \mono{inside} or \mono{outside} & no numbers \\
   \mono{codemarkfill} & the tint of a marked line & a pale yellow \\
-  \noalign{\vskip 4pt}
   \mono{codebackground} & the tint & none \\
   \mono{codeframe} & the color of a rule all round & no rule \\
   \mono{codeframewidth} & how thick it is & 0.4 points \\
   \mono{codebar} & the color of a bar at the left & no bar \\
   \mono{codebarwidth} & how thick it is & 2 points \\
   \mono{codepadding} & from these to the code & 4 points \\
-  \noalign{\vskip 4pt}
   \mono{codeabove} & the space above & none \\
   \mono{codebelow} & the space below & none \\
   \mono{codekeeplines} & listings this short stay whole & 0 \\

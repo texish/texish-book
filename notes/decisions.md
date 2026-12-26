@@ -47,5 +47,6 @@
 | 2026-12-25 | Chapter 9 teaches `\at` and one `\circle` for the cover, with places in points and no `\calc`; all other drawing is left to Chapter 14 | Claude |
 | 2026-12-25 | Chapter 9 shows its own checklist and describes this book's `render.zsh` in words, since no knowledge of a shell is assumed | Claude |
 | 2026-12-25 | The Gulf is called the Gulf of America, as United States federal maps have named it since 2025 | author |
+| 2026-12-25 | The rows of a table stand at even distances: a few points more between groups of rows look like a fault. A group is shown by a rule or a heading, or not at all | author, who took it for one in Table 4.1 |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
