@@ -40,7 +40,7 @@ page luke 2 luke-back
 made mark
 # An opening of Mark, cut from the sheets: page n of a booklet is on side n of the sheets, the even ones at the left.
 half() { pdftoppm -png -r 300 -singlefile -f $2 -l $2 -x $(($2 % 2 * 1650)) -y 0 -W 1650 -H 2550 $work/$1.pdf $3 }
-for n in 8 9; do half mark $n mark-$n; done
+for n in 4 5; do half mark $n mark-$n; done
 echo "sides of mark: $(pdfinfo $work/mark.pdf | grep Pages)"
 
 # said <name>: what texish says of a file in the current directory, folded as a terminal would fold it.

@@ -10,7 +10,8 @@
 \hyphenation{Beth-any}
 \set usfmredletter {0}
 \set usfmnotesby {page}
-\def runninghead {\headlinestyle\hfil\usfmbook~\usfmrange\hfil}
+\def runninghead {\headlinestyle\hfil
+  \usfmbook~\usfmrange\hfil}
 // end::look[]
 
 \frontcover{
@@ -19,12 +20,14 @@
   \at{198 60}{\font \docfont 11 regular World English Bible}
 }
 // tag::inside[]
-\copyrightpage{The World English Bible is in the public domain.
-You may copy this booklet and give it away.
+\copyrightpage{The translation is the World English Bible
+Updated, which is in the public domain. You may copy this
+booklet and give it away.
 
-In the notes, NU is the Greek New Testament of Nestle and Aland
-and of the United Bible Societies, and TR the Textus Receptus,
-from which the King James Version was translated.}
+In the notes, NU is the Greek New Testament of Nestle and
+Aland and of the United Bible Societies, and TR the Textus
+Receptus, from which the New Testament of the King James
+Version was translated.}
 // end::inside[]
 \usfm{mark.usfm}
-\backcover{\at{198 60}{\font \docfont 11 regular worldenglish.bible}}
+\backcover{\at{198 60}{\font \docfont 11 regular ebible.org/engwebp}}
