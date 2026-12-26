@@ -264,19 +264,19 @@ That is more than the main file should have to hold, so what stands between the 
 
 \verb|\thesubtitle| and \verb|\theauthor| give back what \mono{look.texish} says, so that the cover cannot disagree with the title page. The title was typed again because it is broken by hand, and there is a \verb|\thetitle| for when it is not. The first three lines draw the Sun: no line around it, a fill of dull gold, and a circle whose center is at \mono{222 384} and whose radius is 66 points. Drawing is the subject of a later chapter, and a photograph would do as well: \verb|\at| takes an \verb|\includegraphics| like anything else.
 
+Look at a cover small before you are content with it. Most people will first see it an inch high on a screen, or across a room. The title should still be readable, and there should be one thing to look at. Two typefaces, two or three colors, and more empty space than seems right will take you far. The covers of this book are drawn with much more than you have met so far, and all of their source is in an appendix.
+
 The back cover is made in the same way, with \verb|\backcover|. Its few lines of text are a paragraph after all, and a \verb|\parbox| of a given width makes one of them:
 
 \codefile{front-to-back/sundials/covers/back.texish}
 
 \mono{anchor:northwest} says that the place is the upper left corner of the paragraph, so that it can grow downward when you add a sentence. In the main file you have seen both covers, one before \verb|\frontmatter| and the other at the very end. They are outside the numbering, and the half-title is still page i.
 
-Look at a cover small before you are content with it. Most people will first see it an inch high on a screen, or across a room. The title should still be readable, and there should be one thing to look at. Two typefaces, two or three colors, and more empty space than seems right will take you far. The covers of this book are drawn with much more than you have met so far, and all of their source is in an appendix.
-
 \subsection*{What a Printer Asks For}
 
 Covers in the main file are for readers on a screen. A printer prints the cover on other paper, and wants it as a file of its own: a single sheet with the back cover on the left, the front cover on the right, and the \italic{spine} between them, which is the narrow strip you see when the book is on a shelf. The file for the inside of the book then has no covers in it, so put two slashes before the two lines of the covers.
 
-How wide the spine is depends on the number of pages and on the paper, and the printer will tell you or give you a sum to do. Suppose the sundial book had grown to 120 pages, on a paper of which each page adds 0.0025 inch. Its spine is then 0.3 inch wide.
+How wide the spine is depends on the number of pages and on the paper, and the printer will tell you or give you a sum to do. Suppose the sundial book had grown to 120 pages, on a paper of which each page adds 0.0025 inch. Its spine is then 0.3 inch wide. A leaf is two pages, so a page counts for half its thickness. If you are told how many pages make an inch, divide by that.
 
 Texish puts the three together. The file \mono{cover.texish}, beside the main file, uses the two drawings you have, and adds a spine:
 
@@ -288,9 +288,9 @@ Texish puts the three together. The file \mono{cover.texish}, beside the main fi
 \centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.9in]{chapters/front-to-back/cover-sheet.png}}}
 \medskip
 
-The dashed marks show where the sheet is folded. The spine is drawn as if it lay on its side, so it is 504 points long and 21.6 high, and \mono{252 10.8} is its middle. \verb|\barcodearea{}| keeps a white field of 2 by 1.2 inches for the bar code, where printers expect it. If you know the thickness of a page, texish does the sum for you: in place of \mono{spine:0.3in} write \mono{pages:120 pagethickness:0.0025in}.
+The dashed marks show where the sheet is folded. If your printer wants no marks, leave out \mono{marks:on}, and the rest stays as it is. The spine is drawn as if it lay on its side, so it is 504 points long and 21.6 high, and \mono{252 10.8} is its middle. \verb|\barcodearea{}| keeps a white field of 2 by 1.2 inches for the bar code, at the foot of the back cover beside the spine, where printers expect it. If you know the thickness of a page, texish does the sum for you: in place of \mono{spine:0.3in} write \mono{pages:120 pagethickness:0.0025in}.
 
-Keep words a quarter of an inch inside the lines where the sheet is cut, for no blade cuts twice in exactly the same place. The spine has no such room. Leave a sixteenth of an inch on each side of its title, which in English reads from the top down, and ask whether your book is thick enough to have one. Ask, too, whether they print the bar code in its field themselves, as many do.
+Keep words a quarter of an inch inside the lines where the sheet is cut, for no blade cuts twice in exactly the same place. The spine has no such room. Leave a sixteenth of an inch on each side of its title, which in English reads from the top down, and a thin book has no room for one. Some printers refuse it below about 80 pages. Ask yours, and ask, too, whether the bar code is printed in its field for you, as it often is.
 
 \section{One Chapter at a Time}\label{sec:alone}
 

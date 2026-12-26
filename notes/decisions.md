@@ -75,6 +75,7 @@
 | 2026-12-26 | Chapter 4 shows a `longtable` as two small pages, like those of its floats: the 21 moons found from 1610 to 1899, in `chapters/tables-and-figures/moons.texish`. The four marks for heads and feet have one sentence | Claude |
 | 2026-12-26 | Chapter 7: the section "Sideways, and to the Edge" has a table on its side, as an opening of the garden book, and the bleed, shown on a cover of that book as the sheet, the page cut from it, and a page without a bleed that was cut a sixteenth of an inch off | Claude |
 | 2026-12-26 | Chapter 9: the cover of the sundial book on one sheet is `sundials/cover.texish`, which uses the two drawings of the main file. The width of its spine is given, and the sum from the pages is one sentence | Claude |
-| 2026-12-26 | The cover of this book for a printer is `covers/sheet.texish`, set by `tools/cover.zsh` with the number of pages of `main.pdf`. The paper is taken to be white, 0.002252 inch to a page (KDP's figure). The room for the bar code is only on this sheet; the covers in the book look as they did | Claude, the paper is open |
+| 2026-12-26 | The cover of this book for a printer is `covers/sheet.texish`, set by `tools/cover.zsh` with the number of pages of `main.pdf`. The paper is taken to be white, 0.002252 inch to a page (KDP's figure). It has no marks unless `tools/cover.zsh marks` asks for them, since KDP wants none. The room for the bar code is only on this sheet; the covers in the book look as they did | Claude, the paper is open |
+| 2026-12-26 | Chapter 4: Phoebe was found in 1899, in March, on plates taken from August 1898. JPL's table has 1898 | the director |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

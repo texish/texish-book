@@ -181,9 +181,8 @@ One that is wider than the page is another matter. Texish sets it, warns you tha
 \item Turn it around. Twelve columns and four rows are often better as four columns and twelve rows. Numbers are also easier to compare down a column than along a row.
 \item Shorten the headings, or spread each over two rows, with \mono{Distance} in the first and \mono{(1000 km)} under it. A long heading over short numbers is the most common cause of a wide table.
 \item Bring the columns closer together, or make the type smaller. Go down one size and no more: a table that needs a magnifying glass is still too big.
+\item If none of this is enough, give the table a page to itself, on its side. \autoref{sec:odd} shows how.
 \end{enumerate}
-
-If none of this is enough, the table can have a page to itself that lies on its side. \autoref{sec:odd} shows how.
 
 For closer columns and smaller type there are two settings. The space on each side of a column is \mono{tabcolsep}, which is six points unless you change it, and \verb|\small| makes the letters one size smaller. A pair of braces around the whole keeps the change from the rest of the document:
 
@@ -201,7 +200,7 @@ Europa & 3,122 & 671.1 & 3.551 \\
 \end{center}
 \end{example}
 
-\subsection{Tables That Go On}
+\subsection*{Tables That Go On}
 
 A table can also be too long. What \mono{tabular} makes is one piece, and no page ends inside it. If it does not fit in what is left of a page, it goes to the next one, and if it is taller than a whole page it runs off the foot, with a warning. A table of that length is written as a \mono{longtable}. Everything in it is as you know it. This one begins like this:
 
@@ -217,20 +216,18 @@ A table can also be too long. What \mono{tabular} makes is one piece, and no pag
   \label{fig:moons}
 \end{figure}
 
-The headings stand on both pages. Texish takes the first rule that comes after a row for the end of the headings, here the \verb|\midrule|, and repeats all that is above it. So a long table needs such a rule. The caption and its label are written inside, before the first rule, and need nothing around them. The caption is printed once, and on the pages after it the reader finds the number and the word ``continued.''
+The headings stand on both pages. Texish takes the first rule that comes after a row, here the \verb|\midrule|, for the end of the headings, and repeats them on every page. Without such a rule it repeats nothing, and does not warn you. The caption and its label are written inside, before the first rule, and need nothing around them. The caption is printed once. Later pages have its number and ``continued.''
 
-Write a long table between two paragraphs, where it is to begin. It fills the rest of the page and goes on from there. Its rows are kept whole, and texish does not leave a single row alone if it can help it. If two rows must stay together, end the first with \verb|\\*| in place of \verb|\\|. A \verb|\newpage| between two rows ends the page there, which is good at a place where the matter divides.
+Write a long table between two paragraphs, where it is to begin. It fills the rest of the page and goes on from there. Its rows are kept whole, and texish does not leave a single row alone if it can help it. If two rows must stay together, end the first with \verb|\\*| in place of \verb|\\|. A \verb|\newpage| between two rows ends the page there, which is good at a place where the matter divides. Put a very long table at the end of a paper.
 
-You can change the two lines that texish adds, or leave one out by making it empty:
+You can change the two lines that texish adds, first the one at the head and then the one at the foot. One that you make empty is left out:
 
 \begin{code}
 \def continuedname {from the page before}
 \def tobecontinuedname {}
 \end{code}
 
-\noindent If the headings are to differ on the first page, or if you want a foot of your own, the marks \verb|\endfirsthead|, \verb|\endhead|, \verb|\endfoot| and \verb|\endlastfoot| end each of these parts. Few tables need them.
-
-Most tables should not be long. One that fills pages is for looking things up, and belongs at the end of a paper.
+\noindent If the headings are to differ on the first page, or if you want a foot of your own, write these parts at the top of the table, and end each with its mark: \verb|\endfirsthead|, \verb|\endhead|, \verb|\endfoot| and, for the last page, \verb|\endlastfoot|. Texish's line at the foot comes under yours, unless it is empty.
 
 \section{Pictures from Files}
 
@@ -291,7 +288,7 @@ The environment \mono{figure} holds a picture and what belongs to it, and inside
 \end{figure}
 \end{placed}
 
-This time the result is not in a frame. It is a real figure of this book, with a number that counts, and so are the others in the rest of this chapter. The caption says ``Figure'' and gives the number itself. In a book the first part of that is the chapter, and in a paper there is only the one number.
+This time the result, \autoref{fig:sunrise}, is not in a frame. It is a real figure of this book, with a number that counts, and so are the others in the rest of this chapter. The caption says ``Figure'' and gives the number itself. In a book the first part of that is the chapter, and in a paper there is only the one number.
 
 Three small things in it are worth knowing. \verb|\centering| centers all that follows it, up to the end of the figure. The \mono{h} in brackets has to do with where the figure goes, and the next section explains it. And \verb|\label| comes \italic{after} the caption, because it is the caption that makes the number. Put before it, the label has nothing to name yet, and texish warns you. After the end of the figure it would name the section.
 

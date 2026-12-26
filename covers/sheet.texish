@@ -1,12 +1,14 @@
-// The cover for the printer: the back, the spine and the front on one sheet, with an eighth of an inch of bleed all round
-// and marks where it is cut and folded. tools/cover.zsh sets it, and says before it how many pages the book has:
+// The cover for the printer: the back, the spine and the front on one sheet, with an eighth of an inch of bleed all
+// round. tools/cover.zsh sets it, and says before it how many pages the book has, and whether the sheet has marks where it
+// is cut and folded:
 //
 //     \set bookpages {162}
+//     \def sheetmarks {off}
 //
 // The paper is taken to be white and 0.002252 inch to a page, half the thickness of a leaf, which is what Amazon's KDP
-// reckons with for its white paper. Another paper needs another number, and some printers want no marks.
+// reckons with for its white paper. Another paper needs another number. KDP wants no marks.
 \include{preamble.texish}
-\geometry bleed:0.125in marks:on
+\geometry bleed:0.125in marks:\sheetmarks
 
 // The spine reads from the top down: the title, and the name at the foot. Its type is no higher than leaves a sixteenth of
 // an inch free on both sides.
