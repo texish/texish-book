@@ -151,7 +151,7 @@ Most novels do without that, and let a chapter begin on the next page, left or r
 
 The parts still open on the right, unless you say the same of \mono{partside}. With this one line the sundial book shrinks from 27 pages to 21, not counting the covers, which shows how short its chapters are.
 
-A screen has no left and right. For a file that will only be read there, \verb|\geometry twoside:off| makes the margins the same on every page, puts the page number in the middle, and leaves no page empty.
+A screen has no left and right. For a file that will be read only there, the setting \verb|\geometry twoside:off| makes the margins the same on every page, puts the page number in the middle, and leaves no page empty.
 
 The page on which a chapter opens has no running head, since it would only repeat the title below it. On the pages that follow, a left-hand page has the title of the chapter at its head, and a right-hand page that of the section. If you want something else there, define \verb|\runninghead| and not \verb|\headline|:
 

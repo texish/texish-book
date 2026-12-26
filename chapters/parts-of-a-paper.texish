@@ -209,7 +209,7 @@ See \autoref{sec:labels}. Verse has its place in the section
 called ``\nameref{sec:quotations}.''
 \end{example}
 
-\verb|\autoref| supplies the word as well as the number: \italic{Section} here, and \italic{Subsection}, \italic{Chapter}, \italic{Figure} or \italic{Table} where the label belongs to one of those. The space inside it never breaks, so it needs no tilde. \verb|\nameref| prints the title, exactly as it stands in the heading. Change the title, and the reference changes.
+\verb|\autoref| supplies the word as well as the number. It is \italic{Section} here, and \italic{Subsection}, \italic{Chapter}, \italic{Figure} or \italic{Table} where the label belongs to one of those. The space inside it never breaks, so it needs no tilde. \verb|\nameref| prints the title, exactly as it stands in the heading. Change the title, and the reference changes.
 
 The name is yours to choose, and the reader never sees it. Name a place for what it is about and not for where it is: \mono{sec:delay} will still be true when \mono{sec:three} has become the fifth. The \mono{sec:} in front is only a habit, but a good one. With \mono{fig:} for figures and \mono{tab:} for tables, a name says what it leads to.
 
@@ -247,7 +247,7 @@ You see none of this, except that a long paper with a table of contents takes lo
 
 \section{Appendices and Long Papers}\label{sec:long}
 
-An \italic{appendix} holds what supports a paper but would hold up its reader: the full table of readings, a long calculation, the questions that were asked. Write \verb|\appendix| once, after the last ordinary section. It prints nothing. From there on, \verb|\section| counts with letters:
+An \italic{appendix} holds what supports a paper but would hold up its reader: the full table of readings, a long calculation, the list of questions asked. Write \verb|\appendix| once, after the last ordinary section. It prints nothing. From there on, \verb|\section| counts with letters:
 
 \begin{code}
 \section{What Is Left Out}

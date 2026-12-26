@@ -75,7 +75,7 @@ Not everything on the page is your text. Headings, page numbers and running head
 
 The line \verb|\def docfont| does not change the text. That is the work of the \verb|\font| line, which may name \verb|\docfont| in place of the face, so that the name is written once.
 
-Here \verb|\docfont| is the face of all that the packages set for you, and \verb|\headingfont| that of titles and headings. If you leave the second out, headings are in \verb|\docfont|, which is what most documents want. A line with \verb|\def| gives a meaning to a name; a later chapter explains it fully, and until then you can use it as it stands here. Mind that the name after \verb|\def| is written without its backslash.
+The face of all that the packages set for you is \verb|\docfont|, and that of titles and headings is \verb|\headingfont|. If you leave the second out, headings are in \verb|\docfont|, which is what most documents want. A line with \verb|\def| gives a meaning to a name; a later chapter explains it fully, and until then you can use it as it stands here. Mind that the name after \verb|\def| is written without its backslash.
 
 Which face, then? Begin with what the page is for.
 

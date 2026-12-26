@@ -169,10 +169,10 @@ When a page must be large and its type small, one line across it is too long, an
 
 \begin{example}
 \columns{2}{
-Wind in the sails and wind in the washing are the same wind. A
-sailor in the North Atlantic who wants tomorrow's weather looks
-at the sky in the west, where most of it comes from, and at the
-gulls, which come inland before a gale.
+The wind that fills a sail is the wind that dries the washing. A
+sailor in the North Atlantic who wants to know tomorrow's
+weather looks at the sky in the west, where most of it comes
+from, and at the gulls, which come inland before a gale.
 }
 \end{example}
 
@@ -288,7 +288,7 @@ Every one of these commands is an answer to a page as it is today. Add a sentenc
 
 So write first, and let the pages fall as they will. Correct the text, have it read, correct it again. Settle the type and the margins. When you are sure that no word will change, go through the pages from the first to the last, and mend each opening before you look at the next one, since whatever you do moves all that comes after. Most of them need nothing.
 
-Some commands you can write at any time. With \verb|\keeptogether|, \verb|\needspace| and \verb|\cleardoublepage| you say what you want and not where the page is to end, so they remain true whatever happens to the text around them. When you have the choice, use one of these.
+Some of the commands you can write at any time. With \verb|\keeptogether|, \verb|\needspace| and \verb|\cleardoublepage| you say what you want and not where the page is to end, so they remain true whatever happens to the text around them. When you have the choice, use one of these.
 
 \section{Sideways}\label{sec:odd}
 
