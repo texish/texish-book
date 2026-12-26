@@ -46,6 +46,6 @@
 | 2026-12-25 | Chapter 9: the covers of the sundial book are in its main file, and are shown from there. How a cover is made for a printer (bleed, trim, one sheet) waits for the engine; two comments in the source of the chapter mark where that and formatted titles go | Claude |
 | 2026-12-25 | Chapter 9 teaches `\at` and one `\circle` for the cover, with places in points and no `\calc`; all other drawing is left to Chapter 14 | Claude |
 | 2026-12-25 | Chapter 9 shows its own checklist and describes this book's `render.zsh` in words, since no knowledge of a shell is assumed | Claude |
+| 2026-12-25 | The Gulf is called the Gulf of America, as United States federal maps have named it since 2025 | author |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
-- 2026-12-25: The Gulf is called the Gulf of America, as United States federal maps have named it since 2025 (the author).
