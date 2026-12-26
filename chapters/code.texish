@@ -239,10 +239,8 @@ Code in the line is in another typeface here than the listings. If you want one 
 
 \autoref{tab:codeset} has the settings you are likely to want. Those for the output of programs have the same names, with \mono{verbatim} in place of \mono{code}: \mono{verbatimsize}, \mono{verbatimbar} and so on. Only the language and the theme have no such twin. If you name no typeface for output, it is set in the one that \verb|\mono| uses.
 
-\table[h]{
+\begin{table}[h]
   \centering
-  \set captionabove {0pt}
-  \set captionbelow {8pt}
   \caption{The settings of a listing.}
   \label{tab:codeset}
   \begin{tabular}{l l l}
@@ -268,7 +266,7 @@ Code in the line is in another typeface here than the listings. If you want one 
   \mono{codeminlines} & fewest lines alone on a page & 1 \\
   \bottomrule
   \end{tabular}
-}
+\end{table}
 
 \subsection{From One Page to the Next}
 

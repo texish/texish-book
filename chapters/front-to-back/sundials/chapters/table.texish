@@ -2,7 +2,7 @@
 
 The table says by how many minutes a sundial is ahead of a clock that keeps the mean time of the same place, or behind it. The figures are rounded, and hardly change from one year to the next.
 
-\table[h]{
+\begin{table}[h]
 \caption{The dial against the clock}\label{tab:year}
 \centering
 \begin{tabular}{lr}
@@ -19,4 +19,4 @@ Day & Minutes \\
 25 December & 0 \\
 \bottomrule
 \end{tabular}
-}
+\end{table}
