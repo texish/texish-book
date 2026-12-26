@@ -56,7 +56,9 @@ Three settings change the look of every plot that follows them:
 \set plotareaw {200}
 \set plotareah {105}
 
-\noindent And here is the same table again:
+\noindent They turn off the grid, and make the plot 200 points wide and 105 high. The width and height are those of the area between the axes, and the numbers and labels come on top of that. Lettering in a plot should be smaller than the text around it, by a third at most, and never so small that a reader has to squint. So make a plot at the size at which it will be printed. If you make it large and shrink it afterward, its letters shrink too.
+
+Here is the same table again:
 
 \begin{example}
 \xrange{-20}{40} \xstep{20}
@@ -85,9 +87,7 @@ The upright line at 0 °C is there because the range runs from below zero to abo
 
 The formula is written as you would type it into a calculator, with an asterisk for a product and a slash for a fraction. The usual functions have their usual names, such as \mono{sin}, \mono{sqrt} and \mono{exp}, without a backslash. Where this formula comes from is told in Section~\ref{sec:journal}.
 
-The first and the last point lie exactly on the edge, and are drawn whole. What lies outside the ranges is left out. If you would rather have a little room at the ends, write \verb|\xrange{-25}{45}|. The ticks stay at −20, 0, 20 and 40, because they stand at whole multiples of the step, wherever the range begins.
-
-The three settings turn off the grid, and make the plot 200 points wide and 105 high. The width and height are those of the area between the axes, and the numbers and labels come on top of that. Lettering in a plot should be smaller than the text around it, by a third at most, and never so small that a reader has to squint. So make a plot at the size at which it will be printed. If you make it large and shrink it afterward, its letters shrink too.
+The first and the last point lie exactly on the edge, and are drawn whole. What lies outside the ranges is left out. If you would rather have a little room at the ends, write \verb|\xrange{-25}{45}|. The ticks stay at $-20$, 0, 20 and 40, because they stand at whole multiples of the step, wherever the range begins.
 
 Settings hold until the end of the document, or of the braces or the environment that they are in. Put those that all your plots should share at its head, and the plots will look like one family. These three hold for the rest of this chapter. The ranges hold as well, so give each plot its own. Labels and steps do not.
 
@@ -116,9 +116,9 @@ Each point of \verb|\errorbars| has three numbers: $x$, $y$, and how far the bar
 
 \verb|\yline| draws a dashed line across the plot at a value that matters. There is also \verb|\xline|, for an upright one. The alarm will go off when the resistance reaches 30 kilohms. By the table that is at about 1.6 °C, but the bars near the line show that a thermistor of this grade may reach it a degree or so earlier or later. The other resistors, if they are good to 1 percent, can add half a degree. Even then it is well above the $-2.2$ °C at which the first blossoms die, so the grade is good enough. The plot has answered a question, which is the best reason for having it.
 
-\subsection{Something of Your Own}
+\section{Something of Your Own}\label{sec:own}
 
-A plot is a picture, so whatever draws in a picture draws in its braces too. There is one difference: the places in a picture are counted in points, and you know yours in degrees and kilohms. \verb|\px| and \verb|\py| turn the numbers of the two axes into places. Here a tint shows the cold that kills:
+You can draw in a plot yourself, with the commands for pictures that Section~\ref{sec:circuit} begins with. One thing is different. A picture counts its places in points, and there are 72 of those to the inch, but you know yours in degrees and kilohms. \verb|\px| and \verb|\py| turn the numbers of the two axes into places. Here a tint shows the cold that kills:
 
 \begin{example}
 \xrange{-10}{20} \xstep{10}
@@ -129,8 +129,8 @@ A plot is a picture, so whatever draws in a picture draws in its braces too. The
 \plot{
   \plotclipped{
     \nostroke \fill{steelblue} \opacity{0.25}
-    \polygon{\px{-99} \py{-99}  \px{-2.2} \py{-99}
-             \px{-2.2} \py{99}  \px{-99} \py{99}}
+    \polygon{(\px{-999}, \py{-999}) (\px{-2.2}, \py{-999})
+             (\px{-2.2}, \py{999}) (\px{-999}, \py{999})}
   }
   \fnplot[black]{10*exp(3827*(1/(x + 273.15) - 1/298.15))}
   \yline{30}
@@ -140,11 +140,11 @@ A plot is a picture, so whatever draws in a picture draws in its braces too. The
 \end{center}
 \end{example}
 
-\verb|\polygon| fills a shape with the corners you give it. This one is far larger than the plot. \verb|\plotclipped| cuts off whatever is in its braces at the edges of the plot, so you need not work out where they are, and the tint still fits if you change the ranges. The curves need no such help, for they are always cut there. The color, and the opacity that lets the axis show through, also end with its braces. What comes first lies underneath, so the tint is written before the curve.
+\verb|\polygon| draws a shape with the corners you give it. \verb|\fill| gives it a color, \verb|\nostroke| leaves off its outline, and \verb|\opacity{0.25}| makes the color a quarter as strong, so that the axis shows through. This shape is far larger than the plot. \verb|\plotclipped| cuts off whatever is in its braces at the edges of the plot, so you need not work out where they are, and the tint still fits if you change the ranges, as long as they stay within its corners. The curves need no such help, for they are always cut there. The three settings before the shape end with the braces of \verb|\plotclipped|. What comes first lies underneath, so the tint is written before the curve.
 
-The dashed line meets the curve well to the right of the tint, and that distance is all the warning the grower gets.
+The dashed line meets the curve to the right of the tint, a little under four degrees away, and those degrees are all the warning the grower gets.
 
-\subsection{A Figure for a Journal}\label{sec:journal}
+\section{A Figure for a Journal}\label{sec:journal}
 
 How a curve bends is hard to judge by eye, but anyone can see whether a line is straight. That is why so many plots in science are drawn on scales chosen to make them straight. For a thermistor, theory says that the logarithm of the resistance, plotted against the reciprocal of the temperature $T$, is very nearly a straight line. $T$ is counted from absolute zero, in kelvins, which is degrees Celsius plus 273.15:
 $$ \ln R = \frac{B}{T} + \text{a constant.} $$
@@ -160,9 +160,9 @@ With 3827 for $B$ and \mono{x + 273.15} for $T$, that is the curve of Section~\r
 
 \include{science/thermistor.texish}
 
-The settings at the head of its file make the plots smaller, and hold only inside the figure. \mono{plotml}, \mono{plotmr} and \mono{plotmb} are the margins at the left, the right and the bottom, where the numbers and labels go. The second plot follows the first, with no blank line between them, so the two stand side by side, and \verb|\centering| puts the pair in the middle. Then comes the caption.
+The figure is in a file of its own. The settings at the head of the file make its plots smaller, and hold only inside the figure. \mono{plotml}, \mono{plotmr} and \mono{plotmb} are the margins at the left, the right and the bottom, where the numbers and labels go. The second plot follows the first, with no blank line between them, so the two stand side by side, and \verb|\centering| puts the pair in the middle.
 
-This is the file, up to the end of the left half:
+This is the file, as far as the trend line:
 
 \codefile region:line {science/thermistor.texish}
 
@@ -290,17 +290,21 @@ The command \verb|\ce| takes a formula or a whole reaction, typed much as you wo
 \begin{example}
 An alkaline cell has a core of powdered zinc in a jelly of
 potassium hydroxide, \ce{KOH}, and around it a wall of
-manganese dioxide, \ce{MnO2}. As it gives current, it does this:
+manganese dioxide, \ce{MnO2}. As it gives current,
+it does this:
 $$ \ce{Zn + 2 MnO2 + H2O -> ZnO + 2 MnOOH}. $$
 \end{example}
 
-A number at the start says how many of the whole formula there are, and stays large. A number after a letter or a bracket counts atoms, and goes down. Put spaces around the plus and the arrow. The arrow is a hyphen and a greater-than sign. For a reaction that goes both ways, \verb|<=>| makes a double one, as in \ce{N2 + 3 H2 <=> 2 NH3}. A reaction that you will refer to can have a number, in an \mono{equation}, as in \autoref{ch:mathematics}.
+A number at the start says how many of the whole formula there are, and stays large. A number after a letter or a bracket counts atoms, and goes down. The arrow is a hyphen and a greater-than sign. Put spaces around the plus and the arrow. Without them texish takes it all for one formula, and does not warn you. For a reaction that goes both ways, \verb|<=>| makes a double arrow:
+$$ \ce{N2 + 3 H2 <=> 2 NH3}. $$
+
+A reaction that you will refer to can have a number, in an \mono{equation}, as in \autoref{ch:mathematics}.
 
 The letters are upright. That is a rule, and the reason why you should not write a formula of chemistry as if it were algebra: \verb|$H_2O$| gives $H_2O$, some quantity $H_2$ times another named $O$. Between dollar signs or not, chemistry goes in \verb|\ce|.
 
 \subsection{Charges}
 
-The reaction above is a summary. It really happens in two halves, at two places, and the electrons go from one to the other by way of the circuit outside. That is the current. An electron has a charge, and so has the ion that carries the charge back through the jelly. A charge is typed after a caret:
+The reaction above is a summary. It really happens in two halves, at two places, and the electrons go from one to the other by way of the circuit outside. That is the current. An electron is charged, and so is the ion that closes the circuit through the jelly. A charge is typed after a caret:
 
 \begin{example}
 The hydroxide ion, \ce{OH^-}, is used up at the zinc and made
@@ -309,7 +313,7 @@ balances the charge. The sulfate of an older kind of battery,
 \ce{SO4^2-}, has two negative charges.
 \end{example}
 
-The hyphen becomes a proper minus. The number goes before the sign: \verb|^2-| and not \verb|^-2|. A sign at the very end of a formula is taken for its charge even without the caret, and \verb|\ce{K+}| gives \ce{K+}. With a number the caret is needed, since a number after a letter counts atoms: \verb|\ce{Ca^2+}| gives \ce{Ca^2+}, but \verb|\ce{Ca2+}| gives \ce{Ca2+}. At the beginning of a formula a caret makes an isotope, so \verb|\ce{^14C}| gives \ce{^14C}.
+The hyphen becomes a proper minus. The number goes before the sign: \verb|^2-| and not \verb|^-2|. A sign at the very end of a formula is taken for its charge even without the caret, and \verb|\ce{K+}| gives \ce{K+}. With a number the caret is needed, since a number after a letter counts atoms: \verb|\ce{Ca^2+}| gives \ce{Ca^2+}, but \verb|\ce{Ca2+}| gives \ce{Ca2+}. At the beginning of a formula, the caret gives the number of an isotope, so \verb|\ce{^14C}| gives \ce{^14C}.
 
 The two halves of the reaction are easiest to compare with their arrows under each other. That is a matter for \mono{align*}, which you know from \autoref{ch:mathematics}. Each side of the ampersand has a \verb|\ce| of its own, and the arrow begins the second:
 
@@ -324,7 +328,7 @@ Check such a pair as you would check a sum. On each side of each arrow there mus
 
 \subsection{Drawing a Molecule}
 
-And when the horn has sounded? Some growers put heaters among the trees, and many of these burn propane. How the atoms of a molecule hang together is something that no line of letters can show. The structure is drawn in a \verb|\picture|, on the same graph paper as a circuit:
+And when the horn has sounded? Some growers put heaters among the trees, and propane is one of the fuels. How the atoms of a molecule hang together is something that no line of letters can show. The structure is drawn in a \verb|\picture|, on the same graph paper as a circuit:
 
 \begin{example}
 \begin{center}
