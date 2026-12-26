@@ -1,0 +1,12 @@
+\include{look.texish}
+\arrange nup cols:2
+\setcounter{chapter}{2}
+\set pageno {24}
+\mark{The Beds}
+You cannot change what you have, but you can improve it, and the cure is the same for either fault. Dig in compost, or old manure, or leaves that have rotted for a year. In sand it holds the water back. In clay it opens a way for the water to leave. A barrowful to every couple of paces, each autumn, will do more for a bed than anything that is sold in a bottle.
+
+Do the digging when the ground is neither frozen nor sodden. If the earth sticks to your boots, go indoors and wait. Clay that is trodden on when it is wet sets like a brick, and stays so until the next winter's frost has broken it up again.
+
+\include{sowing.texish}
+\include{thinning.texish}
+\include{water.texish}

@@ -1,14 +1,15 @@
 // The book's settings, read before anything is set. The design is a first one; notes/decisions.md says what is settled.
 \use{book}
 \use{box}
+\use{float}
 
 // A 7.5 × 9.25 in trim, a common size for books on programming.
-// The outer margin is the wide one: it keeps the lines to 75 or 80 characters, and has room for a note.
-\geometry paper:7.5x9.25 inner:0.95in outer:1.35in top:0.8in bottom:0.85in
+// The outer margin is the wide one: it keeps the lines to about 80 characters, and has room for a note.
+\geometry paper:7.5x9.25 inner:0.95in outer:1.45in top:0.8in bottom:0.85in
 \def docfont {ebgaramond}
 \def headingfont {ebgaramond}
-\font \docfont 11.5 regular
-\set baselineskip {14.5}
+\font \docfont 12 regular
+\set baselineskip {15}
 \set uchyph {0}
 
 // ---- Listings ------------------------------------------------------------------
@@ -55,6 +56,25 @@
 // ---- Finding things ------------------------------------------------------------
 \use{bibliography}
 \use{glossary}
+// The same for an example that has a listing in it. Its source is given to \code, which ends at the brace that matches,
+// where the environment would end at the \end{code} inside. So the braces in such an example must be in pairs.
+\def codeexamplelisting body {\cat{\cat{\bs}{code[texish]\chr{123}}}{\cat{\body}{\chr{125}}}}
+\newrawenvironment codeexample {
+  \par
+  \scantokens{\codeexamplelisting{\rawbody}}
+  \addpenalty{10000}
+  \begin{framed}[\set boxrulecolor {#b0b0b0} \set boxrule {0.5pt} \set boxabove {2pt} \set parindent {15pt} \set parskip {0pt} \set boxkeep {1}]
+  \scantokens{\rawbody}
+  \end{framed}
+}
+
+// The same, but what the text sets is part of the page itself, with no frame: for a figure or a table with a caption,
+// which is then a real one of this book, and goes where it would go.
+\newrawenvironment placed {
+  \par
+  \scantokens{\examplelisting{\rawbody}}
+  \scantokens{\rawbody}
+}
 
 \title{The Texish Book}
 \subtitle{Writing and Typesetting with Texish}

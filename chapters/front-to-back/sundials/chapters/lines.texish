@@ -1,0 +1,33 @@
+\chapter{The Hour Lines}\label{ch:lines}
+
+The rod that throws the shadow must lie along the axis of the Earth. It points to the pole of the sky, and so it rises from the plate at an angle equal to your latitude. Once that is done, the shadow falls along the same line at the same hour all the year round.
+
+\section{Working Out the Angles}
+
+The lines are not evenly spaced. On a flat plate at latitude $\phi$, the line for the hour $h$ after noon makes with the noon line an angle $\theta$ for which
+$$ \tan\theta = \sin\phi \, \tan(15^\circ h). $$
+\autoref{tab:angles} gives the angles for two latitudes. The hours before noon have the same angles on the other side.
+
+\begin{table}[h]
+\caption{Angles of the hour lines, in degrees}\label{tab:angles}
+\centering
+\begin{tabular}{rrr}
+\toprule
+Hour & Latitude 40 & Latitude 52 \\
+\midrule
+1 & 9.8 & 11.9 \\
+2 & 20.4 & 24.5 \\
+3 & 32.7 & 38.2 \\
+4 & 48.1 & 53.8 \\
+5 & 67.4 & 71.2 \\
+6 & 90.0 & 90.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{exercise}
+At which latitude would the lines be evenly spaced?
+\end{exercise}
+\begin{solution}
+At the pole. There $\sin\phi = 1$, so $\theta = 15^\circ h$, and the lines stand 15 degrees apart.
+\end{solution}

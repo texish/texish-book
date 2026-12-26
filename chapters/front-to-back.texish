@@ -1,0 +1,329 @@
+\chapter{Front to Back}\label{ch:book}
+
+// Pages of the invented book, side by side, each in a thin frame.
+\def bookpage wide file {\fcolorbox{#b0b0b0}{white}{\includegraphics[width=\wide]{chapters/front-to-back/\file.png}}}
+\def twopages left right {
+  \medskip
+  \centerline{\bookpage{2.35in}{\left}\quad\bookpage{2.35in}{\right}}
+  \medskip
+}
+// The foot of a page, large enough to read: so much of its height, at eight tenths of its size.
+\def pagefoot high file {
+  \medskip
+  \centerline{\fcolorbox{#b0b0b0}{white}{\picture width:260 height:\high {
+    \clip{\rect{0 0 260 \high}}
+    \at anchor:southwest {0 0}{\includegraphics[width=260pt]{chapters/front-to-back/\file.png}}
+  }}}
+  \medskip
+}
+\def coverpicture file {\includegraphics[width=1.58in]{chapters/front-to-back/\file.png}}
+
+A paper begins with its first sentence, or near it. A book does not. Pick one up and you turn a cover, a page with nothing on it but the title, another with the title again, a page of small print, and perhaps a dedication before anybody says anything. At the other end the text stops and the book goes on: notes, a list of sources, an index. Readers seldom think about these pages, but they notice when one is in the wrong place.
+
+This chapter puts them around your text. It uses the package \mono{book}, which knows all that \mono{document} knows and adds what a book needs. The example is a short book about sundials, by an author who does not exist, though the sundials are real.
+
+\section{A File for Each Chapter}
+
+A book is written over months, and one file soon becomes too long to find anything in. So it is split from the start: one file for each chapter, and a main file that calls them in. This is how the sundial book is kept:
+
+\begin{verbatim}
+sundials.texish            the main file
+look.texish                the settings
+chapters/preface.texish
+chapters/noon.texish
+chapters/clock.texish      and so on, a file for a chapter
+drawings/circle.texish
+covers/front.texish
+covers/back.texish
+\end{verbatim}
+
+The main file holds no text of its own, only the order of the book. Here is all of it:
+
+\codefile{front-to-back/sundials/sundials.texish}
+
+Read it from top to bottom and you have turned the pages of the book. Moving a chapter means moving a line. The commands you do not know yet are the business of this chapter.
+
+The settings have a file to themselves, for a reason that will come up when you want to set one chapter alone:
+
+\codefile{front-to-back/sundials/look.texish}
+
+It says \verb|\use{book}| where a paper has \verb|\use{document}|. A chapter's file begins with its \verb|\chapter| and loads nothing, since \mono{look.texish} has done so. Name the files for what they are about and not by number. If \mono{noon.texish} becomes the third chapter its name will still fit.
+
+A drawing goes into a file too, for its commands would only be in the way among the sentences. The chapter on the noon mark has one, and calls it in where the figure stands:
+
+\codefile region:figure {front-to-back/sundials/chapters/noon.texish}
+
+\medskip
+\centerline{\bookpage{2.65in}{figure}}
+\medskip
+
+The dots in that figure were not placed by eye. The file works out where the tip of the shadow falls at each quarter of an hour, and draws one there. How that is done belongs to the chapter on pictures.
+
+\section{What Stands Where}\label{sec:order}
+
+A book has three divisions, and each has a command that begins it. The \italic{front matter} is everything before the text proper, the \italic{main matter} is the text, and the \italic{back matter} is what follows it. The order inside them has been settled by long custom, and readers rely on it without knowing that they do:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\bold{Page} & \bold{Written with} & \bold{Needed when} \\
+\midrule
+\multicolumn{3}{l}{\italic{Front matter}, after \verb|\frontmatter|} \\
+Half-title & \verb|\halftitle| & the book is bound \\
+Title page & \verb|\maketitle| & always \\
+Copyright page & \verb|\copyrightpage| & others will get copies \\
+Dedication & \verb|\dedication| & you have someone in mind \\
+Contents & \verb|\contents| & it has chapters \\
+List of figures & \verb|\listoffigs| & they will be looked up \\
+List of tables & \verb|\listoftabs| & they will be looked up \\
+Preface & \verb|\chapter{Preface}| & the book needs explaining \\
+\midrule
+\multicolumn{3}{l}{\italic{Main matter}, after \verb|\mainmatter|} \\
+Parts & \verb|\part| & the chapters fall into groups \\
+Chapters & \verb|\chapter| & always \\
+Appendices & \verb|\appendix|, \verb|\chapter| & there is more to look up \\
+\midrule
+\multicolumn{3}{l}{\italic{Back matter}, after \verb|\backmatter|} \\
+Notes, solutions & \verb|\chapter{Notes}| & the text refers to them \\
+Glossary & \italic{see the next chapter} & its words are new to readers \\
+Bibliography & \italic{see the next chapter} & you used the work of others \\
+Index & \italic{see the next chapter} & it will be consulted \\
+Colophon & \verb|\chapter*{Colophon}| & you care how it was made \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There is sense in the order. What introduces the book comes first, from the plainest page to the fullest. What readers look things up in stands at the two ends, where a hand finds it without searching: the contents near the front cover, the index near the back one. The solutions, the notes and the sources stand in the order in which the text is likely to send someone to them.
+
+Many books on the subject count the appendices with the back matter. In texish \verb|\appendix| comes before \verb|\backmatter|, so that each of them keeps a letter.
+
+You do not need all of it. A novel wants the half-title, the title, the copyright page and its chapters, and seldom more. A manual wants a good table of contents and a better index, and nobody will miss the dedication. A family history of forty copies may do without a copyright page, though a date and a name on it will be a kindness to whoever finds the book in a hundred years. Ask of each page who would look for it. If nobody would, leave it out.
+
+A \italic{colophon}, the last on the list, is a note on how the book was made: the typeface, the paper, the printer. It is a page for people who like such things, and they are the ones who turn to the end to see whether you are one of them.
+
+\section{The Opening Pages}\label{sec:front}
+
+After \verb|\frontmatter| the pages are numbered i, ii, iii, and a chapter has no number. The roman figures go back to the days when the front matter was printed last, after the length of everything in it was known. They are still useful. The text begins on page 1 however many pages you put in front of it, and a preface that grows does not move a single number in the main matter.
+
+The first of those pages is the \italic{half-title}. It has the title and nothing else. It once protected the title page while the sheets waited to be bound, and it has stayed because a book feels abrupt without it. The title page has the title, the subtitle and the author, as you gave them with \verb|\title|, \verb|\subtitle| and \verb|\author|. A page of its own gives them more room than the top of a paper does. If you want a date there, or the name of a publisher, \verb|\date| takes either.
+
+These pages count, but they carry no number and no running head. Nobody needs to be told that the title page is page iii. Here are the two:
+
+\twopages{half-title}{title}
+
+The copyright page is the back of the title page, so \verb|\copyrightpage| comes straight after \verb|\maketitle|. You write it as paragraphs, as you saw in the main file, and they are set small, at the foot of the page:
+
+\pagefoot{84}{copyright}
+
+First come the year and the name of whoever holds the rights. After that go the license if there is one, the edition, the publisher's address, and the \italic{ISBN}, the number by which the book trade tells one book from another. If the book will be sold in shops it needs an ISBN, and you get it from the agency for your country or from whoever prints the book for you. A book that you give away needs none.
+
+The \verb|\dedication| has a page to itself, with its words a third of the way down. Then comes \verb|\contents|, and after it the preface:
+
+\twopages{contents}{preface}
+
+The preface is an ordinary \verb|\chapter|. It has no number because it stands in the front matter, but it is listed in the contents, with its page in roman. If you divide it into sections, they have no numbers either.
+
+A preface is about the book: why it was written, for whom, how to use it. What the reader must know in order to follow the subject is an introduction. That belongs to the main matter, as its first chapter or as a chapter without a number. The next section has both.
+
+\subsection*{Lists of Figures, Tables and Listings}
+
+If the captions in your book are what people will come back for, a list of them goes after the contents:
+
+\begin{code}
+\contents
+\listoffigs
+\listoftabs
+\listoflists
+\end{code}
+
+The last is for the listings that have a caption, in a book about programs. Each list begins a page under its own heading, and gathers the captions with their numbers and pages. In a book of maps such a list may be used more than the contents. In most others it is a page of titles that nobody asked for. The sundial book has one figure and two tables, and goes without.
+
+\section{Parts and Chapters}\label{sec:chapters}
+
+\verb|\mainmatter| starts the count at 1, in ordinary figures, and gives the chapters their numbers. A part is a page with a title on it, and gathers the chapters that follow. The chapters do not begin again at 1 in the next part, so ``see Chapter 3'' means one place only. Use parts when the chapters really fall into a few groups, as those of the sundial book do, with reading in the first and making in the second. A book of six chapters that are all of a kind needs no parts.
+
+Within a chapter you have everything that a paper has. The sections now carry the number of their chapter in front of their own, 1.1 and 1.2, and so do figures and tables. In the appendices the letter takes the place of the number, as in Table A.1. A label after a \verb|\chapter| or a \verb|\part| works as it does after a section, and \verb|\autoref| says ``Chapter 1,'' ``Appendix A'' or ``Part I.'' For the preface, which has no number, it prints the title.
+
+This is the first part, with its first chapter:
+
+\twopages{part}{chapter}
+
+\subsection*{Where a Chapter Opens}
+
+Every part and every chapter opens on a right-hand page. If the chapter before it ended on a right-hand page too, the back of that leaf stays empty. This is why the page after a part's title is blank, and why every chapter in the contents above begins on an odd page. A blank page costs a little paper, and gives each chapter the same quiet start.
+
+Most novels do without that, and let a chapter begin on the next page, left or right. If your chapters are many and short, say this in \mono{look.texish}:
+
+\begin{code}
+\set chapterside {any}
+\end{code}
+
+The parts still open on the right, unless you say the same of \mono{partside}. With this one line the sundial book shrinks from 27 pages to 21, not counting the covers, which shows how short its chapters are.
+
+A screen has no left and right. For a file that will be read only there, the setting \verb|\geometry twoside:off| makes the margins the same on every page, puts the page number in the middle, and leaves no page empty.
+
+The page on which a chapter opens has no running head, since it would only repeat the title below it. On the pages that follow, a left-hand page has the title of the chapter at its head, and a right-hand page that of the section. If you want something else there, define \verb|\runninghead| and not \verb|\headline|:
+
+\begin{code}
+\def runninghead {\headlinestyle\hfil\thetitle\hfil}
+\end{code}
+
+Now the title of the book stands at the head of every page but those on which a chapter or a part opens. A \verb|\headline| of your own would be printed on these as well.
+
+// To come here, when the engine has it: titles that keep their formatting in the contents and the running head.
+
+\subsection*{Chapters without a Number}
+
+In the front and back matter no chapter has a number. In the main matter, \verb|\chapter*| makes one that has none. The star also leaves it out of the contents, wherever it stands. That suits a colophon, for those who care about it will find it at the end.
+
+An introduction is another matter. Readers look for it in the contents, though it need not be Chapter 1. Ask for its line there with \mono{toc:on}:
+
+\begin{code}
+\chapter* toc:on {Introduction}
+\end{code}
+
+A preface needs neither the star nor the option. It has no number because of where it stands, and \verb|\chapter{Preface}| puts it in the contents.
+
+The sections of a chapter without a number have none themselves, but they are listed in the contents. If the chapter is not listed, give its sections a star too, or they will stand there under the chapter before it.
+
+\subsection*{A Line before the Text}
+
+Some chapters open with a line from somebody else, an \italic{epigraph}. It is written straight after the heading, the words in the first pair of braces and their source in the second:
+
+\codefile region:opening {front-to-back/sundials/chapters/clock.texish}
+
+You will see it in the pages under the next heading. The dash before the source is supplied. An epigraph should say something that the chapter then answers. One is a pleasure, but if every chapter must have one, you will be hunting for them by the fifth, and it will show. Give the source as exactly as you can, since a famous sentence is quite often by someone else.
+
+\subsection*{Another Look}
+
+The chapter before this one changed the look of a section with a style, two spaces and a layout. For a chapter the names begin with \mono{chapter}:
+
+\codefile region:style {front-to-back/styled.texish}
+
+On the left is the opening as \mono{book} makes it, and on the right with these lines:
+
+\twopages{epigraph}{styled}
+
+\verb|\chapternumberstyle| is the style of the number, and \verb|\chaptername| the word before it. The word is ``Chapter'' in the text and ``Appendix'' in the appendices, so let the layout say \verb|\chaptername| rather than write it out. For the number alone, leave that command out. The spaces above and below the heading are \mono{chapterabove} and \mono{chapterbelow}.
+
+For a part the names begin with \mono{part}, as in \verb|\partstyle|. The opening pages have a style each:
+
+\begin{code}
+\halftitlestyle        \titlestyle
+\copyrightpagestyle    \dedicationstyle
+\end{code}
+
+All this goes into \mono{look.texish}, where it holds for every chapter. A chapter opening is the one place in a book where the page is mostly white, and it is tempting to fill it. A change of face or of size, or a little more space, is usually plenty.
+
+\section{Exercises and Their Solutions}\label{sec:exercises}
+
+A book that teaches has exercises, and the reader wants to try each one before seeing the answer. So the answers go to the back. To write them there, though, would mean keeping two files in step, and the solution to Exercise 2.4 would sooner or later stand under 2.5.
+
+With the package \mono{solutions} you write the two together, and they are printed apart. Four of the lines in \mono{look.texish} prepare for that:
+
+\begin{code}
+\use{theorem}
+\use{solutions}
+\newtheorem style:definition {exercise}{Exercise}[chapter]
+\set solutionmarkers {1}
+\end{code}
+
+\verb|\newtheorem| you know from the chapter on mathematics. It makes an environment \mono{exercise}, numbered within the chapter, and the style \mono{definition} keeps its text upright. The environment \mono{solution} comes with the package. In the chapter on the noon mark they stand one after the other:
+
+\codefile region:exercise {front-to-back/sundials/chapters/noon.texish}
+
+The solution is not printed where it is written. It is kept, with the number of its exercise, until you ask for it. A file of two lines, \mono{chapters/solutions.texish}, does that:
+
+\codefile{front-to-back/sundials/chapters/solutions.texish}
+
+Each solution has the number of its exercise and the page it is on, and each chapter a heading. Put a new exercise in front of the others and all the numbers follow, at both ends of the book. A solution may hold anything that a chapter can, formulas, lists and tables included. An exercise without one is passed over in silence, which lets you leave the last and hardest open.
+
+The fourth line, with \mono{solutionmarkers}, puts the note under each exercise that says where its solution is. It is most useful when only some of them have one. If all do, readers soon know where to turn, and you can leave the line out.
+
+Here is a chapter with an exercise at its end, and the page of solutions:
+
+\twopages{lines}{solutions}
+
+\section{A Cover}\label{sec:cover}
+
+A cover has no margins, no running head and no page number, and nothing on it is a paragraph that flows. You say where each thing is to go. With \verb|\frontcover| you give the color of the whole page in square brackets, and what goes on it in braces:
+
+\codefile region:cover {front-to-back/cover-1.texish}
+
+Places are measured in points from the lower left corner of the page, first to the right and then up. This page is 4.5 inches by 7, which makes 324 points by 504, so \mono{32 40} is a place near its foot. The command \verb|\at| puts what follows there, and \mono{anchor:west} says that the place is the left end of the words. Without an anchor it is their middle.
+
+A cover is made by adding one thing and looking at it. Next came the title, in Cinzel, one \verb|\at| for each of its two lines, and the subtitle under it. Last came the Sun:
+
+\medskip
+\centerline{\coverpicture{cover-1}\quad\coverpicture{cover-2}\quad\coverpicture{cover-3}}
+\medskip
+
+That is more than the main file should have to hold, so what stands between the braces has a file of its own. This is \mono{covers/front.texish}:
+
+\codefile{front-to-back/sundials/covers/front.texish}
+
+\verb|\thesubtitle| and \verb|\theauthor| give back what \mono{look.texish} says, so that the cover cannot disagree with the title page. The title was typed again because it is broken by hand, and there is a \verb|\thetitle| for when it is not. The first three lines draw the Sun: no line around it, a fill of dull gold, and a circle whose center is at \mono{222 384} and whose radius is 66 points. Drawing is the subject of a later chapter, and a photograph would do as well: \verb|\at| takes an \verb|\includegraphics| like anything else.
+
+The back cover is made in the same way, with \verb|\backcover|. Its few lines of text are a paragraph after all, and a \verb|\parbox| of a given width makes one of them:
+
+\codefile{front-to-back/sundials/covers/back.texish}
+
+\mono{anchor:northwest} says that the place is the upper left corner of the paragraph, so that it can grow downward when you add a sentence. In the main file you have seen both covers, one before \verb|\frontmatter| and the other at the very end. They are outside the numbering, and the half-title is still page i.
+
+Look at a cover small before you are content with it. Most people will first see it an inch high on a screen, or across a room. The title should still be readable, and there should be one thing to look at. Two typefaces, two or three colors, and more empty space than seems right will take you far. The covers of this book are drawn with much more than you have met so far, and all of their source is in an appendix.
+
+\subsection*{What a Printer Asks For}
+
+Covers in the main file are for readers on a screen. A printer prints the cover on other paper, and wants it as a file of its own: a single sheet with the back cover on the left, the front cover on the right, and the \italic{spine} between them, which is the narrow strip you see when the book is on a shelf. The file for the inside of the book then has no covers in it, so put two slashes before the two lines of the covers.
+
+How wide the spine is depends on the number of pages and on the paper, and the printer will tell you or give you a sum to do. Suppose the sundial book had grown to 120 pages, on a paper of which each page adds 0.0025 inch. Its spine is then 0.3 inch wide.
+
+// To come here, when the engine has them: the bleed and what it is for, the trim marks and the trim box, and the cover
+// in one sheet (back, spine, front), with its source and a picture of the sheet.
+
+Keep words a quarter of an inch inside the lines where the sheet is cut, for no blade cuts twice in exactly the same place. The spine has no such room. Leave a sixteenth of an inch on each side of its title, which in English reads from the top down, and ask whether your book is thick enough to have one. Leave a corner of the back cover empty, too, for the bar code. Many printers add that themselves.
+
+\section{One Chapter at a Time}\label{sec:alone}
+
+A whole book takes longer to set than a chapter, and while you work on one you want to see that one. You can put two slashes before the other \verb|\include| lines, as you do with the sections of a long paper, but then you must remember to take them out. A small second file is safer. This one is \mono{setting-up.texish}, beside the main file:
+
+\begin{code}
+\include{look.texish}
+\mainmatter
+\include{chapters/setting-up.texish}
+\end{code}
+
+Here is the use of keeping the settings apart. The chapter is set with the type and the margins that it has in the book, and the main file has not been touched.
+
+Two things are wrong with the result. The chapter calls itself Chapter 1, and where it refers to another chapter it prints \mono{??}. Both can be mended. Set the whole book once, and have texish write down all its labels:
+
+\verbatimfile{front-to-back/labels.out}
+
+Then read that file in the small one, and say how many chapters come before this one and on what page it begins:
+
+\codefile{front-to-back/sundials/setting-up.texish}
+
+Now the chapter is Chapter 4 and refers to Chapter 1 by its right number, although that chapter is not there. The numbers are those of the day when the labels were written, so do it again now and then.
+
+The book you are reading is kept in the same way. Its main file has the covers, the opening pages and an \verb|\include| for each chapter, and its settings are in \mono{preamble.texish}. A few lines of script put the settings before whichever chapter is asked for, run texish, and report a failure if there was any warning. That last habit is worth copying. A warning that is left for later soon has thirty others for company, and then nobody reads them.
+
+\section{Before It Goes to the Printer}
+
+There comes a day when the text is finished. Do not send the file that evening. Set the whole book once more, from the main file with no \verb|\include| put aside, and go through this list:
+
+\begin{enumerate}
+\item Texish gives no warning, or none that you have not looked into and understood. Every \mono{??} in the text brings a warning, which names its line.
+\item The size of the page is the one you ordered, and the inside and the cover are two files.
+\item The number of pages is what the spine was reckoned from. If you have added a page since, ask for the width again.
+\item The title, the subtitle and the author's name are the same wherever they stand, on the cover, the spine, the title page and the copyright page, letter by letter.
+\item The year, the edition and the ISBN are those of this book and not of the last one.
+\item Every title in the contents reads well by itself, and the parts and chapters are in the order you meant.
+\item No page ends or begins badly: a table far from its text, a last page with three words on it.
+\item The pictures are sharp enough. On paper a photograph needs about 300 dots to the inch, at the size at which it is printed.
+\end{enumerate}
+
+Two questions are for the printer, and the first is about color. Texish writes colors as red, green and blue, as a screen shows them, while a press mixes them from inks. Many printers convert them for you, and some blues and greens come out duller than you saw them. Black text is written so as well. If the inside is to be printed in black only, tell the printer, and ask that the text come out in black ink alone. The second is whether the number of pages must be a multiple of something. If so, blank ones are added at the end, and it is better to be told. The typefaces are nothing to worry about, for texish puts them into the file.
+
+Then print the pages on your own printer, both sides if it can, and read them on paper, preferably in another room from the one you wrote them in. Mistakes that have sat on the screen for a year become visible there. Look at each opening as well as at each page, for two facing pages are what a reader sees. And if the printer offers a \italic{proof}, a single copy before the rest, take it, and have it read by someone who has never seen the book. They will find something. It is much cheaper in one copy than in five hundred.
+
+What the sundial book still lacks is a way in for the reader who does not begin at the beginning: someone who remembers a word, or wants the source of a statement, or has the PDF open and would like to jump. An index, a bibliography, a glossary and links are for them, and they are the next chapter.

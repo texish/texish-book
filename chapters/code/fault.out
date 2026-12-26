@@ -1,0 +1,2 @@
+$ python3 moon.py 1912-04-31 2>&1 | tail -n 1
+ValueError: day 31 must be in range 1..30 for month 4 in year 1912

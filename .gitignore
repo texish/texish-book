@@ -3,4 +3,5 @@
 *.png
 .DS_Store
 __pycache__/
+!images/*.png
 !chapters/*/*.png

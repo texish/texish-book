@@ -1,48 +1,43 @@
 \chapter{A First Document}\label{ch:first}
 
-A document in texish is a plain text file. You write it in any editor, give it to the program \mono{texish}, and get back a PDF whose pages are ready to print. Between the two, texish does the work that a compositor once did by hand: it chooses where each line ends, spaces the words, divides the ones that must be divided, and decides what goes on every page.
+Type a few lines in any editor, give the file to the program \mono{texish}, and you have a PDF that could go to a printer. You will have made one before you turn this page.
 
-This chapter takes one small document from an empty file to a finished page. Everything in it comes back later at more length, so there is nothing here to memorize.
+Between the file and the page, texish does the work that a compositor once did by hand. It chooses where each line ends, spaces the words, divides the ones that must be divided, and decides what goes on every page. The file itself stays plain text, which you can read and change on any computer.
+
+This chapter takes two small documents, a letter and a report, from an empty file to a finished page, and then breaks one of them on purpose. Everything in it comes back later at more length, so there is nothing here to memorize.
 
 \section{Words and a Command}
 
 Put this in a file named \mono{letter.texish}:
 
-\begin{code}
-\use{document}
+\codefile{first-document/letter.texish}
 
-Dear reader,
+Then open a terminal in the folder where the file is, and ask for the page:
 
-This is a whole document. It has no title and no headings, only
-paragraphs, and the lines you see here are not the lines
-you will see on the page.
-\end{code}
+\verbatimfile{first-document/letter.out}
 
-Then ask for the page:
-
-\begin{verbatim}
-$ texish letter.texish
-wrote letter.pdf
-\end{verbatim}
+The \verb|$| is the terminal's prompt and not part of what you type. The second line is texish's answer.
 
 Open \mono{letter.pdf} and compare it with what you typed. The words are the same, but the lines are not. Texish took your three lines for one paragraph and broke it afresh to fit the page. Where a line ends in your file makes no difference to it, so end your lines wherever you find them easiest to edit.
 
-What does matter is a \italic{blank} line. That is how you say that one paragraph is over and another begins. One blank line or five, the effect is the same.
+What does matter is a \italic{blank} line. That is how you say that one paragraph is over and another begins. One blank line or five, the effect is the same. If a line has to end at a certain place, as in an address, put two backslashes there, \verb|\\|.
 
-The first line of the file is a \italic{command}. A command is a backslash and a name, and most take something in braces after it, called an \italic{argument}. Here \verb|\use{document}| loads a \italic{package}, a file of further commands: this one, \mono{document}, knows about titles, sections, lists and the other parts of an ordinary paper. Nearly everything you write will begin with it.
+The first line of the file is a \italic{command}: a backslash and a name. Most commands take something in braces after the name, called an \italic{argument}. This one loads a \italic{package}, a file of further commands, and its argument says which. The package \mono{document} knows about titles, sections, lists and the other parts of an ordinary paper, and nearly everything you write will begin with it.
+
+Your letter is in another typeface than this book. It is Latin Modern, which texish uses until you ask for something else. A later chapter is about choosing.
 
 \section{Type That Looks Like Type}
 
-A keyboard has one kind of quotation mark and one kind of dash. A printed page has several. Texish gives them to you from plain keys:
+The quotation marks on a keyboard are straight, and its only dash is the hyphen. A printed page has several of each. Texish makes them from plain keys:
 
 \begin{example}
 ``It isn't far,'' she said---though it was. See pages 12--15,
 and wait\dots
 \end{example}
 
-This is how every example in this book looks. The shaded part is what you type, and the frame under it holds what texish makes of it. Both come from the same few lines in the source of this book, so you can trust that the one really does produce the other.
+Most examples in this book look like this. The shaded part is what you type, and the frame under it holds what texish makes of it. Both come from the same few lines in the source of this book, so the one is always the result of the other. A whole file, like the letter, is shown shaded and without its result.
 
-Two backquotes open a quotation and two apostrophes close it. Two hyphens make the dash between numbers, and three the longer dash that breaks a sentence. If your editor makes it easy to type the real characters, type them instead. Texish reads any character you give it.
+Two backquotes open a quotation and two apostrophes close it. (The backquote is at the top left of most American keyboards.) The key marked \verb|"| gives a straight mark on the page too, so leave it alone. Two hyphens make the dash between numbers, and three the longer dash that breaks a sentence. If your editor makes it easy to type the real characters, type them instead.
 
 To set words apart, wrap them in a command:
 
@@ -53,96 +48,88 @@ A word can be \italic{stressed}, or made \bold{heavy}, or set in
 
 The braces show where the change stops. Everything between them is changed, and nothing after them.
 
+Use italic for stress. The reader comes upon it in its place in the sentence, where it was meant to be heard. Bold is seen from across the page before a word has been read, so keep it for what someone will come looking for. In doubt, use neither.
+
 \section{A Title and Some Sections}
 
 A letter can do without headings, but a report cannot. Here is a longer file, \mono{tides.texish}:
 
-\begin{code}
-\use{document}
+\codefile{first-document/tides.texish}
 
-\title{Notes on the Tides}
-\author{Ann Shore}
-\date{June 2026}
-\maketitle
+The commands \verb|\title|, \verb|\author| and \verb|\date| print nothing. They only note what you say. It is \verb|\maketitle| that sets all three, centered, the title large, at the place where it stands.
 
-\section{What Moves the Water}
-The Moon pulls harder on the near side of the Earth than on
-the far side, and the sea answers.
+The sections have no numbers in the file, and you should not add any. Texish counts them, and if you put a new one between these two, the second becomes the third by itself. Whatever else has a number is counted in the same way, from footnotes to chapters, figures and tables.
 
-\section{When to Expect It}
-High water comes about fifty minutes later each day. The
-reasons are these:
+Set the file as you did the letter, with \mono{texish tides.texish}, and look at the page beside the file. This is the top of it, on a smaller sheet than yours:
 
-\begin{itemize}
-\item the Earth turns once in a day;
-\item the Moon, meanwhile, has moved along its orbit;
-\item so the Earth must turn a little further to catch up.
-\end{itemize}
-\end{code}
+\medskip
+\centerline{\fcolorbox{#b0b0b0}{white}{\includegraphics[width=4.2in]{chapters/first-document/tides.png}}}
+\medskip
 
-The commands \verb|\title|, \verb|\author| and \verb|\date| print nothing. They only note what you say. It is \verb|\maketitle| that sets the three of them, large and centered, at the place where it stands.
-
-You did not number the sections, and you should not. Texish counts them, and if you put a new one between these two the second becomes the third by itself. The same is true of chapters, figures, tables and equations.
-
-The list shows the one other shape a command can take. Something long enough to have an inside, such as a list, a quotation or a listing, is written as an \italic{environment}: it opens with \verb|\begin| and its name, and closes with \verb|\end| and the same name. In between, each \verb|\item| starts a new entry:
+The list shows another way of writing. Something long enough to have an inside, such as a list or a quotation, is an \italic{environment}. It opens with \verb|\begin| and its name, and closes with \verb|\end| and the same name. In a list, each \verb|\item| starts a new entry. Put \mono{enumerate} in place of \mono{itemize}, at both ends, and the entries are numbered:
 
 \begin{example}
-\begin{itemize}
-\item the Earth turns once in a day;
-\item the Moon, meanwhile, has moved along its orbit.
-\end{itemize}
+\begin{enumerate}
+\item Look up the time of low water.
+\item Follow the sea out as it falls.
+\item Start back before it turns.
+\end{enumerate}
 \end{example}
 
-Put \mono{enumerate} in place of \mono{itemize}, at both ends, and the entries are numbered.
+Number a list when the order matters, as it does here. Otherwise use bullets.
 
 \section{A Little Mathematics}
 
-Texish sets mathematics as carefully as it sets words. A formula is written between dollar signs:
+Mathematics is typed on the same keys as words. A formula stands between dollar signs:
 
 \begin{example}
 If the sides of a right triangle are $a$ and $b$, its longest
 side is $c = \sqrt{a^2 + b^2}$.
 \end{example}
 
-Notice what you did not have to ask for. The letters came out in italics, the figures did not, and the bar of the root grew to cover what is under it. With two dollar signs at each end the formula stands on a line of its own:
+Notice what you did not have to ask for. The letters came out in italics, the numerals did not, and the bar of the root grew to cover what is under it. With two dollar signs at each end the formula stands on a line of its own:
 
 \begin{example}
 The two roots of a quadratic are
 $$ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}. $$
 \end{example}
 
-If you never write mathematics, you need only one fact from this section: a dollar sign that is meant as money is typed \verb|\$|.
+If you never write mathematics, one thing here still concerns you: the dollar sign of a price is typed \verb|\$|. Forget the backslash once, and texish stops and tells you. Forget it twice in a paragraph, and what stands between the two signs is set as a formula, without a complaint.
+
+The backslash and the braces have work to do as well. To print them, type \verb|\textbackslash|, \verb|\{| and \verb|\}|. Signs such as \verb|%|, \verb|&|, \verb|#| and \verb|_| stand for themselves.
 
 \section{When Something Is Wrong}
 
-Sooner or later you will misspell a command. Suppose the letter said this:
+Sooner or later you will misspell a command. Do it now, while nothing depends on it. Change the letter to this:
 
-\begin{code}
-\use{document}
-
-This is a \itallic{whole} document.
-\end{code}
+\codefile{first-document/misspelled/letter.texish}
 
 Texish stops, and says what it could not understand and where:
 
 \verbatimfile{first-document/misspelled.out}
 
-The message names the file, says what is wrong, and gives the line and the column. The line itself comes next, with a mark under the very place. Look there first: more often than not, the mistake is plain as soon as you see where the mark points.
+The message names the file, the line and the column, and shows the line itself with a mark under the place. Look there first: the mistake is often plain at once.
 
-No PDF is written when there is an error. That is deliberate. If the old one were left in its place, you could read yesterday's page and believe it was today's.
+Now look for \mono{letter.pdf}. It is gone. After an error no PDF is written, and the one from the last run is removed. Otherwise you could read yesterday's page and believe it was today's. Mend the word and run texish again to have it back.
 
-A \italic{warning} is milder. The page is made, but something on it may not be what you want: a line too long for the measure, say, or a character that the typeface does not have. Warnings are worth reading before you send anything to a printer.
+A \italic{warning} is milder. The page is made, but something on it may not be what you want: a line too long for the \italic{measure}, the width that lines are set to, or a character that the typeface does not have. Read every one before you print.
 
-\section{What You Have So Far}
+\section{Watching the Page}
 
-You can now write a real, if modest, document. You know that
+You need not run texish by hand after every change. Ask for a window instead:
 
-\begin{itemize}
-\item a blank line ends a paragraph, and other line ends are only spaces;
-\item a command is a backslash and a name, with its arguments in braces;
-\item an environment runs from \verb|\begin| to \verb|\end|;
-\item a package, loaded with \verb|\use|, brings more commands;
-\item texish does the counting and the breaking of lines and pages.
-\end{itemize}
+\begin{verbatim}
+$ texish --view tides.texish
+\end{verbatim}
 
-The next chapter stays with the paragraph, and with the small decisions about spaces, dashes and emphasis that separate a page that has been typeset from one that has merely been typed.
+Put the window beside your editor. Change a word in the file and save it, and the page changes too. Texish sets it again at every save, and keeps your place.
+
+The arrow keys, left and right, turn the pages. Press \mono{p} to see the whole page, \mono{w} to fit its width to the window, \mono{+} and \mono{-} to make it larger and smaller, and \mono{q} to close the window. The command \mono{texish --help} lists the other keys.
+
+A mistake does less harm here than in a plain run. The message appears below the page, and the last good page stays where it is until you have mended the file and saved it. Warnings are not shown in the window. They are printed in the terminal, which is busy until you close the window, so glance at it now and then.
+
+The window writes no PDF. For that, run texish without \mono{--view}.
+
+While you are still writing, look at the words and let the lines be. The next sentence you add will move them. A line that ends badly is worth your attention when the text is finished, and by then it has often mended itself.
+
+You can now write a document, see its page, and find what is wrong with it. The next chapter stays with the paragraph, and with the small decisions about spaces, dashes and emphasis that separate a page that has been typeset from one that has merely been typed.
