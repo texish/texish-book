@@ -18,8 +18,8 @@
   \def barcodecorner {\barcodearea{}}
   \thebackcover}
   \spine[#12263f]{
-    \at anchor:west {36 \calc{spinewidth / 2}}{\spinetype\thetitle}
-    \at anchor:east {\calc{spinelength - 36} \calc{spinewidth / 2}}{\spinetype\theauthor}
+    \at anchor:west {(36, spinewidth / 2)}{\spinetype\thetitle}
+    \at anchor:east {(spinelength - 36, spinewidth / 2)}{\spinetype\theauthor}
   }
   {\include{covers/front.texish}\thefrontcover}
 }

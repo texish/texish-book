@@ -23,47 +23,45 @@
 // The grid the letter is drawn on, `step` units to a square. It comes up out of the paper from left to right, and goes
 // down again towards the top and the foot. Each line is drawn in pieces, each piece as strong as its place asks. What
 // reaches the edge of the page goes on by coverbleed, for a printer who cuts there; without a bleed that is nothing.
-\def gridstrength u v most {\strokeopacity{\round{\calc{
-  \most * (max(0, \u - edge) / (pagewide - edge)) ^ 0.8 * max(0, 1 - (abs(\v - 333) / 330) ^ 3)
-}}{3}}}
-\def grid step thickness most {
-  \set square {\calc{\step * unit}}
-  \set piecewide {\calc{(pagewide - edge) / 18}}
-  \set piecehigh {\calc{pagehigh / 18}}
+\def gridstrength u= v= most= {\strokeopacity{round(most * (max(0, u - edge) / (pagewide - edge)) ^ 0.8 * max(0, 1 - (abs(v - 333) / 330) ^ 3), 3)}}
+\def grid step= thickness most {
+  \set square = {step * unit}
+  \set piecewide = {(pagewide - edge) / 18}
+  \set piecehigh = {pagehigh / 18}
   \stroke{\skyblue}\linewidth{\thickness}
-  \for\i{\range{\calc{ceil((edge - startx) / square)}}{\calc{floor((pagewide + coverbleed - startx) / square)}}}{
-    \set u {\calc{startx + square * i}}
+  \for\i{\range{ceil((edge - startx) / square)}{floor((pagewide + coverbleed - startx) / square)}}{
+    \set u = {startx + square * i}
     \for\k{\range{0}{17}}{
-      \set v {\calc{piecehigh * k}}
-      \gridstrength{\u}{\calc{v + piecehigh / 2}}{\most}
-      \line{\u \v \u \calc{v + piecehigh}}
+      \set v = {piecehigh * k}
+      \gridstrength{u}{v + piecehigh / 2}{most}
+      \line{(u, v) (u, v + piecehigh)}
     }
   }
-  \for\i{\range{\calc{ceil(-starty / square)}}{\calc{floor((pagehigh - starty) / square)}}}{
-    \set v {\calc{starty + square * i}}
+  \for\i{\range{ceil(-starty / square)}{floor((pagehigh - starty) / square)}}{
+    \set v = {starty + square * i}
     \for\k{\range{0}{17}}{
-      \set u {\calc{edge + piecewide * k}}
-      \gridstrength{\calc{u + piecewide / 2}}{\v}{\most}
-      \line{\u \v \calc{u + piecewide} \v}
+      \set u = {edge + piecewide * k}
+      \gridstrength{u + piecewide / 2}{v}{most}
+      \line{(u, v) (u + piecewide, v)}
     }
-    \if {\> {\coverbleed} {0}}
-      \gridstrength{\pagewide}{\v}{\most}
-      \line{\pagewide \v \calc{pagewide + coverbleed} \v}
+    \if {coverbleed > 0}
+      \gridstrength{pagewide}{v}{most}
+      \line{(pagewide, v) (pagewide + coverbleed, v)}
     \fi
   }
 }
 
 // One of the lines all letters stand between, `height` units up.
-\def guide height name {
-  \set v {\calc{starty + \height * unit}}
-  \line{\calc{0 - coverbleed} \v \calc{pagewide + coverbleed} \v}
-  \at anchor:southwest {14 \calc{v + 2}}{\note{9}{\orange}\name}
-  \at anchor:southeast {\calc{pagewide - 6} \calc{v + 2}}{\note{8}{\orange}\height}
+\def guide height= name {
+  \set v = {starty + height * unit}
+  \line{(-coverbleed, v) (pagewide + coverbleed, v)}
+  \at anchor:southwest {(14, v + 2)}{\note{9}{\orange}\name}
+  \at anchor:southeast {(pagewide - 6, v + 2)}{\note{8}{\orange}\height}
 }
 
 // A distance between two places across the page, with what it is written in the middle.
-\def distance from to v words {
-  \set middle {\calc{(\from + \to) / 2}}
+\def distance from= to= v words {
+  \set middle = {(from + to) / 2}
   \arrow size:4 heads:both {\from \v \to \v}
   \at anchor:center {\middle \v}{\colorbox{\nightblue}{\note{9}{\orange}\words}}
 }
@@ -75,30 +73,30 @@
 \def gather step {
   \set control {\head{\step.controls}}
   \set turn {\psub{\psub{\step.to}{\control}}{\psub{\control}{\step.from}}}
-  \set count {\calc{max(3, round(long / 3.33))}}
+  \set count = {max(3, round(long / 3.33))}
   \for\k{\range{1}{\count}}{
     // the place on the curve, and the way it goes there, from the two lines that shape it
-    \set t {\calc{(k - 0.5) / count}}
+    \set t = {(k - 0.5) / count}
     \set p {\between{\step.from}{\control}{\t}}
     \set q {\between{\control}{\step.to}{\t}}
     \set way {\psub{\q}{\p}}
     \set speed {\pdist{\p}{\q}}
     \global\set feet {\append{\feet}{\between{\p}{\q}{\t}}}
-    \global\set sides {\append{\sides}{\pscale{\pperp{\way}}{\calc{-1 / speed}}}}
-    \global\set bends {\append{\bends}{\calc{(\xof{\way} * \yof{\turn} - \yof{\way} * \xof{\turn}) / (2 * speed ^ 3)}}}
+    \global\set sides = {append(sides, pscale(pperp(way), -1 / speed))}
+    \global\set bends = {append(bends, (xof(way) * yof(turn) - yof(way) * xof(turn)) / (2 * speed ^ 3))}
   }
 }
 \def drawrun {
   \for\k{\range{1}{\size{\bends}}}{
-    \set foot {\nth{\feet}{\k}}
-    \set side {\nth{\sides}{\k}}
-    \set near {\slice{\bends}{\calc{max(1, k - 4)}}{\calc{min(9, k + 4)}}}
-    \set bend {\calc{\total{\near} / \size{\near}}}
-    \set strength {\calc{min(1, max(0, (\xof{\foot} - edge - 60) / 150))}}
-    \set tip {\padd{\foot}{\pscale{\side}{\calc{2165 * bend * strength}}}}
-    \if {\> {\strength} {0}}
-      \strokeopacity{\round{\calc{0.75 * strength}}{3}}\linewidth{0.35}\line{\foot \tip}
-      \if {\> {\k} {1}}\strokeopacity{\round{\strength}{3}}\linewidth{0.6}\line{\before \tip}\fi
+    \set foot = {feet[k]}
+    \set side = {sides[k]}
+    \set near = {slice(bends, max(1, k - 4), min(9, k + 4))}
+    \set bend = {total(near) / size(near)}
+    \set strength = {min(1, max(0, (xof(foot) - edge - 60) / 150))}
+    \set tip = {padd(foot, pscale(side, 2165 * bend * strength))}
+    \if {strength > 0}
+      \strokeopacity{round(0.75 * strength, 3)}\linewidth{0.35}\line{\foot \tip}
+      \if {k > 1}\strokeopacity{round(strength, 3)}\linewidth{0.6}\line{\before \tip}\fi
     \fi
     \global\set before {\tip}
   }
@@ -108,12 +106,12 @@
   \startrun
   \for\s{\steps}{
     \set long {0}
-    \if {\= {\s.kind} {quadratic}}
+    \if {s.kind = "quadratic"}
       \set c {\head{\s.controls}}
-      \set long {\calc{\pdist{\s.from}{\c} + \pdist{\c}{\s.to}}}
+      \set long = {pdist(s.from, c) + pdist(c, s.to)}
     \fi
     // The small ends of the strokes are left out, where it would be all hairs.
-    \if {\< {\long} {27}}\drawrun\startrun\else\gather{\s}\fi
+    \if {long < 27}\drawrun\startrun\else\gather{\s}\fi
   }
   \drawrun
 }
@@ -122,34 +120,34 @@
 // with lines to the two it bends the curve between.
 \def shapingpoints steps {
   \stroke{\orange}\linewidth{0.4}
-  \for\s{\steps}{\for\c{\s.controls}{\if {\> {\xof{\c}} {\calc{edge + 60}}}\line{\s.from \c}\line{\c \s.to}\fi}}
+  \for\s{\steps}{\for\c{\s.controls}{\if {xof(c) > edge + 60}\line{\s.from \c}\line{\c \s.to}\fi}}
   \fill{\nightblue}\linewidth{0.6}
-  \for\s{\steps}{\for\c{\s.controls}{\if {\> {\xof{\c}} {\calc{edge + 60}}}\circle{\c 1.7}\fi}}
+  \for\s{\steps}{\for\c{\s.controls}{\if {xof(c) > edge + 60}\circle{\c 1.7}\fi}}
   \nostroke\fill{\orange}
   \for\s{\steps}{
     \set p {\s.to}
     \set u {\xof{\p}}
-    \if {\> {\u} {\calc{edge + 60}}}\rect{\calc{u - 1.6} \calc{\yof{\p} - 1.6} 3.2 3.2}\fi
+    \if {u > edge + 60}\rect{(u - 1.6, yof(p) - 1.6) 3.2 3.2}\fi
   }
 }
 
 // Where a point is, in units of the typeface, written on the side of the curve away from the ink.
 \def place step {
   \global\set towards {\step.to}
-  \if {\size{\step.controls}}\global\set towards {\head{\step.controls}}\fi
+  \if {given(step.controls)}\global\set towards {\head{\step.controls}}\fi
   \set side {\pperp{\pnormalize{\psub{\towards}{\step.from}}}}
   \set corner {center}
-  \if {\> {\xof{\side}} {0.35}}\set corner {west}\fi
-  \if {\< {\xof{\side}} {-0.35}}\set corner {east}\fi
-  \at anchor:{\corner} {\calc{\xof{\step.from} + 6 * \xof{\side}} \calc{\yof{\step.from} + 9 * \yof{\side}}}{\note{6.5}{#dad7ca}\coordinates{\step.from}}
+  \if {xof(side) > 0.35}\set corner {west}\fi
+  \if {xof(side) < -0.35}\set corner {east}\fi
+  \at anchor:{\corner} {(xof(step.from) + 6 * xof(side), yof(step.from) + 9 * yof(side))}{\note{6.5}{#dad7ca}\coordinates{\step.from}}
 }
-\def coordinates p {\inunits{\calc{\xof{\p} - startx}}, \inunits{\calc{\yof{\p} - starty}}}
-\def inunits length {\calc{round(2 * \length / unit) / 2}}
+\def coordinates p {\inunits{xof(p) - startx}, \inunits{yof(p) - starty}}
+\def inunits length= {\the{round(2 * length / unit) / 2}}
 
 \def thefrontcover {{
   \setbox letter \hbox{\ampersand}
   \set wide {\wd letter}
-  \set advance {\calc{round(wide / unit)}}
+  \set advance = {round(wide / 1pt / unit)}
   \set steps {\textoutline anchor:baseline {\startx \starty}{\ampersand}}
   \set across {\transform\p{\steps}{\xof{\p.to}}}
   \set left {\minimum{\across}}
@@ -164,10 +162,10 @@
       \guide{400}{x-height}
       \guide{650}{cap height}
       // the width the letter takes in a line, and how far its ink reaches
-      \set end {\calc{startx + advance * unit}}
+      \set end = {startx + advance * unit}
       \dash{2 3}\line{\startx 110 \startx 570}\line{\end 110 \end 570}\linetype{solid}
-      \distance{\startx}{\end}{116}{advance \advance}
-      \distance{\left}{\right}{130}{ink \inunits{\calc{left - startx}} to \inunits{\calc{right - startx}}}
+      \distance{startx}{end}{116}{advance \advance}
+      \distance{left}{right}{130}{ink \inunits{left - startx} to \inunits{right - startx}}
       \curvature{\steps}
     }
     // the letter, solid and then in thinner and thinner slats
@@ -175,8 +173,8 @@
       \clip{
         \rect{0 0 \edge \pagehigh}
         \for\i{\range{1}{15}}{
-          \set wide {\calc{9 * (1 - (i - 0.5) / 15)}}
-          \rect{\calc{edge + 10.5 * i - wide} 0 \wide \pagehigh}
+          \set wide = {9 * (1 - (i - 0.5) / 15)}
+          \rect{(edge + 10.5 * i - wide, 0) wide pagehigh}
         }
       }
       \nostroke\fill{\cream}\textpath anchor:baseline {\startx \starty}{\ampersand}
@@ -189,7 +187,7 @@
     \group{\shapingpoints{\steps}}
     // the steps of the outline whose first point has room beside it
     \for\n{\seq{41 42 44 45 56 57 62 63 64 76 77 79 80 81 83 84 88 89 90 91}}{
-      \set step {\nth{\steps}{\n}}
+      \set step = {steps[n]}
       \place{\step}
     }
     \at anchor:west {36 616}{\font ebgaramond 46 regular \color{\cream}{\thetitle}}
