@@ -1,0 +1,320 @@
+\chapter{Code}\label{ch:code}
+
+A program is read more closely than any other kind of writing. In a sentence a missing comma is a small fault. In a program it can decide whether anything runs, and some reader will copy yours from the page, character by character. So code asks two things of a page: that nothing in it is changed, and that its shape is seen.
+
+This chapter is about programs, commands and what they print. It shows how to put a word of code in a sentence, how to set a listing, and how to take one from the very file that you run, so that the page cannot say one thing and the program another. It also takes up the harder question of how much code to show. The programs are about the Moon and the calendar, and what they are said to print is what they printed.
+
+\section{Code in a Line}
+
+The name of a file, a command or a variable is set in typewriter type, so that a reader sees at once that it is a name and not a word. You know \verb|\mono| from Chapter 1. There is a second command for it, \verb|\verb|, and the two suit different things:
+
+\begin{example}
+The file \mono{moon.py} counts the days since a new moon. In C you
+would print them with \verb|printf("%d\n", days)|.
+\end{example}
+
+\verb|\verb| is short for \italic{verbatim}, word for word. Whatever stands between its two bars is set as it is, and no backslash, brace or percent sign in it means anything to texish. The bar is only a mark that says where the code begins and ends. Any other character will do if the code has a bar in it, as long as both ends are the same:
+
+\begin{example}
+Count the files with \verb!ls | wc -l!.
+\end{example}
+
+\verb|\mono| takes an ordinary argument, in braces, and in it texish goes on reading as usual. Commands still work there, so a brace, a dollar sign and a backslash have to be written as you would write them in a sentence: \verb|\{|, \verb|\$| and \verb|\\|. A tilde becomes a space, as it does between words. Hyphens and quotation marks, on the other hand, are left alone in typewriter type. The two hyphens of \mono{python3 --version} do not become a dash, which would be wrong in a command.
+
+Use \verb|\mono| for plain names and \verb|\verb| for anything with odd characters in it. Both can stand in a heading, a footnote, a caption or a table.
+
+They differ at the end of a line. Code in \verb|\mono| may be broken between two words, and code in \verb|\verb| is never broken at all. Texish does not hyphenate either, for a hyphen in a name would look like a part of it. A long name can therefore stick out into the margin, with a warning. When it does, turn the sentence around, or give the code a line of its own.
+
+Be sparing. A paragraph in which every third word is in typewriter type is tiring to read. What must be typed exactly, or looked for in the program, earns it. The \italic{idea} of a loop or of a list does not.
+
+\section{A Listing}
+
+Code that has lines is set as a \italic{listing}, a block of its own. You have seen many of them by now. They are written in the environment \mono{code}, and \mono{codelang} says what language they are in:
+
+\begin{codeexample}
+\set codelang {python}
+\begin{code}
+def age(day):
+    # the days since the last new moon
+    return (day - NEW_MOON).days % MONTH
+\end{code}
+\end{codeexample}
+
+Every space and every line end is kept, and nothing between \verb|\begin{code}| and \verb|\end{code}| is taken for a command. A tab goes on to the next of the columns that stand eight apart, as in a terminal. The typeface gives every character the same width, because programs are written in such type and lined up in it.
+
+The colors come from the language. Texish knows what is a keyword in Python, what is a comment, and what is text in quotation marks, and gives each its own color. Set \mono{codelang} once, at the head of the document, and all the listings after it follow. Without it they are set in black, which is quite proper too. One listing in another language says so in brackets:
+
+\begin{codeexample}
+\begin{code}[c]
+int is_leap(int year);
+\end{code}
+\end{codeexample}
+
+The brackets are for whatever is said about this one listing and no other. You will meet more that can go in them, always with a comma between two.
+
+For a line or two there is a shorter way to write the same, \verb|\code[c]{|\dots\verb|}|. The code then ends at the brace that closes the first one, so the braces inside it have to be in pairs, and one in quotation marks counts too. If yours are not, use the environment.
+
+A listing interrupts a paragraph but does not end it. If the sentence goes on after it, write the next line directly under \verb|\end{code}|. If you leave a blank line, a new paragraph begins, with its indent. In a list or a quotation the listing starts where the lines of the entry do, and so belongs to it at a glance.
+
+\section{What a Program Prints}
+
+What a program prints is not itself a program. It has no keywords, and to color it would only mislead. Set it in the environment \mono{verbatim}, which keeps the lines and spaces as \mono{code} does, and leaves the colors out. This is the calendar for September 1752, the month in which Britain gave up the old calendar for the new, and went to bed on the second and got up on the fourteenth:
+
+\verbatimfile{code/calendar.out}
+
+Such blocks look different in this book: a bar at the left, and no shading. The reader must be able to tell at a glance what to type and what to expect. How they look is up to you, and there is more about that in \autoref{sec:codelook}. That they differ at all is what matters.
+
+The block above also shows what was typed. To print a session at a terminal, put a \mono{\$} and a space before each command, and the answer under it, as the screen does. A few habits make sessions easier to follow:
+
+\begin{itemize}
+\item Reduce the prompt to the \mono{\$}. The name of your computer and the folder you were in tell the reader nothing.
+\item Show the commands that lead to the result, and leave out the three that went wrong before.
+\item If the answer is long, show the part that counts, and let the reader see that the rest is missing. The best way is to have the command itself do the cutting.
+\end{itemize}
+
+Here is the last of these at work. The thirty-first of April does not exist, and Python takes several lines to complain about it. Only the last of them says why (yours may put it in other words):
+
+\verbatimfile{code/fault.out}
+
+If you explain a command that the reader is meant to type, and there is no answer to show, set it as code, in the language \mono{bash}, and leave the \mono{\$} out. Readers copy whole lines, and the dollar sign with them.
+
+\section{A Listing from a File}\label{sec:codefile}
+
+There is a trap in everything so far. You write a program, run it, and copy it into your document. A week later you find a fault, and mend it in one of the two places. From then on the page is wrong, and nothing tells you.
+
+The way out is not to copy. A file is set as a listing by \verb|\codefile|, and as output by \verb|\verbatimfile|. The programs of this chapter are in a folder named \mono{code}, and this is one of them, whole:
+
+\begin{example}
+\codefile{code/sizes.awk}
+\end{example}
+
+It is written in AWK, a small language that has been good at reading columns of text since 1977. It reads a file that has a moon and its diameter in kilometers on each line, prints the names of those larger than ours, and then says how many there were. The language was not named here. \verb|\codefile| looks at the end of the file's name, so \mono{.py} is set as Python, \mono{.sh} as shell and \mono{.h} as C. If a name says nothing, or something wrong, write \verb|\codefile[bash]{backup}|, with the language in brackets.
+
+What the program prints comes from a file as well. In a terminal, a \mono{>} sends the output of a command to a file:
+
+\begin{code}[bash]
+awk -f sizes.awk moons.txt > sizes.out
+\end{code}
+
+\noindent And that file goes on the page:
+
+\begin{example}
+\verbatimfile{code/sizes.out}
+\end{example}
+
+Keep all such commands together in one small script, and run it before you set the document. This chapter has one. When a program changes, its output changes with it, and if a program stops working you learn it from the script and not from a reader.
+
+\subsection{Part of a File}\label{sec:part}
+
+A whole program is seldom what a page needs. You can take lines from it by their numbers:
+
+\begin{example}
+\codefile[lines:10-11]{code/moon.py}
+\end{example}
+
+The first and the last of them are counted as your editor counts them. Write \mono{lines:10-} to go on to the end of the file, \mono{lines:-11} to begin at its start, and \mono{lines:10} for one line. \verb|\verbatimfile| takes the same.
+
+Numbers are quick to write and quick to go wrong. Add a line at the head of the program, and every listing taken from it slips by one, without a warning. It is safer to mark the part in the program itself, with two comments. This is a file with such marks, as \mono{cat -n} prints it with its line numbers:
+
+\verbatimfile{code/rule.out}
+
+The part now has a name, \mono{rule}, and you ask for it by that name:
+
+\begin{example}
+\codefile[region:rule]{code/rule.c}
+\end{example}
+
+Three things happened there. The marks themselves are gone, and they would be gone from a listing of the whole file too. The lines have moved to the left, as far as they could go together, since the function around them is no longer there to explain the indent. And they are colored as what they are in their file. Even a part that begins in the middle of a long comment is known to be a comment.
+
+A mark must have a line to itself, and must be a comment. It may begin with \mono{//}, \mono{\#}, \mono{--}, \mono{;} or \mono{%}, or stand between the signs that open and close a comment in C, in HTML or in Pascal. That covers most languages. In the few others, such as Fortran with its exclamation point, you must go by the numbers.
+
+A program can have as many named parts as you like, and they may lie inside one another. If you use a name twice, both pieces are set, one after the other. That is a handy way to leave out the middle of something. A name that is not in the file is an error, and texish then lists those that are.
+
+\section{How Much to Show}
+
+An experienced programmer may read a page of code in a few minutes. Someone new to the subject may need an hour, and most readers will look at it, see that it is long, and go on to the next paragraph in the hope that it was not important. So the first question about a listing is whether it has to be there, and the second is which lines of it.
+
+Ten lines are comfortable. Twenty are possible if they have one idea among them. If you have more, there are several ideas, and each could have its own few lines with a paragraph between them. Here is the heart of the program about the Moon:
+
+\codefile[region:phase]{code/moon.py}
+
+These are six of its sixteen lines, if you do not count the empty ones. What is missing is the function \mono{age}, which you have seen, and what is of no interest here: the lines that read a date from the command, the one that prints the answer, and the two numbers on which it all depends, which are better told in a sentence. The program knows one day with a new moon, the sixth of January 2000, and knows that a new moon comes every 29.53 days. It counts from the one in steps of the other. Then it divides the month into eight and picks a name:
+
+\verbatimfile{code/moon.out}
+
+On the first of those dates the \italic{Titanic} struck the ice, with no moon in the sky to see it by. The second is the day of the landing in Normandy, for which a full moon had been part of the plan.
+
+Tell the reader that something is left out, and where the whole can be found. If you leave lines out of the middle, put a comment in their place that says what they do, so that nobody takes the piece for something that runs. And run the whole of it, even if you show only three lines.
+
+\subsection{Comments and Prose}
+
+A program on a page has two places for an explanation: the comments, and the text around it. They have different work to do. A comment is for someone who has the program open and wants to change it. Your text is for someone who wants to understand it. Text can say why, take as long as it needs, and be set in type that is pleasant to read. A comment has half a line, in small letters.
+
+So take out of a listing any comment that repeats the code, and any that says what the paragraph above has just said. Keep those that the program would need anyway. In the rule for leap years there are none, because this sentence does it better: a year that divides by four is a leap year, unless it divides by a hundred, and even then it is one if it divides by four hundred. The program agrees, for four years that try each case:
+
+\verbatimfile{code/leap.out}
+
+Put the explanation before the listing if the reader needs it to follow the code, and after it if it is about details. Say something in either case. A listing that no sentence mentions will not be read.
+
+\subsection{Pointing at a Line}\label{sec:line}
+
+In the text you will want to speak of one line among several. Often it is enough to call it by what is in it. ``The line with \mono{round}'' can be found at once, and stays true when a line is added above it.
+
+To send the eye there, set the line apart. \mono{mark} in the brackets takes its number in the listing:
+
+\begin{example}
+\codefile[region:near, mark:3]{code/moons.sql}
+\end{example}
+
+Several are written \verb|mark:{3,5-7}|. Mark one line, or a few that belong together. If half of a listing is marked, nothing is.
+
+When the text goes through a listing step by step, number its lines, with \mono{numbers:inside}. For \mono{inside} you can put \mono{outside}, and the numbers stand in the margin. But do not type them in your sentences, where they would go wrong with the next line you add. Give the line a name, in a comment at its end, and refer to the name. The script of \autoref{sec:codefile} might be this one, with two lines named:
+
+\verbatimfile{code/all.out}
+
+On the page the names are gone, and \verb|\autoref| finds the lines they stood on:
+
+\begin{example}
+\codefile[numbers:inside]{code/all.sh}
+\autoref{ln:build} has to come before \autoref{ln:run}, since a
+program must be built before it can run.
+\end{example}
+
+\verb|\ref| gives the number by itself. The comments do no harm in the program, which still runs. A line can be set apart in the same way, by a comment that says \verb|mark::[]|, and then the mark moves with its line too.
+
+Two more words for the brackets are useful with long programs. \mono{step:5} prints every fifth number only. \mono{first} says where to begin: \mono{first:12} goes on from an earlier listing of eleven lines, and \mono{first:file} gives the lines of a part the numbers that they have in their file, for a reader who has it open. \mono{mark} goes by these numbers too.
+
+Do without numbers where the text does not use them. They are one more thing to look at, and someone who copies the lines from your PDF copies the numbers as well.
+
+\section{Captions and References}
+
+A listing that the text comes back to, some pages on, needs a number of its own and a caption. Put it in the environment \mono{listing}, with the caption first:
+
+\begin{placed}
+\begin{listing}
+\caption{The large moons of Jupiter that go round it in less
+  than ten days, in SQL, the language of databases.}
+\label{lst:near}
+\codefile[region:near]{code/moons.sql}
+\end{listing}
+\end{placed}
+
+From now on it is \autoref{lst:near}, for \verb|\label| and \verb|\autoref| do here what they do for a section. A \mono{code} environment can stand there just as well as a file. Listings are counted by themselves, apart from the figures and tables, and \verb|\listoflistings| prints a list of them.
+
+The listing stays where you wrote it, and if it is long it goes on to the next page. If it may move, say where to, as for a figure: \verb|\begin{listing}[t]| puts it at the top of a page, and then keeps it whole.
+
+Most listings need none of this. One that is discussed where it stands is introduced by the sentence before it, which ends in a colon, and a caption would say the same thing again. Give captions to the few that a reader will want to find again.
+
+\section{Long Lines}
+
+A paragraph is broken into lines by texish, but a line of code is yours. Where it ends may change what it means, so texish does not touch it. If it is too long, it runs out into the margin and off the page, and you get a warning:
+
+\verbatimfile{code/long.out}
+
+The warning gives the number of the line within the listing, how far it sticks out, and how it begins, and then the place in your file where the listing is. The remedy is in the program: break the line where you would break it for a colleague. Almost every language lets you. That line was a question put to a database, and \autoref{lst:near} is the same question with each clause on a line of its own. It is better in the program as well as on the page. In Python a line can end anywhere inside parentheses, in C almost anywhere between two words, and in the shell after a backslash:
+
+\codefile{code/large.sh}
+
+Find out early how many characters fit in your lines, and set your editor to show a mark there. In this book it is 66. If your programs are full of lines longer than that, make the type of the listings a little smaller, but do not go far: below eight points a reader begins to squint.
+
+Output cannot always be broken, since a program prints what it prints. Many commands can be told to be narrower, or to show fewer columns, and that is the best way. Otherwise send it through \mono{fold}, which cuts lines at a given width. The warning above went through \mono{fold -s -w 66}, or it would have needed a warning of its own.
+
+If you have to break something by hand, a line of output or an address, say so in the text. Someone may be comparing it with a screen.
+
+\section{The Look of a Listing}\label{sec:codelook}
+
+How listings look is decided by settings, which you make once, at the head of the document. Here are most of those that this book uses:
+
+\begin{code}
+\set codesize {9}
+\set codeleading {11.5}
+\set codebackground {#f2f2f2}
+\set codeabove {4pt}
+\set codebelow {4pt}
+\end{code}
+
+The first two are the size of the type and the distance from line to line, both in points. If you do not set them, a listing is as large as the text, and that is too large. The letters of a typewriter face are wide and stand tall, and look bigger than those of a book face of the same size. Two points smaller is a good beginning. The other three are the \italic{tint}, which is the pale color behind the code, and the space above and below. A tint should be hardly there. It has only to show where the listing starts and stops, and if it is any darker, the letters stand out less.
+
+Code in the line is in another typeface here than the listings. If you want one face for both, there are two ways. Set \mono{codefont} to \mono{mono}, and the listings take that of the line. Or set \mono{monofont} to \mono{jetbrains}, and the line takes that of the listings; \mono{monoscale}, at \mono{0.85}, then brings it down to the size of the words around it.
+
+\autoref{tab:codeset} has the settings you are likely to want. Those for the output of programs have the same names, with \mono{verbatim} in place of \mono{code}: \mono{verbatimsize}, \mono{verbatimbar} and so on. Only the language and the theme have no such twin. If you name no typeface for output, it is set in the one that \verb|\mono| uses.
+
+\table[h]{
+  \centering
+  \set captionabove {0pt}
+  \set captionbelow {8pt}
+  \caption{The settings of a listing.}
+  \label{tab:codeset}
+  \begin{tabular}{l l l}
+  \toprule
+  Setting & What it is & If you do not set it \\
+  \midrule
+  \mono{codelang} & the language & no colors \\
+  \mono{codetheme} & the set of colors & \mono{onelight} \\
+  \mono{codefont} & the typeface & JetBrains Mono \\
+  \mono{codesize} & the size of the type & that of the text \\
+  \mono{codeleading} & from line to line & 1.2 times the size \\
+  \mono{codenumbers} & \mono{inside} or \mono{outside} & no numbers \\
+  \mono{codemarkfill} & the tint of a marked line & a pale yellow \\
+  \mono{codebackground} & the tint & none \\
+  \mono{codeframe} & the color of a rule all round & no rule \\
+  \mono{codeframewidth} & how thick it is & 0.4 points \\
+  \mono{codebar} & the color of a bar at the left & no bar \\
+  \mono{codebarwidth} & how thick it is & 2 points \\
+  \mono{codepadding} & from these to the code & 4 points \\
+  \mono{codeabove} & the space above & none \\
+  \mono{codebelow} & the space below & none \\
+  \mono{codekeeplines} & listings this short stay whole & 0 \\
+  \mono{codeminlines} & fewest lines alone on a page & 1 \\
+  \bottomrule
+  \end{tabular}
+}
+
+\subsection{From One Page to the Next}
+
+A long listing goes on to the next page by itself. The tint and the bar go with it. The last two settings in the table keep that from happening in a bad place. With \verb|\set codekeeplines {12}|, a listing of twelve lines or fewer is never divided: if it does not fit, it goes to the next page whole. With \verb|\set codeminlines {3}|, a longer one never leaves fewer than three lines behind, nor carries fewer than three over. Both are good values for a book. If the first is much higher, you will have gaps at the feet of your pages.
+
+A program and what it prints are two blocks, and a page may end between them. To have both on one page, write \verb|\makeroom{2in}| above the sentence that introduces them. If less than two inches are left, what follows begins on the next page.
+
+\subsection{Themes}
+
+A \italic{theme} is a set of colors, one for each kind of word. Four of them are for a white page: \mono{onelight}, \mono{github-light}, \mono{solarized-light} and \mono{gruvbox-light}. The others are for a dark ground, and you may know some from your editor, such as \mono{monokai}, \mono{dracula} and \mono{nord}. To see all the names, ask for a theme that does not exist, and the error message lists them.
+
+A dark theme needs a dark \mono{codebackground} to go with it, and is at home on a screen, in slides for instance. On paper a dark block drinks ink, shows through on the other side, and fills in the thin strokes of the letters.
+
+Look at the comments first when you compare themes. Most make them pale, and pale is the first thing to vanish in print. Of the four light ones, \mono{github-light} has the darkest.
+
+Here are the same few lines in two of these themes and in a third, \mono{print}, which has no colors at all:
+
+\begin{example}
+\set codetheme {onelight}
+\codefile[region:near]{code/moons.sql}
+\set codetheme {github-light}
+\codefile[region:near]{code/moons.sql}
+\set codetheme {print}
+\codefile[region:near]{code/moons.sql}
+\end{example}
+
+\subsection{Without Color}
+
+Many books are printed in black only, and many papers are copied or read on a gray screen. There all the colors turn into grays, a blue and a red often into the same one, and the page has gained nothing but dimmer letters. The theme \mono{print}, the last of the three above, is made for that. It uses what black ink can do: keywords are bold, comments are italic and gray, and text in quotation marks is a dark gray. The rest is black.
+
+Even if your pages will have color, some readers do not see it as you do. Never write ``the red word'' in the text. For the same reason, a bar or a frame is a safer sign than a tint of one color for code and another for output.
+
+\section{Other Languages}
+
+Texish knows how to color twenty-five languages. Among them are C, Java, Go, Rust, Python, Scala, Haskell, SQL, JSON and the shell, which it calls \mono{bash}. There are some older ones too, such as Fortran, Algol and Prolog. The names are written in small letters. The error message for one that does not exist lists them all, as it does for themes.
+
+If yours is not there, you have three choices. The first is to do without. Leave \mono{codelang} unset, and the code is set in one color. Programs were printed that way for decades, and read. \verb|\codefile| does this by itself when it does not know a language.
+
+The second is to borrow a relation. Most languages took their comments, quotation marks and commonest words from an older one, and the grammar of that one will get most of it right. JavaScript set as Java looks well enough for a few lines. Read the result closely, though, since a word colored wrongly is worse than one not colored at all.
+
+The third is to bring a grammar. A \italic{grammar} is a file that says what the words of a language look like. The kind texish reads is called a TextMate grammar, and many editors use the same kind, so someone has probably written one for your language. Look for a file whose name ends in \mono{.tmLanguage.json}, and mind its license. Call it by the name of the language, and put it beside your document. That is all. With a file \mono{kotlin.tmLanguage.json} there is a language \mono{kotlin}. A program whose name ends in \mono{.kt} still has to be set with \mono{lang:kotlin}, since that ending is not the name.
+
+For a small language you can write one yourself. AWK is not among the twenty-five, and this file, named by the same rule, gave it its colors in \autoref{sec:codefile}:
+
+\codefile{../awk.tmLanguage.json}
+
+Each entry under \mono{patterns} gives a shape, and what to call the thing that has it. The shapes are \italic{regular expressions}, the usual notation for searching in text. The first says that everything from a \mono{\#} to the end of the line is a comment. The names are fixed by custom, and texish goes by their beginnings. Besides the four in this file, the most useful are \mono{entity.name.function}, for the name of a function, and \mono{entity.name.type}, for that of a type. A real grammar has hundreds of such entries, and gets more of the language right. This one is enough for a page.
+
+With code, the first part of this book is complete. You can write whatever an ordinary paper needs, from its title to its last listing, and texish has decided nearly everything about how it looks. From here on you decide. The next part is about making a book, and it begins with the largest thing in one: the page, its margins, and what stands at its head and foot.

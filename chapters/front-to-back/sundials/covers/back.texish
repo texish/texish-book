@@ -1,0 +1,8 @@
+\at anchor:northwest {32 440}{\parbox{260pt}{
+  \font ebgaramond 12 regular
+  \set parindent {0}
+  \color{white}
+  A stick, a board and a sunny morning are enough. This
+  small book says how to read a sundial, why it does not
+  agree with your watch, and how to make one that is right.
+}}

@@ -20,5 +20,36 @@
 | 2026-12-25 | Chapter 2 shows line ends in a `minipage` of a stated width, since the page's own column is too wide for them to go wrong | Claude |
 | 2026-12-25 | Chapter 2 teaches `\usehyphenation` alone and leaves out `\language`, which does the same for a language already loaded | Claude |
 | 2026-12-25 | A captured message that is too long for the page is folded at a space (`fold -s -w 84`), as a terminal would fold it, and is otherwise as it was printed | Claude, open |
+| 2026-12-25 | Chapter 5 teaches the environments (`cases`, `pmatrix`, `smallmatrix`, `align`, `equation` with `split`), and `\cfrac`, `\middle` and `\xrightarrow`. It leaves out the older commands `\cases{…}`, `\pmatrix{…}`, `\eqno`, `\over` and `\fence`; `gather`, `\binom`, `\overbrace`, `\intertext` and `\substack` are left to Appendix B | Claude, open |
+| 2026-12-25 | The examples of Chapter 5 are true statements from many fields (the horizon, tuning, the calendar, partitions, hats, birthdays, a medical test, tides, primes), each checked by calculation or proof. The numbers of Fibonacci come back in a proof, and the horizon where lines are aligned | Claude |
+| 2026-12-25 | Chapter 5: the reader is told beforehand of three mistakes, where each arises: a missing brace (5.2), the name of a sign outside the dollars (5.4), an ampersand in a plain display (5.8) | Claude |
+| 2026-12-25 | Chapter 5: the paragraphs on numbering, on what to call a theorem and on the box of a proof come after Euclid's theorem, and the advice on letters in a sentence before arrows, so that few pages end early | Claude |
+| 2026-12-25 | Chapter 5 has ten sections, one more than the brief asks: "A Formula with a Name" teaches `\set` with a formula, and stays short | the director's wish |
+| 2026-12-25 | In Chapter 5 the integral comes before the sum, and the continued fraction before fractions in the line, so that the long examples leave no large gaps at the foot of a page | Claude |
+| 2026-12-25 | The chapter file of Chapter 5 loads `theorem` and declares `theorem`, `lemma` and `definition` for the whole book, numbered together within the chapter | Claude, open |
+| 2026-12-25 | What would number or list itself in the book (a heading, a table of contents, a note in the margin) is shown as a file and a picture of its page. `chapters/<chapter>/pages.zsh` makes the pictures and the captured output again; they are kept in the repository | Claude |
+| 2026-12-25 | Chapter 3 is built around one paper on the daily delay of the tide, by the Ann Shore of Chapter 1, and ends with the whole of it | Claude |
+| 2026-12-25 | Later chapters are named in words ("a later chapter") until they have labels to refer to | Claude, open |
+| 2026-12-25 | The text is EB Garamond, 12 on 15 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.45 in: lines of about 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
+| 2026-12-25 | The paper of Chapter 3 is shown as pages: the source of a page on the left, a picture of the page on the right. All pictures of pages come from sheets of 6 by 9 inches, at or near their real size | Claude |
+| 2026-12-25 | Chapter 1 has the reader break the letter on purpose and find its PDF gone, then ends with the window of `texish --view`, described without a picture. The closing list of what was learned is dropped | Claude |
+| 2026-12-25 | Chapter 6 prints programs that are in `chapters/code/`, and `chapters/code/run.zsh` runs them and keeps what they print. `awk.tmLanguage.json` is at the top of the repository because a grammar is looked for beside the main file | Claude |
+| 2026-12-25 | An example with a listing in it is a `codeexample`, which lists its source with `\code[texish]{…}`, since `example` would end at the inner `\end{code}`. `placed` (an example whose result is a real figure of the book) is the same as in Chapter 4 | Claude |
+| 2026-12-25 | Chapter 6 teaches one form for the options of a listing, the brackets, and not `lines:` and `region:` before the file, which work too | Claude |
+| 2026-12-25 | What stands in a program's comments for texish (region marks, names of lines) is shown as `cat` prints the file, since a listing of it leaves them out | Claude |
+| 2026-12-25 | Chapter 7: pages are pictures, made from sources in `chapters/the-page/` by its `pages.zsh`. Facing pages are one sheet, set with `\arrange nup cols:2`, and one text on a kitchen garden serves for most of them, so that only the page changes from picture to picture. Where the lines or the heads matter, only the tops of two pages are shown, one over the other, large enough to read | Claude |
+| 2026-12-25 | Chapter 7: its pictures are numbered figures, unlike the small pages of Chapter 8. They are large, and as floats they leave no gaps at the foot of a page | Claude |
+| 2026-12-25 | Chapter 7: the measure recommended is 45 to 75 characters, 80 at most. Counted in the PDF, this book's own lines have about 84, not the 80 noted above, and the chapter says so | Claude; the measure of the book is open |
+| 2026-12-25 | Chapter 7: turned tables and bleed by hand are out, until the engine has `\landscape` and bleed. Comments in the section "Sideways" and under "Paper and Trim" mark the places | Claude |
+| 2026-12-25 | Chapter 8: the pictures of its pages keep their colors, since the text speaks of them | Claude |
+| 2026-12-25 | Chapter 8: Playfair Display, regular, italic and bold (Open Font License, its text beside them), is in the repository as the example of a face that does not come with texish | Claude |
+| 2026-12-25 | Chapter 8: `\whenused` is left to Chapter 15; the theme shown styles only what `document` has | Claude |
+| 2026-12-25 | Chapter 9 carries one invented book through, *The Shadow and the Hour* by Ines Marlow, on sundials, whose facts are real. All of it is in `chapters/front-to-back/sundials/`, and the pages shown are its own pages | Claude |
+| 2026-12-25 | Chapter 9: `chapters/front-to-back/pages.zsh` takes the pictures from the pages of that book; `tools/pages.zsh`, shared with Chapter 8, makes those that are a file of one page (the covers) | Claude |
+| 2026-12-25 | Chapter 9: the covers of the sundial book are in its main file, and are shown from there. How a cover is made for a printer (bleed, trim, one sheet) waits for the engine; two comments in the source of the chapter mark where that and formatted titles go | Claude |
+| 2026-12-25 | Chapter 9 teaches `\at` and one `\circle` for the cover, with places in points and no `\calc`; all other drawing is left to Chapter 14 | Claude |
+| 2026-12-25 | Chapter 9 shows its own checklist and describes this book's `render.zsh` in words, since no knowledge of a shell is assumed | Claude |
+| 2026-12-25 | The Gulf is called the Gulf of America, as United States federal maps have named it since 2025 | author |
+| 2026-12-25 | The rows of a table stand at even distances: a few points more between groups of rows look like a fault. A group is shown by a rule or a heading, or not at all | author, who took it for one in Table 4.1 |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
