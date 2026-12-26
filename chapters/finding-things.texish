@@ -18,7 +18,7 @@ Darwin wrote that worms are deaf. If you repeat it, a careful reader wants to kn
 
 You write the descriptions once, in a file of their own, whose name ends in \mono{.bib}. This is the first of them in \mono{worms.bib}:
 
-\codefile lines:1-10 {finding-things/worms.bib}
+\codefile lines:1-10 lang:{} {finding-things/worms.bib}
 
 An entry says first what kind of work it is, after an \mono{@}. Then comes a \italic{key}, the name by which you will call it. An author and a year make a good key. The rest are \italic{fields}, each a name, an equals sign, a value in braces and a comma. The spaces that line them up are only for the eye. The \mono{shorttitle} is for notes, which come in \autoref{sec:schemes}.
 
@@ -43,13 +43,13 @@ You need not type all this. The format is old and widely used, under the name of
 
 Many articles, and some books, have a \mono{doi}, a \italic{digital object identifier}, which leads to the publisher's page even when that has moved. Give it if there is one:
 
-\codefile lines:12-22 {finding-things/worms.bib}
+\codefile lines:12-22 lang:{} {finding-things/worms.bib}
 
 It is printed as a web address, and in the PDF it is a link. Two hyphens make the dash between the pages, as everywhere in texish.
 
 If you read a book in a reprint, give the year of the first edition in \mono{origyear}. Darwin's book came out again in 1985, and a reader ought to know that it was not written then:
 
-\codefile lines:24-34 {finding-things/worms.bib}
+\codefile lines:24-34 lang:{} {finding-things/worms.bib}
 
 \section{Citing a Work}\label{sec:citing}
 
@@ -119,7 +119,7 @@ A key that is not in the file is printed in bold with a question mark after it, 
 
 One command, \verb|\printbibliography|, sets the list. It prints the works you have cited and no others, sorted by author and then by year, whatever their order in the file. So one file can serve everything you write, and grow for years.
 
-The order is that of the language of your document, the one you named with \verb|\usehyphenation|. In English a name such as Évans stands among those with E, and Ångström among those with A. In Swedish Ångström comes after Z, where a Swede would look. A name with a small word in front, such as van Rhee, is sorted by that word. If one name must go elsewhere, its entry can say where, in the field \mono{sortname}.
+The order is that of the language of your document, the one you named with \verb|\language|, or else English. In English a name such as Évans stands among those with E, and Ångström among those with A. In Swedish Ångström comes after Z, where a Swede would look. A name with a small word in front, such as van Rhee, is sorted by that word. If one name must go elsewhere, its entry can say where, in the field \mono{sortname}.
 
 In a paper the list has the heading \italic{References}, and stands at the end. In a book it is a chapter without a number, called \italic{Bibliography}, and its place is in the back matter, before the index. A title of your own goes in a second pair of square brackets. The first pair is for words that ask for more than the usual list:
 
@@ -203,11 +203,7 @@ The other sections have more marks of these kinds, and some of new ones. The fir
 \index{van Rhee|see{Rhee, J. A. van}}
 \end{code}
 
-What follows a vertical bar says something about the page. \mono{bold} sets its number in bold, by which an index shows the main place among several. Say so in a note above the index, since not everyone knows.
-// PLACE FOR A SENTENCE: how the note above an index is given, when \printindex has its option for it. The picture below should then have such a note too.
-With \mono{see}, as you saw at \italic{deafness}, there is no page at all, only the entry that you send the reader to, as the index prints it, with a comma where its mark has an exclamation point.
-// LOOK AGAIN: when \index{deafness|see{worms!hearing of}} prints a comma, the last half of that sentence can go, and the mark in ploughmen.texish can be written so.
-\mono{seealso} notes no page either. It adds its reference after the pages that other marks have given the entry, and must lead to pages that the reader does not have yet.
+What follows a vertical bar says something about the page. \mono{bold} sets its number in bold, by which an index shows the main place among several. With \mono{see}, as you saw at \italic{deafness}, there is no page at all, only the entry that you send the reader to. Write that one as its own mark has it, with the exclamation point; the index prints a comma there. \mono{seealso} notes no page either. It adds its reference after the pages that other marks have given the entry, and must lead to pages that the reader does not have yet.
 
 A person is entered by the last name, and since an index knows nothing of names, you write it that way. A Dutch name such as J. A. van Rhee is entered under R by the custom of its country, but many readers will look under V, where texish's own list of works has it. One entry with the pages, and one that points to it, serve both.
 
@@ -231,7 +227,11 @@ Before an \mono{@} you write what to sort by, and after it what to print:
 
 This entry is among the words with F.
 
-At the end of the paper stands \verb|\printindex|. It gathers the marks, puts them in order, lists the pages, and makes this:
+At the end of the paper stands \verb|\printindex|. It gathers the marks, puts them in order and lists the pages. Not every reader knows what a bold number means, so here it is given a note to print above the columns:
+
+\codefile region:index {finding-things/ploughmen.texish}
+
+The commands for the other lists of this chapter take a \mono{note} in the same way. This is the index:
 
 \pagepart{index}
 
@@ -299,7 +299,7 @@ A reader who meets more than ten or so will want a list of them. The command \ve
 
 In a PDF, much of what this chapter has described is already a link. A citation leads to its entry in the list, a reference to the section it names, a page in the index to that page, a line in the contents to its chapter. You do nothing for these.
 
-A link to the Web is yours to make. Let its words say where it leads. ``Read \italic{Darwin's book on worms}'' is good on a screen and harmless on paper. ``Click \italic{here}'' is neither.
+A link to the Web is yours to make. Let its words say where it leads. ``Read \italic{Darwin's book}'' is good on a screen and harmless on paper. ``Click \italic{here}'' is neither.
 
 The command \verb|\href| takes an address, and then the words that stand for it:
 
@@ -308,7 +308,7 @@ All of Darwin's books can be read
 \href{https://darwin-online.org.uk/}{on one site}.
 \end{example}
 
-On a screen those words can be clicked. On paper the address is lost, and in this frame you cannot even see that there was a link. The package \mono{book} sets links in the color of the text, since it expects to be printed. The package \mono{document} makes them blue. In either package the setting \mono{urlcolor} gives them the color you want, and \mono{linkcolor} does the same for links inside the document:
+On a screen those words can be clicked. On paper the address is lost, and in this frame you cannot even see that there was a link. The package \mono{book} sets links in the color of the text, since it expects to be printed, and \mono{document} makes them blue. The setting \mono{urlcolor} changes that, and \mono{linkcolor} does the same for links inside the document:
 
 \begin{code}
 \set urlcolor {#1f4e8c}
@@ -322,11 +322,11 @@ Darwin's books are at \url{https://darwin-online.org.uk/}.
 
 An address is written in full, with its \mono{http} or \mono{https}. Without that a reader's software cannot tell that the link leads out of the document.
 
-The words of a link may run on to a second line like any others. An address is divided only at a slash or another of its signs, and gets no hyphen, which a reader would take for a part of it. Still, nobody types eighty characters from a printed page. Give a short address if there is one, or put the long one in the bibliography and cite it.
+The words of a link may run on to a second line like any others. An address is divided only at a slash or another of its signs, and gets no hyphen, which a reader would take for a part of it. Still, nobody types eighty characters from a page. Give a short address if there is one, or cite the long one from the bibliography.
 
 There the field \mono{urldate} has the day on which you read the page, as year, month and day, since pages on the Web change. If one that you depend on might disappear, keep a copy as well. This is the entry for the site above:
 
-\codefile lines:36-42 {finding-things/worms.bib}
+\codefile lines:36-42 lang:{} {finding-things/worms.bib}
 
 \section{What the PDF Says of Itself}\label{sec:pdf}
 

@@ -14,7 +14,7 @@ as possible \cite[26]{darwin1881}. But when their pots stood on
 the piano and a single note was struck, they fled into their
 burrows \cite[27]{darwin1881}.\index{burrows!flight into} They
 had felt it.\index{vibration, sense of}
-\index{deafness|see{worms, hearing of}}
+\index{deafness|see{worms!hearing of}}
 // end::hearing[]
 
 \newpage
@@ -53,4 +53,6 @@ as fine as if it had been sifted.\index{soil}
 
 \printbibliography
 \newpage
-\printindex
+// tag::index[]
+\printindex note:{A number in bold is the page to read first.}
+// end::index[]

@@ -20,7 +20,7 @@ part() {
   [[ "$said" != *Warning:* ]] || exit 1
   pdftoppm -png -r 300 -singlefile -f $3 -l $3 -x $(($4 * 3)) -y $(($5 * 3)) -W $(($6 * 3)) -H $(($7 * 3)) $work/$1.pdf ${8:-$1}
 }
-part numbers 6x9 1 90 90 420 303
+part numbers 6x9 1 90 90 420 283
 part notes 6x4 1 90 90 420 225
 part words 6x9 1 90 90 420 178
-part ploughmen - 5 90 72 420 370 index
+part ploughmen - 5 90 48 420 402 index
