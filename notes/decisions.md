@@ -61,5 +61,7 @@
 | 2026-12-25 | Chapter 2: comments are explained with the characters that do not print, and web addresses beside them | the proofreader's suggestion |
 | 2026-12-25 | A loose line in the text is mended by a change of words, never by spacing or a setting | the director's rule |
 | 2026-12-25 | The sundial book has a diagram in picture mode: the stick, its circle and the tip of its shadow, computed for each quarter of an hour. Chapter 9 shows the page and how the file is called in; Chapter 14 is to build the drawing step by step | author's idea |
+| 2026-12-26 | Chapter 4 teaches the columns `l r c S p X`, `\cmidrule`, `\\[5pt]` and `\multicolumn`, with `\rowcolors` and `>{\raggedright}` in a sentence each. `\multirow`, `m`, `b`, `@{…}` and `\noalign` are left to Appendix B | Claude |
+| 2026-12-26 | Chapter 4: `textfraction`, `bottomfraction` and `\suppressfloats` are not named there; Chapter 7 has what a reader needs of them | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
