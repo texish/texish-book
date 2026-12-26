@@ -2,7 +2,7 @@
 \begin{figure}[h]
 \set plotareaw {135} \set plotareah {120} \set plotml {38}
 \set plotmr {8} \set plotmb {34} \set plotzeroaxis {0}
-\centerline{
+\centering
 \xrange{3}{4}     \xstep{0.5}
 \yrange{1}{5}     \ystep{1}
 \xlabel{$1000/T$ (K$^{-1}$)}
@@ -31,7 +31,7 @@
     0 -0.72  5 -0.84  10 -0.84  15 -0.72  20 -0.51
     25 -0.18  30 0.24  35 0.73  40 1.29}
   \annotate[black]{-12}{1.7}{(b)}
-}}
+}
 \caption{Resistance of a thermistor of 10 kΩ, from the table of
   its maker (Vishay, NTCLE100E3). (a) The logarithm of the
   resistance against the reciprocal of the temperature, and the
