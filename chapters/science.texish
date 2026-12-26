@@ -1,0 +1,401 @@
+\use{plot}
+\use{chemistry}
+\use{logic}
+
+\chapter{Science}\label{ch:science}
+
+On a clear, still night in spring an apple tree in bloom can lose its crop in half an hour. At 28 degrees Fahrenheit, which is $-2.2$ °C, about one open blossom in ten is killed, and at 25 degrees, or $-3.9$ °C, nine in ten. The grower would like to be asleep, and to be woken in time.
+
+This chapter is the notebook of a frost alarm. Its parts cost a few dollars: a bead whose electrical resistance changes with the temperature, some resistors, three chips, a transistor, a buzzer, and three small batteries of 1.5 volts each. To write about it you need most of what a laboratory report needs. There are numbers to plot, a circuit to draw, a chemical reaction in the batteries, and a small piece of logic that decides when the horn sounds. Each of these has a package:
+
+\begin{code}
+\use{plot}
+\use{chemistry}
+\use{logic}
+\end{code}
+
+\noindent There is also \mono{circuit}, for circuits without logic. \mono{logic} loads it by itself, so you need to name only one of the two. Load only what you use. The sections on plots do not depend on the others, and if you have come for the chemistry alone, it is all in Section~\ref{sec:chemistry}.
+
+\section{From a Table to a Curve}\label{sec:firstplot}
+
+The bead is called a \italic{thermistor}. It is made of a ceramic that conducts better the warmer it is. The kind used here has a resistance of 10 kilohms at 25 °C, and its maker, Vishay, prints a table of its resistance at other temperatures. A plot of that table begins with two decisions, and both are yours.
+
+The first is what to write at the axes. An axis without a unit is a riddle. Name the quantity in words, and put its unit in parentheses after it. A pure ratio has none, and is called a fraction or a percentage. Choose the unit so that the numbers are short: the table gives 96,358 ohms, but nobody wants to read that at the side of a plot, and 96 kilohms says as much.
+
+The second is how far each axis is to reach. If the height of a point is to be compared with the height of another, let the axis begin at zero, or a small difference will look like a great one. If what matters is a change, as with the temperature of a patient, zero may be far away and of no interest. Then leave it out, and let the numbers at the axis say so.
+
+Here are seven lines of the table as a plot:
+
+\begin{example}
+\xrange{-20}{40}
+\yrange{0}{100}
+\xlabel{temperature (°C)}
+\ylabel{resistance (kΩ)}
+\centerline{\plot{
+  \lineplot{-20 96.36  -10 55.05  0 32.55  10 19.87
+            20 12.49  30 8.06  40 5.33}
+}}
+\end{example}
+
+You give the ranges with \verb|\xrange| and \verb|\yrange|, and what stands beside the axes with \verb|\xlabel| and \verb|\ylabel|. Then \verb|\plot| draws the axes, and whatever is in its braces on top of them. Here that is \verb|\lineplot|, which joins points by straight lines. Its points are pairs of numbers, $x$ and then $y$, with spaces between them and no commas. The line breaks do not matter. If a number is missing, so that they do not come out in pairs, texish stops and tells you how many it found. \verb|\centerline| puts the plot in the middle. For a first look at numbers that you do not know yet, write \verb|\autorange{…}| with the same points in its braces, in place of the two ranges, and texish chooses.
+
+\section{What a Good Plot Leaves Out}\label{sec:goodplot}
+
+That plot is right, and could be better. Look at what is darkest in it and what there is most of. There are thirteen numbers, eleven lines across the plot, and one curve, which is the only thing anyone came for. It also tells two small lies. Its corners are not in the thermistor, whose resistance changes smoothly. And it does not show which points are known and which were filled in by the ruler.
+
+Four settings change the look of every plot that follows them:
+
+\begin{code}
+\set plotgrid {0}
+\set plotareaw {200}
+\set plotareah {105}
+\set plotclip {0}
+\end{code}
+\set plotgrid {0}
+\set plotareaw {200}
+\set plotareah {105}
+\set plotclip {0}
+
+\noindent And here is the same table again:
+
+\begin{example}
+\xrange{-20}{40} \xstep{20}
+\yrange{0}{100}  \ystep{50}
+\xlabel{temperature (°C)}
+\ylabel{resistance (kΩ)}
+\centerline{\plot{
+  \fnplot[gray]{10*exp(3827*(1/(x + 273.15) - 1/298.15))}
+  \scatter[black]{-20 96.36  -10 55.05  0 32.55  10 19.87
+                  20 12.49  30 8.06  40 5.33}
+  \annotate[black]{6.5}{85}{freezing}
+}}
+\end{example}
+
+\begin{itemize}
+\item The grid is gone. It helps only if a reader is to take numbers off the curve, and for that the table is better.
+\item There are fewer ticks. \verb|\xstep| and \verb|\ystep| say how far apart they are. Three or four on an axis are enough to give the scale, and they should be numbers that people count in: steps of 1, 2 or 5, or of ten times or a tenth of those.
+\item What is known is drawn as points, with \verb|\scatter|. What was computed is drawn as a curve, with \verb|\fnplot|, which takes a formula in $x$. A reader can then see at a glance how well the one agrees with the other.
+\item A word stands where it is needed. \verb|\annotate| takes a place on the two scales and what to print above it.
+\item Everything is black or gray, so a photocopy loses nothing.
+\end{itemize}
+
+The upright line at 0 °C is there because the range runs from below zero to above it. Here it happens to be useful. If you do not want such lines, write \verb|\set plotzeroaxis {0}|.
+
+The formula is written as you would type it into a calculator, with an asterisk for a product and a slash for a fraction. The usual functions have their usual names, such as \mono{sin}, \mono{sqrt} and \mono{exp}, without a backslash. Where this formula comes from is told in Section~\ref{sec:journal}.
+
+The four settings turn off the grid, make the plot 200 points wide and 105 high, and let it draw beyond its own edges. Without the last one, the first and last points would be cut in half, since they lie exactly on the edge. The width and height are those of the area between the axes, and the numbers and labels come on top of that. Lettering in a plot should be smaller than the text around it, by a third at most, and never so small that a reader has to squint. So make a plot at the size at which it will be printed. If you make it large and shrink it afterward, its letters shrink too.
+
+Settings hold until the end of the document, or of the braces or the environment that they are in. Put those that all your plots should share at its head, and the plots will look like one family. These four hold for the rest of this chapter. The ranges hold as well, so give each plot its own. Labels and steps do not.
+
+There is a command for a title over the plot as well, \verb|\plottitle|. On a worksheet it is welcome. In a report the caption does that work, and says more.
+
+\section{How Sure Are You?}\label{sec:errors}
+
+The table describes the thermistor as it was meant to be. The one in your hand differs from it. This maker sells several grades, and the plain one may be off by 5 percent at 25 °C, and by about 6 percent at the freezing point. A plot that leaves this out claims more than anyone knows. The usual sign for it is a bar through the point, from the lowest value it may have to the highest:
+
+\begin{example}
+\xrange{-10}{30} \xstep{10}
+\yrange{0}{60}   \ystep{20}
+\xlabel{temperature (°C)}
+\ylabel{resistance (kΩ)}
+\centerline{\plot{
+  \yline{30}
+  \errorbars[black]{-5 42.16 2.6  0 32.55 1.9  5 25.34 1.5
+    10 19.87 1.1  15 15.70 0.8  20 12.49 0.65  25 10 0.5}
+  \annotate{20}{30}{the alarm goes off}
+}}
+\end{example}
+
+Each point of \verb|\errorbars| has three numbers: $x$, $y$, and how far the bar goes to each side. The value itself is the middle of the bar. Say in the text or the caption what your bars mean, since there are several customs. These show the limits that the maker promises. Others show the spread of repeated measurements, or how well their average is known, and a reader who guesses wrong will be far wrong.
+
+\verb|\yline| draws a dashed line across the plot at a value that matters. There is also \verb|\xline|, for an upright one. The alarm will go off when the resistance reaches 30 kilohms. By the table that is at about 1.6 °C, but the bars near the line show that a thermistor of this grade may reach it a degree or so earlier or later. The other resistors, if they are good to 1 percent, can add half a degree. Even then it is well above the $-2.2$ °C at which the first blossoms die, so the grade is good enough. The plot has answered a question, which is the best reason for having it.
+
+\subsection{A Figure for a Journal}\label{sec:journal}
+
+How a curve bends is hard to judge by eye, but anyone can see whether a line is straight. That is why so many plots in science are drawn on scales chosen to make them straight. For a thermistor, theory says that the logarithm of the resistance, plotted against the reciprocal of the temperature $T$, is very nearly a straight line. $T$ is counted from absolute zero, in kelvins, which is degrees Celsius plus 273.15:
+$$ \ln R = \frac{B}{T} + \text{a constant.} $$
+The number $B$ belongs to the material, and says how steep the line is. The constant can be found from one point that is known. At 25 °C, which is 298.15 kelvins, the resistance is 10 kilohms, so $\ln 10$ is $B/298.15$ plus the same constant. Take this from the line above, and the constant is gone:
+$$ \ln R - \ln 10 = B\left(\frac{1}{T} - \frac{1}{298.15}\right). $$
+The exponential undoes the logarithm, and the difference becomes a quotient:
+$$ R = 10\,\exp\left(B\left(\frac{1}{T} - \frac{1}{298.15}\right)\right). $$
+With 3827 for $B$ and \mono{x + 273.15} for $T$, that is the curve of Section~\ref{sec:goodplot}.
+
+\autoref{fig:thermistor} is the test of that, with thirteen lines of the table, set for a journal.
+
+\verb|\trendline| finds the straight line that comes closest to all the points together, and draws it dashed from one side of the plot to the other. It does not tell you the slope. The 3827 in the caption was worked out from the same points in a spreadsheet. The maker gives 3977, for 25 to 85 °C: $B$ is not quite constant.
+
+\include{science/thermistor.texish}
+
+The settings at the head of its file make the plots smaller, and hold only inside the figure. \mono{plotml}, \mono{plotmr} and \mono{plotmb} are the margins at the left, the right and the bottom, where the numbers and labels go. The second plot follows the first inside the same \verb|\centerline|, and then comes the caption.
+
+\noindent This is the file, up to the end of the left half:
+
+\codefile region:line {science/thermistor.texish}
+
+In the first half of \autoref{fig:thermistor} the line seems to go through every point. The second half shows that it does not. The differences are small, but not scattered: the line is too high at both ends and too low in the middle, so the true curve bends a little. A plot of what is left over, like this one, costs little space and is the most honest thing you can add to a fit.
+
+Compare the caption with the figure. It says what the points are and where they come from, what the line is, and what (b) means, for someone who reads nothing else. Nothing in the figure needs color, and at this size it fits the page of a journal with a single column. Put this much care into the one or two figures that carry your argument. The rest can be plain.
+
+\section{A Circuit, Part by Part}\label{sec:circuit}
+
+An alarm cannot notice a resistance directly. It notices a voltage. So the thermistor is put in line with an ordinary resistor between the ends of the battery, and the two share its voltage in proportion to their resistances. Such a pair is a \italic{voltage divider}:
+
+\begin{example}
+\centerline{\picture {
+  \supply{(0,100)}{4.5 V}
+  \resistor{(0,100)}{(0,50)}{$R_1$ 30 kΩ}
+  \resistor{(0,50)}{(0,0)}{$R_T$}
+  \ground{(0,0)}
+  \wire{(0,50)}{(70,50)}   \junction{(0,50)}
+  \terminal[right]{(70,50)}{$V_T$}
+}}
+\end{example}
+
+A circuit is drawn in a \verb|\picture|, on an invisible sheet of graph paper. A place on it is a pair of numbers in parentheses, first how far to the right and then how far up, both counted in points. There are 72 points to the inch. Where zero is does not matter, because the picture is as large as what is in it.
+
+Most parts are drawn between two places. The first \verb|\resistor| runs from \verb|(0,100)| down to \verb|(0,50)|, with the zigzag in the middle and a piece of wire at each end, and what is in the last braces is printed beside it. If two parts have a place in common, they are connected there. A label goes above a part that lies flat and to the right of one that stands. If it is in the way there, \verb|\resistor[left]| puts it on the other side.
+
+\verb|\supply| is the positive end of the battery and \verb|\ground| the other. \verb|\wire| joins two places by a line, \verb|\junction| makes the dot that says that wires are joined, and \verb|\terminal| is a small circle where the drawing ends.
+
+Most of the other parts have the names that you would guess: \verb|\capacitor|, \verb|\battery|, \verb|\switch|, \verb|\lamp|, \verb|\diode| and so on. Where direction matters, the rule is always the same: current flows through the part from its first place to its second. So the arrow of a diode points to the second place, and a battery has its positive end there.
+
+There is no sign of its own for a thermistor, so the label and the text must say what it is. \verb|\varresistor|, with an arrow through the zigzag, is another thing, a resistor that is adjusted by hand.
+
+\section{Several Curves in One Plot}\label{sec:curves}
+
+Why 30 kilohms? Of the battery's voltage, the fraction that comes out of the divider is $R_T/(R_1 + R_T)$, or, divided above and below by $R_T$, $1/(1 + R_1/R_T)$. As it gets colder, $R_T$ grows and the voltage rises. The alarm works best if the voltage changes fast at the temperature that we care about. At 25 °C, $R_T$ is 10 kilohms, so for an $R_1$ of 30 the ratio $R_1/R_T$ is 3 there, and the exponential does the rest.
+
+When a plot has several curves, each needs its name. The best place is beside the curve, where the eye already is. The other way is a \italic{legend}, a box in the corner that explains the colors. If you want one, give each curve a name in a second pair of brackets, as in \verb|\fnplot[red][3 kΩ]{…}|, and write \verb|\legend[ne]| as the last thing in the plot. The letters are a corner of the compass, \mono{ne}, \mono{nw}, \mono{se} or \mono{sw}. But a legend makes the reader look back and forth, and hold a color in mind on the way. It fails for those who cannot tell the colors apart, and for everyone once the page has been copied in gray. Use it when the curves are so tangled that no name would fit beside them, and ask first whether they should not be two plots.
+
+Here is the fraction for three choices of $R_1$, with their names beside them:
+
+\begin{example}
+\xrange{-20}{40} \xstep{20}
+\yrange{0}{1}    \ystep{0.5}
+\xlabel{temperature (°C)} \ylabel{fraction of the voltage}
+\centerline{\plot{
+  \fnplot[silver]{1/(1+0.3*exp(3827*(1/298.15-1/(x+273.15))))}
+  \fnplot[black]{1/(1+3*exp(3827*(1/298.15-1/(x+273.15))))}
+  \fnplot[silver]{1/(1+30*exp(3827*(1/298.15-1/(x+273.15))))}
+  \annotate[gray]{24}{0.8}{$R_1 = 3$ kΩ}
+  \annotate[black]{17}{0.36}{30 kΩ}
+  \annotate[gray]{-9}{0.16}{300 kΩ}
+}}
+\end{example}
+
+With 3 kilohms the voltage is nearly all there on any cold night, and with 300 it hardly gets off the floor. With 30 it falls steeply through one half near the freezing point. A divider is most sensitive when its two halves are equal, as here at 1.6 °C.
+
+The three curves are not equals, and the plot says so. The one that was chosen is black, and the two that were not are pale. If you give no color at all, texish takes a new one for each curve, all equally strong. That is right only when none of them matters more than the others.
+
+\section{Laid Out to Be Read}\label{sec:layout}
+
+A battery runs down, and as its voltage falls, so does that of the divider. The alarm would think that it was getting warmer, and go on sleeping. The cure is to compare the divider with a second one, made of two equal resistors, which falls with it. Four resistors in this arrangement are a \italic{bridge}. Physics books like to draw it as a diamond:
+
+\begin{example}
+\centerline{\picture {
+  \resistor{(0,50)}{(50,100)}{$R_1$}
+  \resistor{(50,100)}{(100,50)}{$R_2$}
+  \resistor{(0,50)}{(50,0)}{$R_T$}
+  \resistor{(50,0)}{(100,50)}{$R_3$}
+  \voltmeter{(0,50)}{(100,50)}{}
+}}
+\end{example}
+
+A part may run at any slant, as you see. The diamond is handsome, and shows that the two sides are alike. But this one leaves out the battery, whose wires would have to go around the outside, and there is no good place to go on from it.
+
+An engineer's drawing reads like a sentence, as it keeps to a few customs:
+
+\begin{itemize}
+\item What is positive is at the top, and what is ground is at the bottom. Current runs down the page.
+\item What comes in is at the left, and what goes out is at the right. The signal is read as the text is.
+\item Wires run straight across or straight up and down, and turn at right angles. Only a part that is slanted for a reason breaks this.
+\item A dot joins two wires. Where they cross without a dot, as two do in the next drawing, they have nothing to do with each other. Let two wires that are joined meet as a T and not as a cross, for in a cross a dot that was forgotten, or is a speck of dust, changes the circuit.
+\item Every supply and every ground gets a sign of its own. All those with the same label are connected, and a dozen wires can stay off the page.
+\item Parts that do the same work look the same. Two dividers that stand side by side can be compared.
+\end{itemize}
+
+Here is the same bridge, drawn by these customs, with the part that compares:
+
+\begin{example}
+\centerline{\picture {
+  \supply{(0,130)}{4.5 V}   \ground{(0,0)}
+  \resistor{(0,130)}{(0,70)}{$R_1$ 30 kΩ}
+  \resistor{(0,70)}{(0,0)}{$R_T$}
+  \supply{(80,130)}{4.5 V}  \ground{(80,0)}
+  \resistor{(80,130)}{(80,50)}{$R_2$ 100 kΩ}
+  \resistor{(80,50)}{(80,0)}{$R_3$ 100 kΩ}
+  \opamp[plus]{K}{(190,60)}{}
+  \wire{(0,70)}{(K.plus)}    \junction{(0,70)}
+  \wire{(80,50)}{(K.minus)}  \junction{(80,50)}
+  \terminal[right]{(K.out)}{cold}
+}}
+\end{example}
+
+The triangle is a \italic{comparator}. It says yes, with the full voltage of the battery, when the input marked plus is higher than the one marked minus, and otherwise no, with none. (Buy one whose output is called \italic{push-pull}. The other kind, \italic{open collector}, can only pull its output down, and needs a resistor from there to the supply.) It has more than two ends, so it is not drawn between two places. You give it a name and the place of its middle, \verb|\opamp{K}{(190,60)}{}|, with braces for a label that may stay empty, and it gives you back its ends as places with names: \mono{(K.plus)}, \mono{(K.minus)} and \mono{(K.out)}. The two inputs lie 10 points above and below the middle, which is why the wires here come out level. If you move the triangle, the wires go with it, though you must then make them level again. The \mono{plus} in brackets puts the plus on top, which here avoids a second crossing. Transistors work the same way, and so does \verb|\ic|, a box for any chip, with the names of its pins down both sides.
+
+When the thermistor has less than 30 kilohms, the left divider gives less than half of the voltage, whatever that is, and the right one always gives half. So the answer turns from no to yes at 1.6 °C, with fresh batteries or tired ones.
+
+These signs are the American ones. In Europe a resistor is a plain rectangle. Write \verb|\set ckstandard {iec}| before the drawing, and the resistors, the sources and the gates of Section~\ref{sec:logic} all follow the international standard. Draw for the people who will read it, and do not mix the two.
+
+\section{Formulas of Chemistry}\label{sec:chemistry}
+
+The alarm runs on three alkaline cells, and they run on zinc, which gives up its energy as it turns into an oxide. A report should show the reaction.
+
+A substance has a name and a formula. In a sentence, choose between them by asking who is reading. ``Manganese dioxide'' can be read aloud, and \ce{MnO2} can be counted and balanced. Give both the first time, and after that keep to one of them. A whole reaction belongs on a line of its own, like any displayed formula.
+
+The command \verb|\ce| takes a formula or a whole reaction, typed much as you would type it in a message:
+
+\begin{example}
+An alkaline cell has a core of powdered zinc in a jelly of
+potassium hydroxide, \ce{KOH}, and around it a wall of
+manganese dioxide, \ce{MnO2}. As it gives current, it does this:
+
+\centerline{\ce{Zn + 2 MnO2 + H2O -> ZnO + 2 MnOOH}}
+\end{example}
+
+A number at the start says how many of the whole formula there are, and stays large. A number after a letter or a bracket counts atoms, and goes down. Put spaces around the plus and the arrow. The arrow is a hyphen and a greater-than sign. For a reaction that goes both ways, \verb|<=>| makes a double one, as in \ce{N2 + 3 H2 <=> 2 NH3}.
+
+Letters are upright. That is a rule, and it is why you should not write a formula of chemistry between dollar signs as if it were algebra. $H_2O$ in italics is some quantity $H_2$ times another named $O$. It is also why \verb|\ce| exists.
+
+\subsection{Charges}
+
+The reaction above is a summary. It really happens in two halves, at two places, and the electrons go from one to the other by way of the circuit outside. That is the current. An electron has a charge, and so has the ion that carries the charge back through the jelly. In a line of text \verb|\up| raises a charge and \verb|\dn| lowers a number:
+
+\begin{example}
+The hydroxide ion, OH\up{$-$}, is used up at the zinc and made
+again at the manganese. The potassium ion, K\up{$+$}, only
+balances the charge. The sulfate of an older kind of battery,
+SO\dn{4}\up{$2-$}, has two negative charges.
+\end{example}
+
+The dollar signs are there for the minus. A hyphen in its place would be too short. Put the number before the sign: \verb|$2-$| and not \verb|$-2$|. The same commands make an isotope: \verb|\up{14}C| gives \up{14}C.
+
+\verb|\ce| cannot take a charge. For a reaction with ions, go back to mathematics, and put the letters in \verb|\mathrm|, which makes them upright. The numbers in front then need a thin space after them, \verb|\,|. In exchange, the arrows of two half-reactions can stand under each other, as in \autoref{ch:mathematics}:
+
+\begin{example}
+\begin{align*}
+\mathrm{Zn + 2\,OH^-} &\to \mathrm{ZnO + H_2O + 2\,e^-} \\
+\mathrm{2\,MnO_2 + 2\,H_2O + 2\,e^-}
+  &\to \mathrm{2\,MnOOH + 2\,OH^-}
+\end{align*}
+\end{example}
+
+Check such a pair as you would check a sum. On each side of each arrow there must be the same atoms, and the same charge. Then add the two lines. What is on both sides goes away, here the electrons, the hydroxide and one molecule of water, and what remains must be the reaction that you gave before.
+
+\subsection{Drawing a Molecule}
+
+And when the horn has sounded? Some growers put heaters among the trees, and many of these burn propane. How the atoms of a molecule hang together is something that no line of letters can show. The structure is drawn in a \verb|\picture|, on the same graph paper as a circuit:
+
+\begin{example}
+\centerline{\picture {
+  \atom{C1}{(0,0)}{C}    \atom{C2}{(36,0)}{C}
+  \atom{C3}{(72,0)}{C}
+  \atom{H1}{(-36,0)}{H}  \atom{H2}{(108,0)}{H}
+  \atom{H3}{(0,36)}{H}   \atom{H4}{(36,36)}{H}
+  \atom{H5}{(72,36)}{H}  \atom{H6}{(0,-36)}{H}
+  \atom{H7}{(36,-36)}{H} \atom{H8}{(72,-36)}{H}
+  \bond{(H1)}{(C1)} \bond{(C1)}{(C2)} \bond{(C2)}{(C3)}
+  \bond{(C3)}{(H2)}
+  \bond{(C1)}{(H3)} \bond{(C2)}{(H4)} \bond{(C3)}{(H5)}
+  \bond{(C1)}{(H6)} \bond{(C2)}{(H7)} \bond{(C3)}{(H8)}
+}}
+\end{example}
+
+An \verb|\atom| has a name, a place, and the letters to print there. The name is for you, since there are eight hydrogens to tell apart. \verb|\bond| joins two atoms by name, and stops short of the letters. \verb|\dbond| is a double bond, such as those in carbon dioxide, and \verb|\tbond| a triple one. Give all bonds the same length. The angles of such a drawing are not those of the real molecule, whose carbons do not lie in a straight line. No reader expects them to. It shows what is joined to what.
+
+The heat comes from trading the bonds on the left for those on the right:
+
+\centerline{\ce{C3H8 + 5 O2 -> 3 CO2 + 4 H2O}}
+
+\section{Gates and Truth Tables}\label{sec:logic}
+
+Back to the horn. It should sound when it is cold. But once the grower is awake and has lit the heaters, it should be quiet, so there is a switch to silence it. And there is a button to test it, on a warm afternoon, before the season begins. Say it in one sentence: \italic{the horn sounds if it is cold and nobody has silenced it, or if someone is testing it.}
+
+Electronics has a part for each of the words \italic{and}, \italic{or} and \italic{not}. They are called \italic{gates}, and the package \mono{logic} draws them:
+
+\begin{example}
+\centerline{\picture {
+  \notgate{N}{(60,20)}
+  \andgate{A}{(130,40)}
+  \orgate{O}{(200,35)}
+  \terminal{(0,45)}{cold}
+  \terminal{(0,20)}{silenced}
+  \terminal{(0,-5)}{test}
+  \wire{(0,45)}{(A.in1)}
+  \wire{(0,20)}{(N.in)}
+  \wires{(N.out) (95,20) (95,35) (A.in2)}
+  \wire{(A.out)}{(O.in1)}
+  \wires{(0,-5) (165,-5) (165,30) (O.in2)}
+  \terminal[right]{(O.out)}{horn}
+}}
+\end{example}
+
+A gate has a name and a place, like the comparator, and its ends have names too. The inputs are \mono{in1}, \mono{in2} and so on, from the top down, and the output is \mono{out}. \verb|\notgate| has a single input, \mono{in}. A gate with three inputs is \verb|\andgate[3]|. \verb|\wires| draws a wire that turns corners, through all the places you give it.
+
+Two small rules make such a drawing easy to follow. Put a gate at such a height that one of its inputs is level with the output that feeds it, and that wire needs no corner: the inputs of a gate with two lie 5 points above and below its middle, so the two gates at the right are 5 points apart in height. And put the corners of the others where no gate stands above or below.
+
+The drawing says how to build the thing. It does not say very well what the thing does. To know whether the horn sounds when it is cold and silenced, you have to walk through the wires with a finger. A \italic{truth table} has the answer for every case, with 1 for yes and 0 for no:
+
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+Cold & Silenced & Test & Horn \\
+\midrule
+0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+1 & 0 & 0 & 1 \\
+1 & 1 & 0 & 0 \\
+0 & 0 & 1 & 1 \\
+0 & 1 & 1 & 1 \\
+1 & 0 & 1 & 1 \\
+1 & 1 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+It is an ordinary table, made as in \autoref{ch:tables}. Its worth is that nothing can be left out. Read it slowly, row by row, and ask of each whether it is what you want. The second row and the fourth should make you stop. The grower silences the horn on Tuesday night, goes back to bed, and forgets the switch. On Wednesday it is cold again, and nothing sounds. Neither the sentence nor the gates gave any hint of it, though both are correct. The row was there in the table, waiting to be read. The second row is the same mistake on a warm night, when nobody notices.
+
+A table says more than the gates when the question is what happens, and when there are few inputs. Each further input doubles the rows: three make eight, five make thirty-two, and nobody reads thirty-two rows. Then look for rows that can be drawn together. Here the last four all say that a test sounds the horn, whatever else is the case, and a dash, typed as \verb|--|, can stand for ``whatever'':
+
+\begin{center}
+\begin{tabular}{c c c c}
+\toprule
+Cold & Silenced & Test & Horn \\
+\midrule
+0 & -- & 0 & 0 \\
+1 & 0  & 0 & 1 \\
+1 & 1  & 0 & 0 \\
+-- & -- & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use gates when the question is how it is made, or how a signal finds its way. A report often needs both, first the table and then the drawing. If it needs neither, because the logic is short, the sentence in italics above is quite enough.
+
+\section{The Whole Alarm}\label{sec:whole}
+
+The forgotten switch needs no further gate. It needs a lamp, which is lit for as long as the horn is silenced. Two more things must be settled first.
+
+The first is the switches. The input of a gate must never be left connected to nothing, or its answer is a matter of chance. So each switch has a resistor of 100 kilohms, which holds its wire at one end of the battery while the switch is open. The test switch, when it is closed, connects its wire to the positive end, which is a yes. The other one is wired upside down: closed, it pulls its wire to ground. What it sends to the gate is then already ``not silenced'', and no \italic{not} gate is needed.
+
+The second is the horn. It is a buzzer, at the bedside, on a long pair of wires. One that wakes a sleeper takes about ten thousandths of an ampere, and a gate should not be asked for more than four. So a \italic{transistor} stands between them. The gate sends a small current into it from the left, through a resistor that keeps it small, and that lets the larger current of the horn pass from top to bottom.
+
+With that the design is done, and \autoref{fig:alarm} shows it all.
+
+\begin{figure}[h]
+\centerline{\include{science/alarm.texish}}
+\caption{The frost alarm. $R_T$ is a thermistor of 10 kΩ at 25 °C, and $R_1$, $R_2$ and $R_3$ are good to 1 percent. Comparator: MCP6541, with a push-pull output. Gates: one of the four in a 74HC08 (\italic{and}) and one of the four in a 74HC32 (\italic{or}). Transistor: 2N3904. Horn: a piezo buzzer with its own driver, that works from 3 volts. The lamp is lit while the horn is silenced. Not drawn, by custom: each chip is connected to 4.5 V and to ground, with a capacitor of 100 nF between the two, close to the chip, and the inputs of its unused gates to ground.}
+\label{fig:alarm}
+\end{figure}
+
+Three signs in it are new. \verb|\switch| is drawn open. \verb|\led| is the lamp, a diode that gives light, with two small arrows; the resistor above it keeps its current to about 2.5 thousandths of an ampere. And \verb|\npn| is the transistor. It is placed by its middle and has three ends with names, \mono{B} at the left, \mono{C} at the top and \mono{E} at the bottom, so that \verb|\npn{Q}{(340,120)}{}| gives \mono{(Q.B)}, \mono{(Q.C)} and \mono{(Q.E)}.
+
+The bridge and the comparator are at the upper left, the gates and the horn at the upper right, and the switches below. It was drawn in that order too, a few lines at a time, with a look at the page after each.
+
+A drawing of this size is better in a file of its own, called in with \verb|\include|. Say in a comment what each group of lines is for, and leave twice as much room between the groups as you think you need. Then you will find the right numbers when a part must move.
+
+Before you print a circuit, go over it once with a colored pencil, from the supply to the ground along every path. Every wire must end at something, and every dot must be meant. Nobody who builds from your drawing can ask what you meant, and a wrong wire can cost a crop.
+
+One more thing belongs in the report, and no package can draw it. When the alarm goes out to the orchard, hang the thermistor among the lowest blossoms, for on a still night the air is coldest near the ground. Shield it from the open sky, or it will read colder than the air. But try the alarm in the kitchen first. In a small bag among melting ice, at 0 °C, the thermistor must make the horn sound, and in your hand it must stop. Then go to bed.
+
+A frost alarm is a serious matter. The packages of the next chapter are for evenings when nothing is at stake: a tune, a game of chess, the months of a year.

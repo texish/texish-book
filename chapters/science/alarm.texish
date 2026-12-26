@@ -1,0 +1,53 @@
+\picture {
+  // The bridge: two dividers side by side.
+  \supply{(0,200)}{4.5 V}
+  \resistor{(0,200)}{(0,140)}{$R_1$ 30 kΩ}
+  \resistor{(0,140)}{(0,75)}{$R_T$}
+  \ground{(0,75)}
+  \supply{(65,200)}{4.5 V}
+  \resistor{(65,200)}{(65,120)}{$R_2$ 100 kΩ}
+  \resistor{(65,120)}{(65,75)}{$R_3$ 100 kΩ}
+  \ground{(65,75)}
+
+  // The comparator: is it colder than it should be?
+  \opamp[plus]{K}{(154,130)}{}
+  \wire{(0,140)}{(K.plus)}    \junction{(0,140)}
+  \wire{(65,120)}{(K.minus)}  \junction{(65,120)}
+
+  // The gates.
+  \andgate{A}{(217,125)}
+  \orgate{O}{(268,120)}
+  \wire{(K.out)}{(A.in1)}
+  \wire{(A.out)}{(O.in1)}
+
+  // The switch that silences the horn, and its lamp.
+  \supply{(65,30)}{4.5 V}
+  \resistor{(65,30)}{(65,0)}{1 kΩ}
+  \led{(65,0)}{(65,-25)}{}
+  \wire{(65,-25)}{(130,-25)}
+  \supply{(130,30)}{4.5 V}
+  \resistor{(130,30)}{(130,-25)}{100 kΩ}
+  \junction{(130,-25)}
+  \switch{(130,-25)}{(130,-65)}{silence}
+  \ground{(130,-65)}
+  \wires{(130,-25) (184,-25) (184,120) (A.in2)}
+
+  // The switch that tests it.
+  \supply{(212,30)}{4.5 V}
+  \switch{(212,30)}{(212,-10)}{test}
+  \junction{(212,-10)}
+  \resistor{(212,-10)}{(212,-65)}{100 kΩ}
+  \ground{(212,-65)}
+  \wires{(212,-10) (243,-10) (243,115) (O.in2)}
+
+  // The horn, and the transistor that feeds it.
+  \npn{Q}{(340,120)}{}
+  \resistor{(O.out)}{(Q.B)}{1 kΩ}
+  \supply{(346,200)}{4.5 V}
+  \wire{(346,200)}{(346,183)}
+  \terminal[left]{(346,181)}{horn $+$}
+  \terminal[left]{(346,160)}{horn $-$}
+  \wire{(346,158)}{(Q.C)}
+  \wire{(Q.E)}{(346,85)}
+  \ground{(346,85)}
+}

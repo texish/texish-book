@@ -499,9 +499,11 @@ The squares of the first $n$ numbers of Fibonacci add up to
 $F_n F_{n+1}$.
 \end{theorem}
 \begin{proof}
-Each square is a difference, $F_k^2 = F_k (F_{k+1} - F_{k-1})
-= F_k F_{k+1} - F_{k-1} F_k$. When these are added, each product
-but the last is taken away again by the next:
+Each square is a difference:
+$$ F_k^2 = F_k (F_{k+1} - F_{k-1})
+   = F_k F_{k+1} - F_{k-1} F_k. $$
+When these are added, each product but the last is taken away
+again by the next:
 $$ \sum_{k=1}^{n} F_k^2 = F_n F_{n+1} - F_0 F_1
    = F_n F_{n+1}. $$
 \end{proof}

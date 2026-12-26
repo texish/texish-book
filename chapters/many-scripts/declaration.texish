@@ -1,0 +1,27 @@
+\use{document}
+\def docfont {arabic}
+\def headingfont {arabic}
+\font \docfont 12 regular
+\set baselineskip {20}
+\set footnoteleading {1.6}
+\language{ar}
+\rtl
+
+\title{الإعلان العالمي لحقوق الإنسان}
+\maketitle
+
+\section*{المادة 1}
+يولد جميع الناس أحرارًا متساوين في الكرامة والحقوق.
+وقد وهبوا عقلاً وضميرًا وعليهم أن يعامل بعضهم بعضًا
+بروح الإخاء.\footnote{اعتُمد بموجب قرار الجمعية
+العامة 217 ألف (د-3) المؤرخ في 10 كانون الأول / ديسمبر 1948.}
+
+\section*{المادة 3}
+لكل فرد الحق في الحياة والحرية وسلامة شخصه.
+
+\section*{المادة 15}
+\begin{enumerate}
+\item لكل فرد حق التمتع بجنسية ما.
+\item لا يجوز حرمان شخص من جنسيته تعسفا أو إنكار
+  حقه في تغييرها.
+\end{enumerate}
