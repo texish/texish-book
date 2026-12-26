@@ -1,0 +1,22 @@
+\chapter{The Dial through the Year}\label{app:year}
+
+The table says by how many minutes a sundial is ahead of a clock that keeps the mean time of the same place, or behind it. The figures are rounded, and hardly change from one year to the next.
+
+\table[h]{
+\caption{The dial against the clock}\label{tab:year}
+\centering
+\begin{tabular}{lr}
+\toprule
+Day & Minutes \\
+\midrule
+11 February & 14 behind \\
+15 April & 0 \\
+14 May & 4 ahead \\
+13 June & 0 \\
+26 July & 7 behind \\
+1 September & 0 \\
+3 November & 16 ahead \\
+25 December & 0 \\
+\bottomrule
+\end{tabular}
+}

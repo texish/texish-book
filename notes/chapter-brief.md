@@ -24,7 +24,7 @@ Someone who writes and wants good pages. They know how to use an editor and a te
 
 ## The page
 
-- The text is EB Garamond, 11.5 on 14.5 points, in lines 5.2 inches wide. A line of a listing or of output has room for about 62 characters: break the source where a person would, and fold what a program prints.
+- The text is EB Garamond, 12 on 15 points, in lines 5.1 inches wide. A line of a listing or of output has room for about 62 characters: break the source where a person would, and fold what a program prints.
 - The outer margin is wide. A margin note may stand there where it helps, seldom.
 - Two or three examples to a page are enough. An example is kept whole, so a long one leaves a gap at the foot of the page before it: prefer short ones.
 

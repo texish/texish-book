@@ -1,0 +1,80 @@
+\use{document}
+
+\title{Why the Tide Is Late}
+\author{Ann Shore}
+\date{June 2026}
+\maketitle
+
+\begin{abstract}
+High water comes about fifty minutes later each day. This note
+explains the delay by the turning of the Earth and the motion
+of the Moon, and says where the explanation stops.
+\end{abstract}
+
+\section{The Question}\label{sec:question}
+Anyone who spends a week by the sea finds that the tide does
+not keep our hours. If it is high at noon on Monday, it is
+high at ten to one on Tuesday, and on Saturday not until after
+four. Longfellow noticed the return and left out the delay:
+\begin{quote}
+\set parindent {0}
+The tide rises, the tide falls,
+
+The twilight darkens, the curlew calls.\footnote{Henry
+Wadsworth Longfellow, ``The Tide Rises, the Tide Falls,''
+1880.}
+\end{quote}
+The reason is in \autoref{sec:moon}, and its limits are in
+\autoref{sec:limits}.
+
+\section{The Moon's Part}\label{sec:moon}
+\subsection{Two tides}
+The Moon pulls harder on the near side of the Earth than on
+its center, and harder on its center than on the far side. So
+the water stands high on both sides, and the turning Earth
+carries a harbor through the one and then through the other.
+
+\subsection{The delay}\label{sec:delay}
+If the Moon stood still, high water would come at the same two
+times every day. It does not:
+\begin{enumerate}
+\item the Earth turns once under the Sun in 24 hours;
+\item the Moon, meanwhile, has moved on along its orbit;
+\item so the Earth turns some fifty minutes more to catch up.
+\end{enumerate}
+
+There are two tides in that time, so high waters are about
+12 hours and 25 minutes apart.\marginpar{The sum is in
+Appendix~\ref{app:sum}.}
+
+\section{What Is Left Out}\label{sec:limits}
+The Sun raises a tide too, a little less than half as strong
+as the Moon's. Sometimes the two agree, and sometimes not:
+\begin{description}
+\item[Spring tides] come soon after the new and the full moon,
+  when Sun and Moon pull along one line. The name has nothing
+  to do with the season.
+\item[Neap tides] come soon after the quarters, when the two
+  pull crosswise. They rise less and fall less.
+\end{description}
+
+The fifty minutes of \autoref{sec:delay}, on
+page~\pageref{sec:delay}, are therefore an average. The delay
+is shorter around the springs and longer around the neaps.
+
+The shape of the coast matters more than either. At the head
+of the Bay of Fundy the water can rise by sixteen meters;
+along most of the Mediterranean it rises by less than one.
+
+\section*{Thanks}
+To the keeper of the harbor gauge, for forty years of
+notebooks.
+
+\appendix
+\section{The Sum}\label{app:sum}
+From one new moon to the next is about 29.5 days. In that time
+the Earth turns 29.5 times under the Sun, but only 28.5 times
+under the Moon, which has itself gone once around. A day has
+1440 minutes, so the Moon is overhead again after
+$$ \frac{29.5}{28.5} \times 1440 \approx 1490 $$
+minutes, which is 24 hours and 50 minutes.
