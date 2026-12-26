@@ -1,14 +1,18 @@
-// images/tide-curve.png: fifteen days of tide, computed from its two chief waves, that of the Moon (12.42 hours) and
-// that of the Sun (12.00 hours, 0.47 as high).
+// images/tide-curve.png: fifteen days of tide, computed from its two chief waves. That of the Moon comes every
+// 12.42 hours and is taken to rise one meter above the middle level; that of the Sun comes every 12 hours, 0.47 as high.
+// The chapter shows it 3 inches wide, about two thirds of its own size, where its type comes out at 10 points. In the
+// small paper of floats.texish it is smaller again, and its type has to be read there too.
 // pages.zsh takes the picture.
 \use{plot}
-\geometry paper:4.6x1.72 margin:0.05in
-\set plotareaw {290}
-\set plotareah {84}
-\set plotml {28}
-\set plotmr {8}
-\set plotmt {4}
-\set plotmb {28}
+\geometry paper:4.6x2.05 margin:0.05in
+\def plottickstyle {\font {ebgaramond} 15 regular}
+\def plotlabelstyle {\font {ebgaramond} 15 regular}
+\set plotareaw {258}
+\set plotareah {90}
+\set plotml {56}
+\set plotmr {9}
+\set plotmt {6}
+\set plotmb {42}
 \set plotsamples {900}
 \set plotgrid {0}
 \set plotxstepcfg {3}
@@ -16,4 +20,5 @@
 \xrange{0}{15}
 \yrange{-1.5}{1.5}
 \xlabel{days after new moon}
+\ylabel{meters}
 \noindent\plot{\fnplot[black]{cos(6.283185307 * x * 24 / 12.42) + 0.47 * cos(6.283185307 * x * 2)}}

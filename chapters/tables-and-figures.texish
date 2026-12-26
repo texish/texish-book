@@ -2,28 +2,28 @@
 
 Some things cannot be said in a line of words. A reader who wants to compare the sizes of four moons wants them one under another, and a reader who has never seen a lighthouse is better served by a photograph than by a page of description. This chapter is about both: how to set a table, how to bring in a picture, how to give either a caption and a number, and what to do when it does not fit where you wrote it.
 
-Before any of that, ask what the reader is to do with it. If there are two or three numbers, a sentence is the best place for them: \italic{Ganymede is 5,268 kilometers across, and Callisto 4,821.} If the reader will look things up, or compare exact figures, make a table. If what matters is a shape, how something rises, or bends, or looks, make a picture. A tide table tells a sailor when to leave, and a drawing of the same numbers tells everyone else what a tide is. Few pages need both.
+Before any of that, ask what the reader is to do with it. If there are two or three numbers, a sentence is the best place for them: \italic{Ganymede is 5,262 kilometers across, and Callisto 4,821.} If the reader will look things up, or compare exact figures, make a table. If what matters is a shape, how something rises, or bends, or looks, make a picture. A tide table tells a sailor when to leave, and a drawing of the same numbers tells everyone else what a tide is. Few pages need both.
 
 \section{Rows and Columns}
 
-A table is written in the environment \mono{tabular}. Between its columns you put an ampersand, and at the end of each row two backslashes:
+A table is written in the environment \mono{tabular}. Between its columns you put an ampersand, and at the end of each row two backslashes. These are the four large moons of Jupiter, and how many kilometers each is across:
 
 \begin{example}
 \begin{tabular}{l r}
 Io       & 3,643 \\
 Europa   & 3,122 \\
-Ganymede & 5,268 \\
+Ganymede & 5,262 \\
 Callisto & 4,821 \\
 \end{tabular}
 \end{example}
 
 The second argument, \verb|{l r}|, says what columns there are. Each letter is one column and says where its entries stand: \mono{l} at the left, \mono{r} at the right, and \mono{c} in the center. There are as many letters as columns, and every row must have an entry for each of them. An entry may be empty, but its ampersand must be there. If a row has too many or too few, texish stops and shows you which.
 
-You did not say how wide the columns are. Each is as wide as its widest entry, with a little space on both sides. Nor do the spaces in your file count: the ampersands above are lined up only because that is easier to read and to correct.
+You did not say how wide the columns are. Each is as wide as its widest entry, with a little space on both sides. Nor do the spaces in your file count: the ampersands above are lined up only to be easy to read. To print an ampersand inside a table, type \verb|\&|.
 
-As for which letter to choose, words go at the left, where the eye begins to read, and whole numbers at the right, so that units stand under units and thousands under thousands. Centering looks tempting and seldom helps. A column of centered words has no edge to run the eye down, and centered numbers of different lengths cannot be compared at all.
+As for which letter to choose, words go at the left, where reading begins, and whole numbers at the right, so that units stand under units and thousands under thousands. Centering looks tempting and seldom helps. A column of centered words has no edge to follow, and centered numbers of different lengths are hard to compare.
 
-A table is set as part of a line, as if it were one large letter. To have it in the middle of the page, put it in the environment \mono{center}, as the next examples do. That leaves some space above and below it as well.
+A table is set as part of a line, like one large letter. The environment \mono{center} puts it in the middle, with some space above and below.
 
 \section{Rules, and How Few}
 
@@ -36,7 +36,7 @@ A \italic{rule} is what printers call a line drawn on the page. It is easy to dr
 Moon & Kilometers across \\ \hline
 Io & 3,643 \\ \hline
 Europa & 3,122 \\ \hline
-Ganymede & 5,268 \\ \hline
+Ganymede & 5,262 \\ \hline
 Callisto & 4,821 \\ \hline
 \end{tabular}
 \end{center}
@@ -52,7 +52,7 @@ Moon & Kilometers across \\
 \midrule
 Io & 3,643 \\
 Europa & 3,122 \\
-Ganymede & 5,268 \\
+Ganymede & 5,262 \\
 Callisto & 4,821 \\
 \bottomrule
 \end{tabular}
@@ -63,11 +63,11 @@ There are three rules left, and each has a task. The one at the top and the one 
 
 The three commands also put some space around their rules, which \verb|\hline| does not. Use them in every table and leave the upright bar alone. If two columns seem to run together without one, what they lack is space.
 
-In a table that is wide and has many rows, the eye may still slip from one to the next. Then a pale tint behind every other row leads it across better than a rule. Write \verb|\rowcolors{#f0f0f0}{}| directly after the \verb|\midrule|. The two arguments are the colors that take turns, and the empty one stands for no color.
+In a table that is wide and has many rows, the eye may still slip from one to the next. Then a pale tint behind every other row leads it across better than a rule. Write \verb|\rowcolors{#f0f0f0}{}| directly after the \verb|\midrule|. The two arguments are the colors that take turns, and the empty one stands for no color. \mono{#f0f0f0} is a pale gray. A later chapter explains how colors are written.
 
 \section{Numbers That Line Up}
 
-Numbers with a decimal point are compared from the point outward. If all the numbers of a column have as many figures after it, you need nothing but \mono{r}, for then the points stand under one another by themselves:
+Numbers with a decimal point are compared from the point outward. If all the numbers of a column have as many figures after it, you need nothing but \mono{r}. The points then stand under one another by themselves:
 
 \begin{example}
 \begin{center}
@@ -101,18 +101,20 @@ Sometimes the numbers really are known to different depths, and to add a zero wo
 Ice & 0.917 \\
 Sea water & 1.025 \\
 Iron & 7.87 \\
-Mercury & 13.53 \\
+Mercury & 13.55 \\
 Gold & 19.3 \\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{example}
 
-An entry without a digit, such as the heading here, is centered over the numbers. If a heading has a digit in it, put braces around the whole of it, so that it is not taken for a number. A hyphen before a number becomes a minus sign.
+An entry without a digit, such as the heading here, is centered over the numbers. If a heading has a digit in it, put braces around the whole of it, so that it is not taken for a number. In such a column a hyphen before a number becomes a minus sign.
 
 \section{Words in Columns}
 
-In the columns you have seen so far an entry never breaks into lines. For a name or a number that is what you want, but not for a sentence. For sentences there is the letter \mono{p}, for paragraph, with the width of the column in braces after it:
+In the columns you have seen so far an entry never breaks into lines. For a name or a number that is what you want, but not for a sentence. For sentences there is the letter \mono{p}, for paragraph, with the width of the column in braces after it: \verb|p{2.9in}|.
+
+Where some entries have several lines and others one, the rows need space between them, or the reader cannot tell where one ends. A length in brackets after the two backslashes adds it. Five points will do, which is \verb|\\[5pt]|. Give every row of a table the same. If one distance is a little larger than the others, it looks like a mistake. Here are both:
 
 \begin{example}
 \begin{tabular}{r l p{2.9in}}
@@ -129,11 +131,13 @@ Finished & By & What became of it \\
 \end{tabular}
 \end{example}
 
-These are the four lighthouses that have stood on the Eddystone, a reef off the south coast of England. The first line of each paragraph is level with the rest of its row, so you never have to hunt for the date that belongs to it.
+The Eddystone is a reef off the south coast of England, and these four lighthouses have stood on it. The first line of each paragraph is level with the rest of its row, so you never have to hunt for the date that belongs to it.
 
-Where some entries have several lines and others one, the rows need space between them, or the reader cannot tell where one ends. A length in brackets after the two backslashes adds it, here five points. (A \italic{point} is the printer's small unit, 72 to the inch.) Give every row of a table the same. If one distance is a little larger than the others, it looks like a mistake.
+Give a column of words all the width you can spare. A narrow one has few places to break a line. If its words are pulled apart all the same, let its right edge be ragged. You ask for that in front of the letter. A ragged column of an inch and a half is \verb|>{\raggedright}p{1.5in}|. What stands in braces after the \mono{>} is done at the start of every entry in the column.
 
-Often you do not care how wide the column is, as long as the table fills the line. Then say how wide the whole is to be, and use the letter \mono{X} for the column that takes what the others leave:
+A table can also be made to fill the line. Its width is then given by name, between the name of the environment and the list of columns. \verb|\linewidth| is the width of the line at that place. A table as wide as this belongs in \mono{center}, or in a \mono{table}, which comes later in this chapter. At the start of an ordinary paragraph the indent would leave too little room for it.
+
+Give the letter \mono{X} to the column that takes what the others leave:
 
 \begin{example}
 \begin{center}
@@ -142,22 +146,16 @@ Often you do not care how wide the column is, as long as the table fills the lin
 Heard in fog & What is out there \\
 \midrule
 One long blast & A ship under power, and moving. \\[5pt]
-Two long blasts & A ship under power that has stopped, and
-  lies in the water without making any way. \\[5pt]
+Two long blasts & A ship under power that has stopped. \\[5pt]
 A bell, rung fast & A ship at anchor. \\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{example}
 
-\verb|\linewidth| is the width of the line, whatever that is at the place. A table as wide as this belongs in \mono{center}, or in a \mono{table}, which comes later in this chapter. At the start of an ordinary paragraph the indent would leave too little room for it.
-
-Give a column of words all the width you can spare, for a narrow one has few places to break a line. If its words are pulled apart all the same, let its right edge be ragged. You ask for that in front of the letter. A ragged column of an inch and a half is \verb|>{\raggedright}p{1.5in}|. What stands in braces after the \mono{>} is done at the start of every entry in the column.
-
-An entry can also belong to several rows. You do not need a command for that. Write it in the first of them, and leave it empty in the others:
+An entry may belong to several rows. Write it once, in the first of them:
 
 \begin{example}
-\begin{center}
 \begin{tabular}{l l r l}
 \toprule
 Planet & Moon & Found & By \\
@@ -168,32 +166,34 @@ Saturn & Titan   & 1655 & Huygens \\
        & Iapetus & 1671 & Cassini \\
 \bottomrule
 \end{tabular}
-\end{center}
 \end{example}
 
 The empty place reads as ``the same as above,'' and the planets stand out because they are not repeated. If a group must be easier to find, in a table of thirty rows perhaps, put a \verb|\midrule| in front of it. Leave an entry empty only where it names a group. Hall found both moons of Mars, and his name is there twice, since a reader who looks up Deimos should not have to search the lines above for it.
 
 \section{When a Table Is Too Big}
 
-A table is as wide as what is in it. If it is narrower than the page, let it be. A column of sentences can use the rest of the line, but when columns of numbers are pulled apart, the eye loses its row on the way across.
+A table is as wide as what is in it. If it is narrower than the page, let it be. A column of sentences can use the rest of the line, but when columns of numbers are pulled apart, the reader loses the row on the way across.
 
 One that is wider than the page is another matter. Texish sets it, warns you that a line is overfull, and lets it run into the margin. Try these, in this order:
 
 \begin{enumerate}
 \item Take something out. A column in which every entry is the same belongs in a sentence above the table, and two columns that nobody will compare may be two tables.
-\item Turn it around. Twelve columns and four rows are often better as four columns and twelve rows.
-\item Shorten the headings, or spread each over two rows, with \mono{Radius} in the first and \mono{(1000 km)} under it. A long heading over short numbers is the most common cause of a wide table.
-\item Bring the columns closer together, or make the type smaller.
+\item Turn it around. Twelve columns and four rows are often better as four columns and twelve rows. Numbers are also easier to compare down a column than along a row.
+\item Shorten the headings, or spread each over two rows, with \mono{Distance} in the first and \mono{(1000 km)} under it. A long heading over short numbers is the most common cause of a wide table.
+\item Bring the columns closer together, or make the type smaller. Go down one size and no more: a table that needs a magnifying glass is still too big.
 \end{enumerate}
 
-For the last there are two settings. The space on each side of a column is \mono{tabcolsep}, which is six points unless you change it, and \verb|\small| makes the letters one size smaller. A pair of braces around the whole keeps the change from the rest of the document:
+// To come here, once the engine has them (long-tables): tables that go on from page to page, with their headings repeated.
+There is also a table that is too long. What \mono{tabular} makes is one piece, and no page ends inside it. If it does not fit in what is left of a page, it goes to the next one, and if it is taller than a whole page it runs off the foot, with a warning. Divide such a table yourself, at a place where the matter divides, and repeat the headings over the second part.
+
+For closer columns and smaller type there are two settings. The space on each side of a column is \mono{tabcolsep}, which is six points unless you change it, and \verb|\small| makes the letters one size smaller. A pair of braces around the whole keeps the change from the rest of the document:
 
 \begin{example}
 \begin{center}
 {\small \set tabcolsep {3pt}
 \begin{tabular}{l r r r}
 \toprule
-Moon & Across (km) & Radius (1000 km) & Time (days) \\
+Moon & Across (km) & Distance (1000 km) & Time (days) \\
 \midrule
 Io & 3,643 & 421.8 & 1.769 \\
 Europa & 3,122 & 671.1 & 3.551 \\
@@ -201,9 +201,6 @@ Europa & 3,122 & 671.1 & 3.551 \\
 \end{tabular}}
 \end{center}
 \end{example}
-
-// To come here, once the engine has them (long-tables): tables that go on from page to page, with their headings repeated.
-There is also a table that is too long. What \mono{tabular} makes is one piece, and no page ends inside it. If it does not fit in what is left of a page, it goes to the next one, and if it is taller than a whole page it runs off the foot, with a warning. Divide such a table yourself, at a place where the matter divides, and repeat the headings over the second part.
 
 \section{Pictures from Files}
 
@@ -217,17 +214,17 @@ If you have a photograph or a drawing as a file, \verb|\includegraphics| brings 
 \end{center}
 \end{example}
 
-The file is looked for beside your document. This book keeps its pictures in a folder named \mono{images}, and so the name begins with that. If a part of your document is in a file of its own, called in with \verb|\include|, the path still starts from the folder of the main file. Two kinds of file can be read. JPEG, whose names end in \mono{.jpg}, is what cameras make, and is right for photographs. PNG keeps every dot exactly as it was, and is right for drawings, maps, and pictures of a screen, whose sharp edges JPEG would smear. A picture of another kind must be converted to one of these first. A photograph taken with the camera on its side is set upright, if the camera noted how it was held.
+The file is looked for beside your document. This book keeps its pictures in a folder named \mono{images}, and so the name begins with that. If a part of your document is in a file of its own, called in with \verb|\include|, the path still starts from the folder of the main file. Two kinds of file can be read. JPEG, whose names end in \mono{.jpg} or \mono{.jpeg}, is what cameras make, and is right for photographs. PNG keeps every dot exactly as it was, and is right for drawings, maps, and pictures of a screen, whose sharp edges JPEG would smear. A picture of another kind must be converted to one of these first. A photograph taken with the camera on its side is set upright, if the camera noted how it was held.
 
-Give a \mono{height} or a \mono{width}, and the other follows from it. If you give both, the picture is stretched to fit them, which no lighthouse deserves. Pictures that stand side by side look best with the same height, as here. A picture that stands by itself is usually given a width, and it need not be in inches: \verb|[width=0.6\linewidth]| is six tenths of the line, whatever that is, and still right after you change the margins.
+Give a \mono{height} or a \mono{width}, and the other follows from it. If you give both, the picture is stretched to fit them, which no lighthouse deserves. Pictures that stand side by side look best with the same height, as here. The \verb|\quad| between these two is a space as wide as the type is high. A picture that stands by itself is usually given a width, and it need not be in inches: \verb|[width=0.6\linewidth]| is six tenths of the line, whatever that is, and still right after you change the margins.
 
 If you give no size at all, each dot of the file becomes one point, and a photograph of ordinary size will not fit on any page. Always say how large.
 
 \subsection{Enough Dots for Print}
 
-A picture file is a grid of colored dots, and has only so many of them. How large you can print it depends on how closely they must stand. For photographs the usual rule is 300 to the inch. The lighthouse above is 853 dots wide, so it can be 853 divided by 300, or about 2.8 inches wide, before it begins to look soft. A drawing in black and white shows its steps sooner, and wants 600 or more.
+A picture file is a grid of colored dots, and has only so many of them. How large you can print it depends on how closely they must stand. For photographs the usual rule is 300 to the inch. The lighthouse above is 853 dots wide, so it can be 853 divided by 300, or about 2.8 inches wide, before it begins to look soft. A drawing in black and white shows its steps sooner, and wants 600 or more. Printers differ, so ask yours.
 
-What looks sharp on a screen proves little, for a screen has far fewer dots to the inch than a printing press. Do the division for each picture before you send a book to the printer. If there are too few dots, make the picture smaller on the page or find a better copy. Enlarging the file in an editor adds dots, but nothing to see.
+What looks sharp on a screen proves little, because a screen has far fewer dots to the inch than a printing press. Do the division for each picture before you send a book to the printer. If there are too few dots, make the picture smaller on the page or find a better copy. Enlarging the file in an editor adds dots, but nothing to see.
 
 Too many do no harm on the page. They only make the PDF larger, since the whole of the file goes into it, however small you print it.
 
@@ -246,13 +243,20 @@ There is no option that cuts away part of a picture. Crop it in the program you 
 
 \section{Captions and Numbers}
 
-A table or a picture that the text speaks of needs a name. ``The photograph below'' is a poor one, since a week later the photograph may be on the next page. The environment \mono{figure} holds a picture and what belongs to it, and inside it \verb|\caption| gives the whole a number:
+A table or a picture that the text speaks of needs a name. ``The photograph below'' is a poor one, since a week later the photograph may be on the next page. So it gets a number, and under it or over it a caption. Mention every one of them at least once in the text. One that is never mentioned leaves the reader to guess why it is there.
+
+Write captions that can be read alone. Many readers look at the pictures first, and at the text only if a picture has caught them. Say what is to be seen, and add what cannot be guessed: a place, a date, whose photograph it is. A caption that fits on one line is centered, and a longer one is set as a paragraph.
+
+The caption of a table goes above it, and that of a figure below. The reason is how they are read. A picture is seen at once, and then one asks what it is. A table is read from the top, and one must know what it is about before its first row means anything.
+
+The environment \mono{figure} holds a picture and what belongs to it, and inside it \verb|\caption| gives the whole its number:
 
 \begin{placed}
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.75\linewidth]{images/station.jpg}
-  \caption{Sunrise behind the lighthouse at Cape Canaveral.}
+  \caption{Sunrise behind the lighthouse at Cape Canaveral,
+    October 2020. Photograph: NASA/Ben Smegelsky.}
   \label{fig:sunrise}
 \end{figure}
 \end{placed}
@@ -261,9 +265,9 @@ This time the result is not in a frame. It is a real figure of this book, with a
 
 Three small things in it are worth knowing. \verb|\centering| centers all that follows it, up to the end of the figure. The \mono{h} in brackets has to do with where the figure goes, and the next section explains it. And \verb|\label| comes \italic{after} the caption, because it is the caption that makes the number. Put before it, the label has nothing to name yet, and texish warns you.
 
-With the label you can speak of the figure from anywhere, as \autoref{ch:parts} does with sections: \verb|\autoref{fig:sunrise}| gives \autoref{fig:sunrise}, and goes on being right when you add another figure before it. Mention every figure at least once. One that is never mentioned leaves the reader to guess why it is there.
+With the label you can speak of the figure from anywhere, as \autoref{ch:parts} does with sections: \verb|\autoref{fig:sunrise}| gives \autoref{fig:sunrise}, and goes on being right when you add another figure before it.
 
-Tables work the same way, in the environment \mono{table}, and have numbers of their own:
+Tables work the same way, in the environment \mono{table}, and have numbers of their own. Write the caption where it is to stand, here before the table, and texish puts the space on the right side of it:
 
 \begin{placed}
 \begin{table}[h]
@@ -276,16 +280,12 @@ Tables work the same way, in the environment \mono{table}, and have numbers of t
   \midrule
   Io & 3,643 & 1.769 \\
   Europa & 3,122 & 3.551 \\
-  Ganymede & 5,268 & 7.155 \\
+  Ganymede & 5,262 & 7.155 \\
   Callisto & 4,821 & 16.689 \\
   \bottomrule
   \end{tabular}
 \end{table}
 \end{placed}
-
-The caption of a table goes above it, and that of a figure below. The reason is how they are read. A picture is seen at once, and then one asks what it is. A table is read from the top, and one must know what it is about before its first row means anything. Write it where it is to stand, and texish puts the space on the side where the picture or the table is.
-
-Write captions that can be read alone, for many readers look at the pictures first and at the text only if a picture has caught them. Say what is to be seen, and add what cannot be guessed: a place, a date, whose photograph it is. A caption that fits on one line is centered, and a longer one is set as a paragraph.
 
 A long document may have lists of its figures and its tables, as it has a table of contents. The commands are
 
@@ -302,7 +302,7 @@ Text can be cut anywhere between two lines, and a picture cannot be cut at all. 
 
 Printers solved this long ago by letting the picture go and the text stay. A figure that may move like this is called a \italic{float}. This is part of a small paper on the tides. The figure stands between two paragraphs in the file:
 
-\codefile lines:12-27 {tables-and-figures/floats.texish}
+\codefile lines:13-29 {tables-and-figures/floats.texish}
 
 \noindent Its two pages are shown in \autoref{fig:floats}.
 
@@ -326,7 +326,7 @@ That is what happens when you say nothing. A figure goes to the top of the page 
 
 So \verb|\begin{figure}[hb]| means here if it fits, and if not, at the foot of a page. An \mono{h} alone that does not fit goes to the top of the next page.
 
-Mostly, say nothing. Write the figure after the paragraph that first speaks of it, and leave the place to texish. The time to ask for \mono{h} is when the text goes through the thing step by step and would make no sense without it on the spot, as in this chapter. And do not argue about any of it while you are still writing. Every sentence that you add moves the page breaks, and yesterday's careful placing with them.
+Mostly, say nothing. Write the figure after the paragraph that first speaks of it, and leave the place to texish. The time to ask for \mono{h} is when the text goes through the thing step by step and would make no sense without it on the spot, as in this chapter. And do not argue about any of it while you are still writing. Every sentence that you add moves the page breaks, and yesterday's careful placing with them. Settle it once, when the words are done.
 
 Figures never pass one another. If one has to wait, those after it wait too, so that Figure 5 does not come before Figure 4. A few large ones in a row can thus end up some way behind their text. It helps to make them smaller, to spread them out, or to put two in one: several pictures may share a \mono{figure}, and one caption. The end of a chapter sets all those that are still waiting, so none strays into the next. Anywhere else \verb|\eject| does it, and ends the page there. The gentler \verb|\newpage| ends the page and lets the figures wait.
 
@@ -339,12 +339,15 @@ A tall, narrow picture alone in the middle of the page wastes the space on both 
 \use{float}
 \end{code}
 
-\noindent Then there is the environment \mono{wrapfigure}. It takes the side, \mono{l} for left or \mono{r} for right, and the width that the figure is to have:
+\noindent Then there is the environment \mono{wrapfigure}. Write it between two paragraphs, never within one. Keep it well under half the width of the page, because beside a wide picture the text gets a column so narrow that its words are pulled apart. And make sure that there is enough text to go beside it.
+
+The environment takes the side, \mono{l} for left or \mono{r} for right, and the width that the figure is to have:
 
 \begin{placed}
 \begin{wrapfigure}{r}{1.9in}
   \includegraphics[width=\linewidth]{images/lighthouse.jpg}
-  \caption{The tower at Cape Canaveral, moved in 1894.}
+  \caption{The tower at Cape Canaveral, October 2020.
+    Photograph: NASA/Ben Smegelsky.}
   \label{fig:tower}
 \end{wrapfigure}
 The lighthouse at Cape Canaveral was first lit in 1868. It is
@@ -354,7 +357,7 @@ away a little at a time, and after some years the water had
 come near enough to be a danger.
 
 So the tower was taken down, plate by plate, and put up again
-more than a mile inland. The work was done between 1893 and
+about a mile from the sea. The work was done in 1893 and
 1894, and the light has stood there since. When rockets came
 to the Cape, some fifty years later, they had a lighthouse
 for a neighbor.
@@ -368,8 +371,8 @@ the same.
 
 Inside it \verb|\linewidth| is the width of the figure, so the picture fills it exactly. The lines beside it are shorter, and as soon as they have passed its foot they are full again. Such a figure is no float. \autoref{fig:tower} stays with the paragraph it was written before, and if there is no room for it on the page, both go to the next.
 
-Three pieces of advice go with it. Write it between two paragraphs, never within one. Keep it well under half the width of the page, for beside a wide picture the text gets a column so narrow that its words are pulled apart. And make sure that there is enough text to go beside it. A new section, a listing, a framed box, or a figure or table with an \mono{h} begins below the picture, and if the text is short it leaves a hole. A small table or a formula stands beside it. One too wide for that runs across the picture, with a warning of an overfull line. Write \verb|\clearwrap| in front of it, and it begins below.
+Not everything can stand beside it. A new section, a listing, a framed box, or a figure or table with an \mono{h} begins below the picture, and if the text is short it leaves a hole. A small table or a formula stands beside it. One too wide for that runs across the picture, with a warning of an overfull line. Write \verb|\clearwrap| in front of it, and it begins below.
 
 For a small table there is \mono{wraptable}, which works the same way.
 
-You can now put on a page nearly everything that is not a paragraph. What remains is the kind of writing in which a single line can have a floor above and a floor below, with signs that grow to fit what they hold. That is mathematics, and the next chapter is about it.
+You can now put on a page nearly everything that is not a paragraph. What remains is the kind of writing in which a line is built upward and downward as well as along, with signs that grow to fit what they hold. That is mathematics, and the next chapter is about it.

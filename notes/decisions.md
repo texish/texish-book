@@ -63,5 +63,10 @@
 | 2026-12-25 | The sundial book has a diagram in picture mode: the stick, its circle and the tip of its shadow, computed for each quarter of an hour. Chapter 9 shows the page and how the file is called in; Chapter 14 is to build the drawing step by step | author's idea |
 | 2026-12-26 | Chapter 4 teaches the columns `l r c S p X`, `\cmidrule`, `\\[5pt]` and `\multicolumn`, with `\rowcolors` and `>{\raggedright}` in a sentence each. `\multirow`, `m`, `b`, `@{…}` and `\noalign` are left to Appendix B | Claude |
 | 2026-12-26 | Chapter 4: `textfraction`, `bottomfraction` and `\suppressfloats` are not named there; Chapter 7 has what a reader needs of them | Claude |
+| 2026-12-26 | Chapter 4: the captions of its photographs name the month and the photographer, October 2020 and NASA/Ben Smegelsky, as the chapter tells the reader to do | the director |
+| 2026-12-26 | Chapter 4: Ganymede is 5,262 km across (JPL's table of satellites), not the older 5,268 | the proofreader |
+| 2026-12-26 | Chapter 4: the tide curve is drawn with type of 15 points on a sheet 4.6 inches wide, so that its labels come out at 10 points where it is used at 3 inches and at 6 in the small paper of Figure 4.2. Its axis is in meters, with the wave of the Moon taken as one meter | Claude |
+| 2026-12-26 | Chapter 4: the small paper on tides finds its picture as `images/tide-curve.png`, as a reader's would, through a link `images` beside its source | the proofreader's suggestion |
+| 2026-12-26 | Chapter 4: advice on captions, and on a picture beside text, stands before the examples, so that the pages fill and each figure stays by its source | the proofreader's suggestion |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
