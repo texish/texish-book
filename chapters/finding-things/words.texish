@@ -1,8 +1,6 @@
-// The small page that shows two words of a glossary.
+// Words explained in a glossary at the end. Set on a sheet of 6 by 9 inches, and shown in the chapter as a part of it.
 \use{document}
 \use{glossary}
-\geometry paper:5.1x2.05 margin:0.25in top:0.1in
-\def footline {}
 
 // tag::text[]
 \include{terms.texish}

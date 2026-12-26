@@ -1,17 +1,15 @@
-// The small page that shows citations by number.
+// Citations by number. Set on a sheet of 6 by 9 inches, and shown in the chapter as a part of it.
 \use{document}
 \use{bibliography}
-\geometry paper:5.1x2.85 margin:0.25in top:0.1in
-\def footline {}
 \bibliographydata{worms.bib}
 
 // tag::text[]
 \citationscheme{numeric}
 
-Darwin first wrote about worms in a short paper
-\cite{darwin1840}. His book came forty years later
-\cite[p.~305]{darwin1881}. In an orchard, \citet{vanrhee1977}
-studied what they do for the trees.
+Forty years after an early paper on worms \cite{darwin1840},
+Darwin put their work at more than ten tons of earth an acre
+in a year \cite[305]{darwin1881}. \Citet{vanrhee1977} studied
+what they do for the trees of an orchard.
 
 \printbibliography
 // end::text[]
