@@ -17,7 +17,7 @@ fonts=${fonts:A}
 [[ -f $source/avin.hocon ]] || { echo "no texish checkout at $source"; exit 1 }
 [[ -d $fonts ]] || { echo "no fonts at $fonts"; exit 1 }
 mkdir -p $here/.engine/bin $here/.engine/share/texish
-for part in packages hyphenation grammars; do ln -sfn $source/$part $here/.engine/share/texish/$part; done
+for part in packages hyphenation grammars words; do ln -sfn $source/$part $here/.engine/share/texish/$part; done
 ln -sfn $fonts $here/.engine/share/texish/fonts
 cd $source
 avin build . -o $here/.engine/bin/texish -O2
