@@ -36,3 +36,13 @@ whole runt
 whole mended
 made parts
 pdftoppm -png -r 600 -singlefile $work/parts.pdf parts
+whole sideways
+# The sheet of a page with a bleed, the page as it is cut, and one without a bleed, cut 4.5 points off to the right and
+# down. The sheet of the last has 24 points of paper around the page. In colors.
+made edge
+pdftoppm -png -r 300 -singlefile $work/edge.pdf edge-sheet
+$engine -t png -r 300 -o edge-cut.png edge.texish
+sed 's/bleed:0.125in //' edge.texish > edge-none.texish
+trap 'rm -rf $work $here/edge-none.texish' EXIT
+made edge-none
+pdftoppm -png -r 300 -singlefile -x 119 -y 119 -W 1650 -H 2550 $work/edge-none.pdf edge-off

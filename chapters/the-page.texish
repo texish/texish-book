@@ -45,9 +45,7 @@ This is a new form of argument: a word, a colon and a value, with no braces. You
 
 The option \mono{-p}, which you met with the paper on the tides, sets the paper for one run from the command line. The size of a book is part of the book, so write it in the file.
 
-A letter goes out on the paper it was printed on. A book does not. It is printed on larger sheets, which are folded or stacked, bound, and then cut on three sides, and the size that is left after the cutting is called the \italic{trim}. That is the size you give to texish. The printer takes care of the larger sheet.
-
-// To come here, once bleed is in the engine: except in one case, that of pictures that run to the edge.
+A letter goes out on the paper it was printed on. A book does not. It is printed on larger sheets, which are folded or stacked, bound, and then cut on three sides, and the size that is left after the cutting is called the \italic{trim}. That is the size you give to texish. The printer takes care of the larger sheet. Only when a color or a picture is to reach the edge of the page do you need to know more, and that is in \autoref{sec:odd}.
 
 Ask the printer for the sizes on offer before you begin. After that, choose by the hand and by the text. A novel is held in one hand and wants to be small. A book with tables, listings or wide pictures needs a page they fit on. Paper is the one decision in this chapter that you should not put off, because everything else is measured from it.
 
@@ -294,7 +292,7 @@ So write first, and let the pages fall as they will. Correct the text, have it r
 
 Some of the commands you can write at any time. With \verb|\keeptogether|, \verb|\needspace| and \verb|\cleardoublepage| you say what you want and not where the page is to end, so they remain true whatever happens to the text around them. When you have the choice, use one of these.
 
-\section{Sideways}\label{sec:odd}
+\section{Sideways, and to the Edge}\label{sec:odd}
 
 A page lying on its long side is called \italic{landscape}, and one standing up is \italic{portrait}. For a whole document it is one word more:
 
@@ -304,14 +302,42 @@ A page lying on its long side is called \italic{landscape}, and one standing up 
 
 This is good for a wall calendar, a certificate, or a table that is all the document has. It is bad for text, whose lines would be more than nine inches long. If there must be text, set it in two or three columns.
 
-// To come here, once the engine has \landscape: a single table that is too wide for an upright book. The rows of one, a
-// year of sowing and picking, are in the-page/calendar.texish. Say that the rows are in that file, turn every such page
-// the same way, against the clock, and leave the head and the folio of the other pages upright.
-//
-// \subsection*{Ink to the Edge}
-// To come here, once the engine has bleed, trim marks and trim boxes: what bleed is, and how a page gets it. Many
-// printers want none at the spine, so ask; most printers of books want no marks. Without ink at the edge, a reader can
-// forget all this and give the printer the trim. The section is then to be named Sideways, and to the Edge.
+More often it is one table that is too wide, in a book that is otherwise upright. Give it to \verb|\landscape|, and it gets a page of its own on which it lies on its side:
+
+\codefile region:sideways {the-page/sideways.texish}
+
+\noindent The rows are in a file of their own, to keep the example short. Within the braces a line is as long as the text of a page is high, and you write there what you would write anywhere else. \autoref{fig:sideways} is the result.
+
+\pagespread{5in}{sideways}{fig:sideways}{A table on its side. The text that comes after it in the file has filled the page before.}
+
+The head and the folio of page 25 are where they are on every other page. Only the table is turned, counterclockwise, so that its top is at the left. Texish turns all such pages this way, those on the left and those on the right, so that a reader who leafs through several of them can hold the book one way. The text goes on without a gap, as it does with a figure, so refer to the table by its number.
+
+Still, a reader has to turn the book, and will not do it for something of little use. Try first what \autoref{ch:tables} says about wide tables.
+
+\subsection*{Ink to the Edge}
+
+All the pages so far are white at their edges. A cover often has color there, and so has a photograph that fills its page, and then it matters how a book is cut. Many sheets lie under the blade together, some of them have shifted a little, and the cut may miss its line by as much as a sixteenth of an inch. If the color ends exactly where the page does, some copies will have a thin white line at the edge.
+
+The remedy is to print the color beyond the edge and to cut through it. The part that is cut off is called the \italic{bleed}. Most printers ask for an eighth of an inch, which is twice what the cut may miss. Here is the front cover of the garden book, set for such a printer. The whole cover, with its back and its spine, waits for \autoref{ch:book}.
+
+\codefile region:edge {the-page/edge.texish}
+
+\noindent \verb|\frontcover| makes a page without margins, in the color that stands in brackets. That chapter explains it and the lines in its braces, so pass over them for now. What matters here is the line with \verb|\geometry|. With \mono{bleed:0.125in} texish sets the page on a larger sheet and keeps what is drawn up to an eighth of an inch beyond the page. The page is as large as before, and nothing on it has moved. With \mono{marks:on} there are \italic{crop marks} at the corners, short lines that show where to cut.
+
+\def edgepicture wide file {\sheetframe{\includegraphics[width=\wide]{chapters/the-page/\file.png}}}
+\begin{figure}[h]
+  \centerline{\edgepicture{120.7pt}{edge-sheet}\hskip 8pt\raise 7.3pt\hbox{\edgepicture{107pt}{edge-cut}}\hskip 8pt\raise 7.3pt\hbox{\edgepicture{107pt}{edge-off}}}
+  \caption{At the left, the sheet for the printer. In the middle, the page that is cut from it. At the right, a page without a bleed. The cut fell a little too far down and to the right, and left white at the foot and at the right edge.}
+  \label{fig:edge}
+\end{figure}
+
+The sheet is at the left of \autoref{fig:edge}. The green runs on by itself, because it is the color of the whole page. What you draw or place yourself you must make large enough: the orange circle goes well past the edge, and a photograph would have to be an eighth of an inch larger than the page on each side that is cut. The left side of this sheet has no bleed, for that is where the spine is, and nothing is cut there. If your printer wants one there too, add \mono{innerbleed:0.125in}.
+
+If one page of a book needs a bleed, all of them get it. Write \mono{bleed:0.125in} in the \verb|\geometry| at the head of the file. The pages with white edges are then on the larger sheet too, as the printer expects.
+
+The cut can also miss inward. So keep words, and anything that must not be lost, at least a quarter of an inch inside the edge.
+
+On the screen of \mono{texish --view}, and in a PNG, you see the page as it will be after the cut. The larger sheet is only in the PDF. Ask the printer how wide the bleed is to be, and whether to leave the marks out. Many want none, because the PDF also records where the page ends, and their programs can read that. Then leave out \mono{marks:on} and keep the bleed. And if nothing in your book touches an edge, you need neither. Send the pages as they are.
 
 \section{Before You Print}
 

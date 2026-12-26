@@ -1,0 +1,40 @@
+// The two small pages shown in the section on tables that are too big. pages.zsh takes their pictures.
+\use{document}
+\geometry paper:3.9x4.6 margin:0.4in
+
+\section{Moons and Telescopes}
+Until 1610 people knew of one moon, their own. The telescope
+added those of \autoref{tab:found} before 1900. The last of
+them was found on a photograph.
+
+\begin{longtable}{l l l l}
+\caption{Moons found from 1610 to 1899.}
+\label{tab:found}
+\toprule
+Found & Moon & Of & By \\
+\midrule
+1610 & Io & Jupiter & Galileo \\
+1610 & Europa & Jupiter & Galileo \\
+1610 & Ganymede & Jupiter & Galileo \\
+1610 & Callisto & Jupiter & Galileo \\
+1655 & Titan & Saturn & Huygens \\
+1671 & Iapetus & Saturn & Cassini \\
+1672 & Rhea & Saturn & Cassini \\
+1684 & Tethys & Saturn & Cassini \\
+1684 & Dione & Saturn & Cassini \\
+1787 & Titania & Uranus & Herschel \\
+1787 & Oberon & Uranus & Herschel \\
+1789 & Enceladus & Saturn & Herschel \\
+1789 & Mimas & Saturn & Herschel \\
+1846 & Triton & Neptune & Lassell \\
+1848 & Hyperion & Saturn & Bond, Lassell \\
+1851 & Ariel & Uranus & Lassell \\
+1851 & Umbriel & Uranus & Lassell \\
+1877 & Deimos & Mars & Hall \\
+1877 & Phobos & Mars & Hall \\
+1892 & Amalthea & Jupiter & Barnard \\
+1899 & Phoebe & Saturn & Pickering \\
+\bottomrule
+\end{longtable}
+
+The next was found in 1904, and it was Jupiter's sixth.
