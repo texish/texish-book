@@ -6,22 +6,26 @@
 \def sheetframe content {\set fboxsep {0.5pt}\set fboxrule {0.5pt}\fcolorbox{#b0b0b0}{white}{\content}}
 \def sheet wide file {\centerline{\sheetframe{\includegraphics[width=\wide]{chapters/the-page/\file.png}}}}
 \def onesheet wide file name words {
-  \figure[h]{\sheet{\wide}{\file}\caption{\words}\label{\name}}
+  \begin{figure}[h]
+    \sheet{\wide}{\file}\caption{\words}\label{\name}
+  \end{figure}
 }
 \def twotops wide file name words {
-  \figure[h]{\sheet{\wide}{\file-1}\vskip 6pt\sheet{\wide}{\file-2}\caption{\words}\label{\name}}
+  \begin{figure}[h]
+    \sheet{\wide}{\file-1}\vskip 6pt\sheet{\wide}{\file-2}\caption{\words}\label{\name}
+  \end{figure}
 }
 // Pages in two rows have a line between these, too: \tworows before them, in a group.
 \def acrossspread wide {}
 \def tworows {\def acrossspread wide {\rlap{\raise\calc{sheetheight / 2}\hbox{\textcolor{#b0b0b0}{\vrule width:\wide height:0.5pt}}}}}
 \def pagespread wide file name words {
-  \figure[h]{
+  \begin{figure}[h]
     \setbox sheetbox \hbox{\includegraphics[width=\wide]{chapters/the-page/\file.png}}
     \set sheetheight {\ht sheetbox}
     \centerline{\sheetframe{\rlap{\box sheetbox}\acrossspread{\wide}\hbox to:\wide {\hss\textcolor{#b0b0b0}{\vrule width:0.5pt height:\sheetheight}\hss}}}
     \caption{\words}
     \label{\name}
-  }
+  \end{figure}
 }
 
 Open any book you like to read, and look at it without reading. You see two gray blocks of text with white around them, a line of small type above, and a number in the corner. Somebody decided how wide the white is on each side, and where the number goes, and what happens when a paragraph has one line too many for the page. This chapter is about those decisions.

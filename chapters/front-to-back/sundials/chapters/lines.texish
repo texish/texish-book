@@ -8,7 +8,7 @@ The lines are not evenly spaced. On a flat plate at latitude $\phi$, the line fo
 $$ \tan\theta = \sin\phi \, \tan(15^\circ h). $$
 \autoref{tab:angles} gives the angles for two latitudes. The hours before noon have the same angles on the other side.
 
-\table[h]{
+\begin{table}[h]
 \caption{Angles of the hour lines, in degrees}\label{tab:angles}
 \centering
 \begin{tabular}{rrr}
@@ -23,7 +23,7 @@ Hour & Latitude 40 & Latitude 52 \\
 6 & 90.0 & 90.0 \\
 \bottomrule
 \end{tabular}
-}
+\end{table}
 
 \begin{exercise}
 At which latitude would the lines be evenly spaced?

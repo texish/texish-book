@@ -22,11 +22,11 @@ after. A line from the stick to the point halfway between the
 two runs north, as Figure~\ref{fig:circle} shows from above.
 
 // tag::figure[]
-\figure[h]{
+\begin{figure}[h]
   \centerline{\include{drawings/circle.texish}}
   \caption{Finding north with a stick and a circle}
   \label{fig:circle}
-}
+\end{figure}
 // end::figure[]
 
 // tag::exercise[]
