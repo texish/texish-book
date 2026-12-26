@@ -4,7 +4,7 @@ A proposal, to be changed freely. For someone who writes and wants good pages: n
 
 ## Part I. Writing
 
-1. **A First Document**: from an empty file to a page, and what an error looks like. *Drafted.*
+1. **A First Document**: from an empty file to a page, what an error looks like, and the window of `texish --view`. *Drafted.*
 2. **Paragraphs and Words**: spaces, dashes, quotations, emphasis, ties, hyphenation, languages, how a paragraph is broken.
 3. **The Parts of a Paper**: titles, sections, lists, quotations, footnotes, cross-references, contents.
 4. **Tables and Figures**: tables, images, captions, floats, text beside a picture. *Drafted.*
@@ -23,7 +23,7 @@ A proposal, to be changed freely. For someone who writes and wants good pages: n
 11. **Macros**: definitions, arguments, groups, where a space is set.
 12. **Values and Decisions**: variables, arithmetic, conditions, loops, sequences, maps, strings.
 13. **Boxes and Glue**: the model underneath, horizontal and vertical lists, rules, leaders.
-14. **Pictures**: drawing with coordinates, paths, text in a picture, computed drawings.
+14. **Pictures**: drawing with coordinates, paths, text in a picture, computed drawings. Built around the noon-mark diagram of the sundial book (`chapters/front-to-back/sundials/drawings/circle.texish`).
 15. **Writing a Package**: from a macro that is used twice to a package that others use.
 
 ## Part IV. The Packages
@@ -44,4 +44,4 @@ A proposal, to be changed freely. For someone who writes and wants good pages: n
 
 ## What waits
 
-Final line and page breaks, the cover, the index's page numbers and proofs wait for text shaping. The preview window (`texish --view`) belongs in Chapter 1 once it exists.
+Final line and page breaks, the cover, the index's page numbers and proofs wait for text shaping.

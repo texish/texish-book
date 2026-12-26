@@ -1,0 +1,20 @@
+\use{document}
+
+\title{Notes on the Tides}
+\author{Ann Shore}
+\date{June 2026}
+\maketitle
+
+\section{What Moves the Water}
+The Moon pulls harder on the near side of the Earth than on
+the far side, and the sea answers.
+
+\section{When to Expect It}
+High water comes about fifty minutes later each day. How high
+it comes depends on several things:
+
+\begin{itemize}
+\item the phase of the Moon;
+\item the shape of the coast;
+\item the wind and the pressure of the air.
+\end{itemize}

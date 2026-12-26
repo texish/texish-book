@@ -1,0 +1,7 @@
+// The Kitchen Garden, a small book: its page, and its type.
+\use{book}
+\title{The Kitchen Garden}
+\geometry paper:digest inner:0.75in outer:1in top:0.9in bottom:1in
+\def docfont {ebgaramond}
+\font \docfont 11 regular
+\set baselineskip {13.5pt}

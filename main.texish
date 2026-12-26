@@ -14,6 +14,13 @@ Draft. Set with texish.}
 
 \mainmatter
 \include{chapters/first-document.texish}
+\include{chapters/paragraphs.texish}
+\include{chapters/parts-of-a-paper.texish}
 \include{chapters/tables-and-figures.texish}
+\include{chapters/mathematics.texish}
+\include{chapters/code.texish}
+\include{chapters/the-page.texish}
+\include{chapters/type.texish}
+\include{chapters/front-to-back.texish}
 
 {\include{covers/back.texish}\thebackcover}

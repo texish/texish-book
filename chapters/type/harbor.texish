@@ -1,0 +1,19 @@
+\use{document}
+
+// The faces, and the text.
+\def docfont {alegreya}
+\def headingfont {cinzel}
+\font \docfont 11 regular
+\set baselineskip {14pt}
+
+// Headings: centered, in one dark blue.
+\def sectionstyle {\font \headingfont 12 semibold\color{#1f3a5f}}
+\def subsectionstyle {\font \docfont 11 italic\color{#1f3a5f}}
+\set sectionabove {16pt plus 4pt minus 2pt}
+\set sectionbelow {4pt plus 1pt}
+\def sectionlayout num title {
+  \centerpar{\sectionstyle\ifgiven{\num}{\num\quad}{}\title}
+}
+
+// Captions a little smaller than the text.
+\addto captionstyle {\fontsize{0.9em}}

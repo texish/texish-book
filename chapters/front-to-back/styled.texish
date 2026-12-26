@@ -1,0 +1,18 @@
+\include{sundials/look.texish}
+\include{sundials/labels.texish}
+// tag::style[]
+\def chapterstyle {\font cinzel 19 regular \color{#1f3a4d}}
+\def chapternumberstyle {\font \docfont 11 italic}
+\set chapterabove {48pt}
+\def chapterlayout num title {
+  \ifgiven{\num}{
+    \centerpar{\chapternumberstyle\chaptername \num}
+    \vskip 6pt
+  }{}
+  \centerpar{\chapterstyle\title}
+}
+// end::style[]
+\mainmatter
+\setcounter{chapter}{1}
+\set pageno {5}
+\include{sundials/chapters/clock.texish}
