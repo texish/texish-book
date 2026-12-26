@@ -17,7 +17,7 @@
 }
 // Pages in two rows have a line between these, too: \tworows before them, in a group.
 \def acrossspread wide {}
-\def tworows {\def acrossspread wide {\rlap{\raise\calc{sheetheight / 2}\hbox{\textcolor{#b0b0b0}{\vrule width:\wide height:0.5pt}}}}}
+\def tworows {\def acrossspread wide {\rlap{\raise{sheetheight / 2}\hbox{\textcolor{#b0b0b0}{\vrule width:\wide height:0.5pt}}}}}
 \def pagespread wide file name words {
   \begin{figure}[h]
     \setbox sheetbox \hbox{\includegraphics[width=\wide]{chapters/the-page/\file.png}}
