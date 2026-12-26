@@ -1,0 +1,5 @@
+Warning: bar.texish: \score: bar 2 lasts 5/4, and the time is 
+4/4 (line 5, column 1):
+\score{c | f4. f8 f a | g4. f8 g r8 a8 a | f2. |.}
+^
+

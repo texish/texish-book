@@ -81,7 +81,7 @@ A chapter in prose has more to it. Luke 15 begins like this:
 
 \codefile[lines:2143-2155]{scripture/luke.usfm}
 
-\noindent \verb|\p| begins a paragraph. In a translation the paragraphs are what divides the text, and the verses are only counted along them. \verb|\s1| is a heading. The World English Bible has none in Luke. The three in this chapter were added for the booklet: \italic{The Lost Sheep}, \italic{The Lost Coin} and \italic{The Lost Son}. To have them in your copy, type a line with \verb|\s1| and the heading above the \verb|\p| that stands before verse 3, verse 8 and verse 11. A heading is no change to the text, as long as the booklet says that it is not the translation's.
+\noindent \verb|\p| begins a paragraph. In a translation the paragraphs are what divides the text, and the verses are only counted along them. \verb|\s1| is a heading. The World English Bible has none in Luke. The three in this chapter were added for the booklet: \italic{The Lost Sheep}, \italic{The Lost Coin} and \italic{The Lost Son}. To have them in your copy, type a line with \verb|\s1| and the heading above the \verb|\p| that stands before verses 3, 8 and~11. A heading is no change to the text, as long as the booklet says that it is not the translation's.
 
 Then there are markers in pairs. What stands between \verb|\wj| and \verb|\wj*| is what Jesus says. The same name with a star closes the pair.
 
@@ -99,7 +99,11 @@ The red is a custom that began in America in 1899, and many readers expect it. O
 
 \section{Changing the Look}
 
-Everything you see on these pages has a name, and the name is made from the marker: \mono{usfm}, then the marker, then the word for what you want to change. After \autoref{ch:type} you can nearly guess them. The style of a section's heading, \verb|\s|, is \verb|\usfmsstyle|, and the space above it \mono{usfmsabove}. Here are some changes, to be written between \verb|\geometry| and \verb|\usfm|:
+Everything you see on these pages has a name, and the name is made from the marker: \mono{usfm}, then the marker, then the word for what you want to change. After \autoref{ch:type} you can nearly guess them. The style of a section's heading, \verb|\s|, is \verb|\usfmsstyle|, and the space above it \mono{usfmsabove}.
+
+The style says how the letters look, and \mono{usfmsalign} where the heading stands: \mono{left}, \mono{center} or \mono{right}. Nearly every heading has such a setting, named after its marker. All levels of a heading, \verb|\s1| and \verb|\s2|, look the same and share these settings. If you only want to add something to a style, such as a color, use \verb|\addto|, and what was there remains.
+
+Here are some changes, to be written between \verb|\geometry| and \verb|\usfm|:
 
 \codefile region:look {scripture/look.texish}
 
@@ -107,9 +111,7 @@ Everything you see on these pages has a name, and the name is made from the mark
 
 \scripturepair{2.42in}{look-luke}{look-psalm}{fig:look}{Luke 15 and Psalm 23 with another look.}
 
-With the first line the words of Jesus are no longer red. If you want them in another color, leave that line out and set \mono{usfmwjcolor}. \mono{usfmcsep} is the space between the number of a chapter and the text, and \verb|\usfmcstyle| says how the number looks. It names no size. The number is as tall as the lines it spans, which are two unless you \verb|\set usfmclines| to something else. For the numbers of the verses there is \verb|\usfmversestyle|, a whole \verb|\font| command. A color lets them be light and still be found.
-
-The style of a heading says how its letters look, and \mono{usfmsalign} where it stands: \mono{left}, \mono{center} or \mono{right}. Nearly every heading has such a setting, named after its marker. All levels of a heading, \verb|\s1| and \verb|\s2|, look the same and share these settings. If you only want to add a color to a style, use \verb|\addto|, as with the number of the chapter, and what was there remains.
+With the first line the words of Jesus are no longer red. If you want them in another color, leave that line out and set \mono{usfmwjcolor}. \mono{usfmcsep} is the space between the number of a chapter and the text, and \verb|\usfmcstyle| says how the number looks. It gets a color added here, and names no size. The number is as tall as the lines it spans, which are two unless you \verb|\set usfmclines| to something else. For the numbers of the verses there is \verb|\usfmversestyle|, a whole \verb|\font| command. A color lets them be light and still be found.
 
 In poetry, \mono{usfmqindent} is how far the lines of the first level are set in, and \mono{usfmqlevelindent} what each further level adds. On a narrow page make both small. The psalm now begins at the margin, and has more room for its long lines. The rest of a line that runs over goes in one and a half times \mono{usfmqlevelindent}, or as far as you say with \mono{usfmqhang}.
 
