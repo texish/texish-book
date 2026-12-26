@@ -42,7 +42,7 @@ The twelve notes of the octave rise in equal steps, so the note
 $n$ steps above $f_0$ has the frequency $f_n = 2^{n/12} f_0$.
 \end{example}
 
-Each of the two takes one character, or one command such as \verb|\pi|. If more than that is to be raised, put braces around it all, as around \mono{n/12} here. Forgetting them is the commonest slip in mathematics, and the easiest to miss, for \verb|$2^10$| is no error. It gives $2^10$. If you forget only the second brace, as in \verb|$2^{10$|, texish stops with \mono{Unexpected end of input in group}, and marks the first.
+Each of the two takes one character, or one command such as \verb|\pi|. If more than that is to be raised, put braces around it all, as around \mono{n/12} here. Forgetting them is the commonest slip in mathematics, and the easiest to miss, for \verb|$2^10$| is no error. It gives $2^10$. If you forget only the second brace, as in \verb|$2^{10$|, texish marks the first and stops: \mono{the brace opened here is never closed}.
 
 A letter can have both kinds of script, in either order: \verb|$x_1^2$| and \verb|$x^2_1$| both give $x_1^2$. A script may have a script too: \verb|$2^{2^n}$| gives $2^{2^n}$. A prime is an apostrophe, so \verb|$f'(x)$| gives $f'(x)$.
 
@@ -129,7 +129,6 @@ $\Gamma$, $\Delta$, $\Theta$, $\Sigma$, $\Phi$, $\Omega$.
 
 The letter phi has two shapes, and \verb|\phi| gives the other, $\phi$. There is no command for a capital alpha, or for any other capital that looks like one of ours. The signs have names too, and most are easy to guess. The table has the ones you will want first.
 
-\medskip
 \begin{center}
 \begin{tabular}{l l l l l l}
 $\le$ & \verb|\le| & \qquad $\times$ & \verb|\times| & \qquad $\in$ & \verb|\in| \\
@@ -140,9 +139,8 @@ $\equiv$ & \verb|\equiv| & \qquad $\infty$ & \verb|\infty| & \qquad $\cap$ & \ve
 $\sim$ & \verb|\sim| & \qquad $\partial$ & \verb|\partial| & \qquad $\forall$ & \verb|\forall| \\
 \end{tabular}
 \end{center}
-\medskip
 
-These names, and most of the others in this chapter, are known only inside a formula. If texish tells you that \verb|\alpha| is an unknown command, you have probably spelled it correctly and left out the dollar signs.
+These names, and most of the others in this chapter, are known only inside a formula. If texish tells you that \verb|\alpha| is only allowed in math mode, you have left out the dollar signs.
 
 If your keyboard can type the sign itself, a $≤$ or a $∈$, you may do that instead. Do not use the letter \mono{x} for a multiplication sign, or an asterisk, which gives a star in the middle of the line, as in $a * b$.
 
@@ -361,7 +359,7 @@ Inside \verb|\text| you are back in ordinary writing, so a formula there needs i
 
 \section{Several Lines, and Numbers}\label{sec:aligned}
 
-A calculation goes from step to step, and the eye follows it down the equals signs. They should stand one under another. The environment \mono{align*} does that. It makes a display by itself, so it takes no dollar signs, and you mark the place to be lined up with an ampersand. That place is before the \italic{relation}, the equals sign or whatever stands in its stead, and a line that continues the one above begins with the ampersand. Both the ampersand and the two backslashes belong to such environments. A plain display, between double dollars, is a single line and has no use for them.
+A calculation goes from step to step, and the eye follows it down the equals signs. They should stand one under another. The environment \mono{align*} does that. It makes a display by itself, so it takes no dollar signs, and you mark the place to be lined up with an ampersand. That place is before the \italic{relation}, the equals sign or whatever stands in its stead, and a line that continues the one above begins with the ampersand. Both the ampersand and the two backslashes belong to such environments. A plain display, between double dollars, is a single line. Put either of them in one, and texish stops with an error that sends you to \mono{align*}.
 
 How much should you show? A reader who must guess what happened between two lines is lost, and one who is shown that $2 + 3$ is $5$ stops reading.
 

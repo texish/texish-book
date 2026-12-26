@@ -63,7 +63,6 @@ Nothing in that figure was placed by eye. The file works out where the tip of th
 
 A book has three divisions, and each has a command that begins it. The \italic{front matter} is everything before the text proper, the \italic{main matter} is the text, and the \italic{back matter} is what follows it. The order inside them has been settled by long custom, and readers rely on it without knowing that they do:
 
-\medskip
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -93,7 +92,6 @@ Colophon & \verb|\chapter*{Colophon}| & you care how it was made \\
 \bottomrule
 \end{tabular}
 \end{center}
-\medskip
 
 There is sense in the order. What introduces the book comes first, from the plainest page to the fullest. What readers look things up in stands at the two ends, where a hand finds it without searching: the contents near the front cover, the index near the back one. The solutions, the notes and the sources stand in the order in which the text is likely to send someone to them.
 
@@ -314,8 +312,7 @@ The book you are reading is kept in the same way. Its main file has the covers, 
 There comes a day when the text is finished. Do not send the file that evening. Set the whole book once more, from the main file with no \verb|\include| put aside, and go through this list:
 
 \begin{enumerate}
-\item Texish gives no warning, or none that you have not looked into and understood.
-\item There is no \mono{??} in the PDF. Search for it.
+\item Texish gives no warning, or none that you have not looked into and understood. Every \mono{??} in the text has one.
 \item The size of the page is the one you ordered, and the inside and the cover are two files.
 \item The number of pages is what the spine was reckoned from. If you have added a page since, ask for the width again.
 \item The title, the subtitle and the author's name are the same wherever they stand, on the cover, the spine, the title page and the copyright page, letter by letter.

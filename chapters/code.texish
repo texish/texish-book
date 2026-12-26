@@ -19,7 +19,7 @@ would print them with \verb|printf("%d\n", days)|.
 Count the files with \verb!ls | wc -l!.
 \end{example}
 
-\verb|\mono| takes an ordinary argument, in braces, and in it texish goes on reading as usual. Commands still work there, so a brace, a dollar sign and a backslash have to be written as you would write them in a sentence: \verb|\{|, \verb|\$| and \verb|\\|. A tilde becomes a space, as it does between words. Hyphens and quotation marks, on the other hand, are left alone in typewriter type. The two hyphens of \mono{python3 --version} do not become a dash, which would be wrong in a command.
+\verb|\mono| takes an ordinary argument, in braces, and in it texish goes on reading as usual. Commands still work there, so a brace, a dollar sign and a backslash have to be written as in a sentence, \verb|\{|, \verb|\$| and \verb|\textbackslash|. A tilde becomes a space, as it does between words. Hyphens and quotation marks, on the other hand, are left alone in typewriter type. The two hyphens of \mono{python3 --version} do not become a dash, which would be wrong in a command.
 
 Use \verb|\mono| for plain names and \verb|\verb| for anything with odd characters in it. Both can stand in a heading, a footnote, a caption or a table.
 

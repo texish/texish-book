@@ -32,8 +32,12 @@ cp -R $here/ $work/copy
 said() {
   local file=$1
   shift
-  local text=$(cd $work/copy && $engine ${@:2} 2>&1 || true)
+  local text=$(cd $work/copy && $engine ${@:2} 2>&1)
   print -r -- "\$ $*"$'\n'"$text" > $here/$file.out
 }
 said part texish north-coast.texish
 said late-tide texish -p 6x9 late-tide.texish
+said harbors texish harbors.texish
+# This one is too long for the page, and is folded.
+text=$(fold -s -w 62 $here/harbors.out | sed 's/ *$//')
+print -r -- "$text" > $here/harbors.out

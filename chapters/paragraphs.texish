@@ -158,10 +158,10 @@ gar\c{c}on, Troms\o{}, C\ae{}sar
 
 A few signs have names: \verb|\copyright| for \copyright, \verb|\textdegree| for \textdegree, \verb|\pounds| for \pounds, \verb|\S| for the \S\ of a legal paragraph, \verb|\dag| for \dag. For everything else there is \verb|\char| with the number of the character in Unicode, the catalog of all the world's characters. \verb|\char{8364}| is \char{8364}, the euro.
 
-A handful of characters have work to do in the source, and so do not print when you type them. These are the backslash, the two braces, the dollar sign and the tilde. Put a backslash in front of one to see it on the page:
+A handful of characters have work to do in the source, and so do not print when you type them. These are the backslash, the two braces, the dollar sign and the tilde. Put a backslash in front of one to see it on the page. Only the backslash itself needs a name, \verb|\textbackslash|, because two of them end a line:
 
 \begin{example}
-\\ \{ \} \$ \~
+\textbackslash{} \{ \} \$ \~
 \end{example}
 
 Two slashes have work to do as well. They begin a \italic{comment}, a note to yourself, which runs to the end of the line and does not reach the page:
@@ -171,7 +171,7 @@ High water was at noon.  // check this against the almanac
 The boats left an hour later.
 \end{example}
 
-To print them, put them in braces: \verb|{//}| gives {//}. Watch for them in a web address, where they would take the rest of the line with them, and without a warning. The command \verb|\url| takes an address as it is, prints it in typewriter type, and makes it a link in the PDF: \verb|\url{https://example.org/tides}|.
+To print them, put them in braces: \verb|{//}| gives {//}. Those of a web address stand after a colon, and there texish leaves them alone. An address is better given to a command all the same. \verb|\url| takes it as it is, prints it in typewriter type, and makes it a link in the PDF: \verb|\url{https://example.org/tides}|.
 
 Apart from the quotation marks, dashes and dots of an earlier section, all other signs print as themselves. An ampersand, a percent sign or an underscore needs nothing special in a sentence.
 
@@ -282,14 +282,12 @@ The text in \mono{flushleft} is \italic{ragged}: its lines begin together and en
 
 Center a title, a line or two of an invitation, a short verse. Do not center a paragraph. The eye goes back to the left margin at the end of every line, and in centered text the margin is never where it was. Text that is flush right has the same fault, and is for a date or a signature.
 
-To begin a new line in one of these, leave a blank line, as you would between paragraphs. An address is made that way, each of its lines a small paragraph:
+To begin a new line in one of these, end the last one with two backslashes. An address is made that way:
 
 \begin{example}
 \begin{flushleft}
-Harbor Office
-
-12 Quay Street
-
+Harbor Office\\
+12 Quay Street\\
 Dover
 \end{flushleft}
 \end{example}

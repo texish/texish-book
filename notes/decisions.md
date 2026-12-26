@@ -68,5 +68,10 @@
 | 2026-12-26 | Chapter 4: the tide curve is drawn with type of 15 points on a sheet 4.6 inches wide, so that its labels come out at 10 points where it is used at 3 inches and at 6 in the small paper of Figure 4.2. Its axis is in meters, with the wave of the Moon taken as one meter | Claude |
 | 2026-12-26 | Chapter 4: the small paper on tides finds its picture as `images/tide-curve.png`, as a reader's would, through a link `images` beside its source | the proofreader's suggestion |
 | 2026-12-26 | Chapter 4: advice on captions, and on a picture beside text, stands before the examples, so that the pages fill and each figure stays by its source | the proofreader's suggestion |
+| 2026-12-26 | Chapter 1 names `\\` in one sentence, beside the blank line, and its letter stays as it is: a signature under an indented paragraph would have its first line set in and its second at the margin | Claude |
+| 2026-12-26 | Chapter 2 makes its address with `\\`; Chapter 3 teaches `verse` and uses it in its paper | Claude |
+| 2026-12-26 | Chapter 3 shows a reference to a missing label as a file, `harbors.texish`, and the warning, so that the book itself sets without one. Of what texish printed, the last two lines are left out | Claude |
+| 2026-12-26 | Chapter 3: Section 3.9 must begin on a right-hand page, so that the source of the paper is on the left and its page on the right. The passages before it are kept short for that; look at it after any change to the chapter | Claude |
+| 2026-12-26 | The `\medskip`s around `center` are gone, as it has space of its own. Those around a `\centerline` stay, as it has none | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
