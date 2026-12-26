@@ -19,7 +19,7 @@
 | 2026-12-24 | Each cover's file is read in a group, so that the names it defines cannot reach the chapters | Claude |
 | 2026-12-25 | Chapter 2 shows line ends in a `minipage` of a stated width, since the page's own column is too wide for them to go wrong | Claude |
 | 2026-12-25 | Chapter 2 teaches `\usehyphenation` alone and leaves out `\language`, which does the same for a language already loaded | Claude |
-| 2026-12-25 | A captured message that is too long for the page is folded at a space (`fold -s -w 84`), as a terminal would fold it, and is otherwise as it was printed | Claude, open |
+| 2026-12-25 | A captured message that is too long for the page is folded at a space (`fold -s -w 62`), as a terminal would fold it, and is otherwise as it was printed | Claude, open |
 | 2026-12-25 | Chapter 5 teaches the environments (`cases`, `pmatrix`, `smallmatrix`, `align`, `equation` with `split`), and `\cfrac`, `\middle` and `\xrightarrow`. It leaves out the older commands `\cases{…}`, `\pmatrix{…}`, `\eqno`, `\over` and `\fence`; `gather`, `\binom`, `\overbrace`, `\intertext` and `\substack` are left to Appendix B | Claude, open |
 | 2026-12-25 | The examples of Chapter 5 are true statements from many fields (the horizon, tuning, the calendar, partitions, hats, birthdays, a medical test, tides, primes), each checked by calculation or proof. The numbers of Fibonacci come back in a proof, and the horizon where lines are aligned | Claude |
 | 2026-12-25 | Chapter 5: the reader is told beforehand of three mistakes, where each arises: a missing brace (5.2), the name of a sign outside the dollars (5.4), an ampersand in a plain display (5.8) | Claude |
@@ -51,5 +51,9 @@
 | 2026-12-25 | Chapter 9 shows its own checklist and describes this book's `render.zsh` in words, since no knowledge of a shell is assumed | Claude |
 | 2026-12-25 | The Gulf is called the Gulf of America, as United States federal maps have named it since 2025 | author |
 | 2026-12-25 | The rows of a table stand at even distances: a few points more between groups of rows look like a fault. A group is shown by a rule or a heading, or not at all | author, who took it for one in Table 4.1 |
+| 2026-12-25 | Chapter 2 teaches `\emph` for a word that must stand out in italic text too, and not `\emshape`; `\foreign` for a phrase; and `\hyphenation` before `\softhyphen`. A group is explained where the language changes for a passage | Claude |
+| 2026-12-25 | Chapter 2: columns are as wide as they must be for the lines to set without a warning, but in two examples, whose loose lines are the point: the boatswain and the lighthouse. `tools/render.zsh` lists those four lines on every run | Claude |
+| 2026-12-25 | Chapter 2: comments are explained with the characters that do not print, and web addresses beside them | the proofreader's suggestion |
+| 2026-12-25 | A loose line in the text is mended by a change of words, never by spacing or a setting | the director's rule |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

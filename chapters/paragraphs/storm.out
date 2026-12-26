@@ -1,0 +1,8 @@
+$ texish storm.texish
+Warning: underfull line: the text "The lighthouse stood" is
+spread to a badness of 10000 in paragraph at lines 5--8 of
+storm.texish
+Warning: underfull line: the text "the lantern and the
+keeper’s" is spread to a badness of 1335 in paragraph at
+lines 5--8 of storm.texish
+wrote storm.pdf

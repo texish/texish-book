@@ -1,8 +1,6 @@
 \chapter{Paragraphs and Words}\label{ch:paragraphs}
 
-Most of any document is plain paragraphs, and most of what makes a page pleasant to read happens inside them. Texish takes care of the greater part without being asked. What is left to you is a handful of small decisions: which words must stay on one line, which dash you mean, how much to stress, whether paragraphs are parted by an indent or by a space.
-
-None of them takes long to learn, and together they do more for a page than any choice of typeface.
+Most of any document is plain paragraphs, and most of what makes a page pleasant to read happens inside them. Texish takes care of the greater part without being asked. What is left to you is a handful of small decisions: which words must stay on one line, which dash you mean, how much to stress, whether paragraphs are parted by an indent or by a space. None of them takes long to learn.
 
 \section{Spaces, and When They Count}
 
@@ -19,12 +17,12 @@ So you can indent your source, or line it up, as you please. Texish decides how 
 A space after a command counts like any other, which is what you would expect if you had never thought about it:
 
 \begin{example}
-Wait\dots and see. That was \italic{all} he said.
+Wait\dots and see. All of this is \copyright Ann Shore.
 \end{example}
 
-Now and then you want a command with no space after it, and the next letter would run into its name. An empty pair of braces ends the name and prints nothing. There is an example later in this chapter.
+Now and then you want no space there, and the next letter would run into the name of the command. An empty pair of braces ends the name and prints nothing: \verb|\copyright{}Shore| gives \copyright{}Shore.
 
-The space after a sentence is a little wider than the space between words, by an old custom of English and American printers, and so is the one after a colon or a semicolon. Texish has to guess where a sentence ends. It takes a period, a question mark or an exclamation mark for the end of one, except where the period follows a capital, as in the initials of a name, or a common title such as \mono{Dr.} or \mono{Mrs.} You need to step in only when the guess is wrong, and there are two ways it can be:
+The space after a sentence is a little wider than the space between words, by an old custom of English and American printers, and so is the one after a colon or a semicolon. Texish has to guess where a sentence ends. It takes a period, a question mark or an exclamation mark for the end of one, except where the period follows a capital, as in the initials of a name, or a common title such as \mono{Dr.}, \mono{Mrs.} or \mono{St.} Other abbreviations, such as \mono{Fig.} or \mono{etc.}, it does not know. So it can take a period for an end that is not one, or miss one that is:
 
 \begin{example}
 The survey of Reid et al.\ covers the whole coast. It was done
@@ -33,39 +31,32 @@ in the U.K\@. Nobody has repeated it.
 
 A backslash and a space make an ordinary space, whatever came before it: the period after \italic{al} ends no sentence. And \verb|\@|, put before a period that follows a capital, says that this one does end the sentence.
 
-Many publishers today want every space the same. If you do too, write \verb|\frenchspacing| near the top of the file, and you will never need either of these.
-
-One thing can be in your file and not on the page. Two slashes begin a \italic{comment}, a note to yourself, which runs to the end of the line:
-
-\begin{example}
-High water was at noon.  // check this against the almanac
-The boats left an hour later.
-\end{example}
+Many publishers today want every space the same. Write \verb|\frenchspacing| near the top of the file for that, and you will need neither of these.
 
 \section{Words That Stay Together}
 
-A line may end at any space. At some spaces it should not. If a line ends with \italic{page} and the next begins with \italic{4}, the reader arrives at a number without knowing what it counts. Here is that very accident. The environment \mono{minipage} sets its text in a column as wide as you say, and a narrow one shows us more line ends:
+A line may end at any space. At some spaces it should not. If a line ends with \italic{page} and the next begins with \italic{4}, the reader arrives at a number without knowing what it counts. Here is that very accident, and a doctor's title parted from the name as well. The environment \mono{minipage} sets its text in a column as wide as you say, and a narrow one shows us more line ends:
 
 \begin{example}
-\begin{minipage}{2in}
-The first tide table for the port was drawn up by Dr. Hale,
-who gives the heights in feet on page 4 of his book.
+\begin{minipage}{2.8in}
+The port's first tide table was the work of Dr. Hale,
+who gives all the heights in feet on page 4 of his book.
 \end{minipage}
 \end{example}
 
 The cure is a \italic{tie}, typed as a tilde in place of the space. It looks like any other space on the page, but no line ends there:
 
 \begin{example}
-\begin{minipage}{2in}
-The first tide table for the port was drawn up by Dr.~Hale,
-who gives the heights in feet on page~4 of his book.
+\begin{minipage}{2.8in}
+The port's first tide table was the work of Dr.~Hale,
+who gives all the heights in feet on page~4 of his book.
 \end{minipage}
 \end{example}
 
 Texish cannot make these decisions, because it does not know what the words mean. Tie as you write, and it soon becomes a habit. These are the usual places:
 
 \begin{itemize}
-\item a word and the number that belongs to it: \verb|page~4|, \verb|Chapter~2|, \verb|Elizabeth~I|;
+\item a word and its number: \verb|page~4|, \verb|Chapter~2|, \verb|Elizabeth~I|;
 \item a number and its unit: \verb|9~p.m.|, \verb|20~miles|;
 \item a title or an initial and the name: \verb|Dr.~Hale|, \verb|J.~Reid|;
 \item the last of a few short items in a row: \verb|1, 2 or~3|.
@@ -73,7 +64,7 @@ Texish cannot make these decisions, because it does not know what the words mean
 
 Leave the spaces inside an ordinary name alone. Every tie takes away a place where a line could have ended, and a paragraph with too few of them comes out badly spaced. Tie what would be misread or look foolish if it were parted, and no more.
 
-A tie after a period also settles the question of the last section, because it is never widened. After a title that texish does not know, such as \mono{Capt.}, a tie is all you need.
+A tie also settles the question of the last section, because it is never widened after a period. After a title that texish does not know, such as \mono{Capt.}, a tie is all you need.
 
 Where even an ordinary space is too much, \verb|\,| makes a thin one that is about half as wide and that no line ends at. It suits a unit set close to its number, and the thousands of a long number in countries that part them with a space:
 
@@ -94,14 +85,22 @@ The \italic{em dash}, three hyphens, breaks off a sentence or sets a remark apar
 \begin{example}
 The harbor---crowded that morning---was quiet by noon.
 
-The harbor -- crowded that morning -- was quiet by noon.
+The harbor~-- crowded that morning~-- was quiet by noon.
 \end{example}
+
+A line may end after any of the three. With spaces around it, a dash could also come first in a line, where it looks lost, so the second sentence has a tie before each.
 
 The em dash is a loud mark. Two in a sentence are plenty, and a page full of them reads as if the writer were out of breath.
 
 A minus sign is none of the three. It belongs to mathematics, so write it between dollar signs: \verb|$-5$| gives $-5$.
 
-Quotation marks come in pairs that curl toward what they hold. American usage puts double marks outside and single ones within; much of British printing does the reverse. Where a single and a double mark meet, a thin space keeps them from looking like three of a kind:
+Quotation marks come in pairs that curl toward what they hold. American usage puts double marks outside and single ones within; much of British printing does the reverse.
+
+The apostrophe is the closing single mark, and the plain key always gives it. That is right even where a word begins with one, as in \italic{the '90s} or \italic{rock 'n' roll}, a place where many editors that curl quotation marks for you guess wrong.
+
+The straight double mark on your keyboard, \verb|"|, is printed as it is: straight. It is not a quotation mark, and a page on which it is used as one looks typed. If you see one on a proof, it was a slip.
+
+Where a single and a double mark meet, a thin space keeps them from looking like three of a kind:
 
 \begin{example}
 ``He said, `Look at the barometer,' and went out,'' she told us.
@@ -109,41 +108,38 @@ Quotation marks come in pairs that curl toward what they hold. American usage pu
 ``\,`Look at the barometer,' was all he said,'' she told us.
 \end{example}
 
-The apostrophe is the closing single mark, and the plain key always gives it. That is right even where a word begins with one, as in \italic{the '90s} or \italic{rock 'n' roll}, a place where many editors that curl quotation marks for you guess wrong.
-
-The straight double mark on your keyboard, \verb|"|, is printed as it is: straight. It is not a quotation mark, and a page on which it is used as one looks typed. If you see one on a proof, it was a slip.
-
 Three periods in a row become an \italic{ellipsis}, a single mark with its own spacing, which \verb|\dots| gives as well.
 
 \section{Emphasis}
 
-A reader's voice rises a little at a word in italics. That is what \verb|\italic| is for, and it is the ordinary way to stress a word in a book. Italics have quieter duties too: the titles of books and ships, words of another language, and a term at the place where it is explained, as in this book.
+A reader's voice rises a little at a word in italics. That is the ordinary way to stress a word in a book. Italics have quieter duties too: the titles of books and ships, words of another language, and a term at the place where it is explained, as in this book. The command is \verb|\italic|:
 
 \begin{example}
 Darwin sailed in the \italic{Beagle}. He was seasick, and
 \italic{never} got used to it.
 \end{example}
 
-If all you want in italics is one word, you can leave out the braces: \verb|\italic never| stops at the end of the word, before any comma or period. Many writers use the braces every time, and so does this book. Then there is never a doubt about where the change stops.
+For a single word you can leave out the braces. The space in \verb|\italic never| only parts the command from its word, and is not printed. The change stops at the end of the word, before any comma or period. Many writers use the braces every time, and so does this book. Then there is never a doubt where it ends.
 
-What if the stressed word stands in a passage that is in italics already? Italic within italic would not be seen, so printers go back to upright letters for it. The command \verb|\emshape| asks for whichever of the two stands out:
+What if the stressed word stands in a passage that is in italics already? Italic within italic would not be seen, so printers go back to upright letters for it. The command \verb|\emph|, for \italic{emphasis}, asks for whichever of the two stands out:
 
 \begin{example}
-\italic{He had read {\emshape The Voyage of the Beagle} twice
-before he was ten.}
+My brother has read \emph{The Voyage of the Beagle} twice.
+
+\italic{He has read \emph{The Voyage of the Beagle} aloud, too.}
 \end{example}
 
-This command is of another kind than those you have met. It takes no argument. It changes everything that comes after it, and the pair of braces around it and the title is there to say where the change ends. Such a pair is called a \italic{group}, and it works the same way for nearly every setting in texish: what is changed inside a group is as it was once the group is closed.
+You can use it for all your stress and never think of the difference again. Where slanted letters meet upright ones, as at a closing parenthesis, texish adds the hair of space that keeps the two from touching.
 
-\verb|\bold| is not a stronger italic. Italics are noticed when the reader gets to them, but bold type is noticed as soon as the page is opened. That makes it right for what a reader will look for, such as the headwords of a glossary or a warning in a manual, and wrong for stressing a word in a sentence. \verb|\underline| is there also. On a typewriter, which had no italics, underlining stood in for them. You have italics.
+\verb|\bold| is not a stronger italic. Italics are noticed when the reader gets to them, but bold type is noticed as soon as the page is opened. That makes it right for what a reader will look for, such as the headwords of a glossary or a warning in a manual, and wrong for stressing a word in a sentence. \verb|\underline| is there also. On a typewriter, which had no italics, underlining stood in for them, and there is seldom a reason for it now.
 
-The two can be combined, one inside the other, and it is hard to think of an occasion for it:
+Bold and italic can be combined, one inside the other, though the occasion is rare:
 
 \begin{example}
 \bold{Do not touch the \italic{red} valve.}
 \end{example}
 
-Stress is a matter of contrast, so it wears out. When three words in a paragraph are in italics, the reader hears none of them. If a sentence needs italics to be understood, try turning the words around first, so that the important one comes last.
+Stress is a matter of contrast, so it wears out. When three words in a paragraph are in italics, the reader hears each of them less. If a sentence needs italics to be understood, try turning the words around first, so that the important one comes last.
 
 \section{Characters That Are Not on the Keyboard}
 
@@ -153,10 +149,11 @@ Texish reads any character of any alphabet, so if you can type it, or paste it, 
 Brontë, Dvořák, Ångström, Łódź, Curaçao; 20~°C; £5 or €6; ½~cup
 \end{example}
 
-For the commonest accents there are commands as well, for a keyboard that does not have them: a backslash, a mark that looks like the accent, and the letter in braces.
+For a keyboard that does not have them there are commands as well. An accent is a backslash, a mark that looks like it, and the letter in braces. The cedilla is \verb|\c|, and letters that are not made with an accent have names, such as \verb|\o|, \verb|\ss| and \verb|\ae|.
 
 \begin{example}
-caf\'{e}, voil\`{a}, f\^{e}te, Z\"{u}rich
+caf\'{e}, voil\`{a}, f\^{e}te, Z\"{u}rich, ma\~{n}ana,
+gar\c{c}on, Troms\o{}, C\ae{}sar
 \end{example}
 
 A few signs have names: \verb|\copyright| for \copyright, \verb|\textdegree| for \textdegree, \verb|\pounds| for \pounds, \verb|\S| for the \S\ of a legal paragraph, \verb|\dag| for \dag. For everything else there is \verb|\char| with the number of the character in Unicode, the catalog of all the world's characters. \verb|\char{8364}| is \char{8364}, the euro.
@@ -167,11 +164,20 @@ A handful of characters have work to do in the source, and so do not print when 
 \\ \{ \} \$ \~
 \end{example}
 
-Two slashes, since they begin a comment, are put in braces: \verb|{//}| prints {//}. All other signs print as themselves, so an ampersand, a percent sign or an underscore needs nothing special in a sentence.
+Two slashes have work to do as well. They begin a \italic{comment}, a note to yourself, which runs to the end of the line and does not reach the page:
+
+\begin{example}
+High water was at noon.  // check this against the almanac
+The boats left an hour later.
+\end{example}
+
+To print them, put them in braces: \verb|{//}| gives {//}. Watch for them in a web address, where they would take the rest of the line with them, and without a warning. The command \verb|\url| takes an address as it is, prints it in typewriter type, and makes it a link in the PDF: \verb|\url{https://example.org/tides}|.
+
+Apart from the quotation marks, dashes and dots of an earlier section, all other signs print as themselves. An ampersand, a percent sign or an underscore needs nothing special in a sentence.
 
 \section{Dividing Words}
 
-To space its lines evenly, texish divides words at the ends of some of them. Dividing a word is called \italic{hyphenation}. It has patterns for where English words may be parted, drawn from a dictionary, and it never leaves a single letter at the end of a line or fewer than three at the start of the next. You have seen it at work already on nearly every page.
+To space its lines evenly, texish divides words at the ends of some of them. This is called \italic{hyphenation}. Texish has patterns for where English words may be parted, drawn from a dictionary, and it never leaves a single letter at the end of a line or fewer than three at the start of the next.
 
 The patterns know a great many words, though not all. Now and then they find no place in a long one, and the line before it is left with wide gaps:
 
@@ -182,50 +188,75 @@ through heavy seas.
 \end{minipage}
 \end{example}
 
-You can point out a place yourself. The command \verb|\softhyphen| marks a spot where the word may be divided. It prints a hyphen if a line ends there, and nothing if it does not. The empty braces after it are those mentioned at the start of this chapter. They part the name of the command from the rest of the word.
+You can teach texish the word. List it in \verb|\hyphenation|, with a hyphen wherever it may be divided:
 
 \begin{example}
+\hyphenation{boat-swain}
 \begin{minipage}{2.4in}
-At dawn the captain woke the boat\softhyphen{}swain, and the
-boat put out through heavy seas.
+At dawn the captain woke the boatswain, and the boat put out
+through heavy seas.
 \end{minipage}
 \end{example}
 
-Never type an ordinary hyphen for this. It looks right today, and tomorrow, when you have changed a word earlier in the paragraph, the \italic{boat-swain} stands in the middle of a line.
+The list may hold many words, with spaces between them, and it is good for the rest of the document, so its place is near the top of the file. Give every form that you use: \mono{boat-swains} is another word. One that is listed without a hyphen is never divided.
 
-Some words should not be divided at all: a name that people will copy, a part number, a word that would fall into two others. Put it in \verb|\mbox|, which makes one unbreakable piece of whatever is in it:
+For a single place there is \verb|\softhyphen|, which marks a spot inside a word: \verb|boat\softhyphen{}swain|. It prints a hyphen if a line ends there, and nothing if it does not. Never type an ordinary hyphen for this. It looks right today, and tomorrow, when you have changed a word earlier in the paragraph, the \italic{boat-swain} stands in the middle of a line.
+
+Some things should not be divided at all, such as a name that people will copy, or a part number. Put them in \verb|\mbox|, which makes one piece of what is in it:
 
 \begin{example}
 Letters go to \mbox{Llandudno}, and orders for part
 \mbox{40-B-112} to the works.
 \end{example}
 
-A hyphen that you type is a place where a line may end, so the part number needed the box even though no patterns would have touched it. A box may hold several words, but a long one leaves texish as little choice as a chain of ties does.
+A line may end after a hyphen that you type, so the part number needed the box even though no pattern would have touched it. A box may hold several words, but a long one leaves texish as little choice as a chain of ties does.
 
-If you would rather that no word with a capital were divided, which spares all names at once, put \verb|\set uchyph {0}| at the top of the file. This book does. The command \verb|\set| gives a value to one of texish's \italic{parameters}, the settings that it consults as it works. The name comes first and the value follows in braces. You will see many more of them.
+Texish divides words with a capital like any others. If you would rather spare them, and all names with them, put \verb|\set uchyph {0}| at the top of the file, as this book does. (Not in German, though, where every noun has a capital.) The command \verb|\set| gives a value to one of texish's \italic{parameters}, the settings that it consults as it works. The name comes first and the value follows in braces.
 
-Words in \verb|\mono| are never divided, since a hyphen in the name of a file or a command would look like part of it.
+\subsection*{What Is Not a Word}
+
+Words in \verb|\mono| are not divided, nor does a line end at a hyphen in one, since a hyphen in the name of a file or a command would look like part of it. In a long name you can mark the places yourself with \verb|\allowbreak|, which lets a line end and prints nothing: \verb|\mono{logbooks/\allowbreak{}december-1887.txt}|.
+
+A long number has no good place to be parted, and any other is as good. The command \verb|\breakanywhere| lets a line end between any two of its characters, without a hyphen:
+
+\begin{example}
+\begin{minipage}{2.4in}
+The number $\pi$ begins
+\breakanywhere{3.1415926535897932384626433832795028841971},
+and it has no end.
+\end{minipage}
+\end{example}
 
 \section{Another Language}
 
 Each language divides its words by rules of its own, so texish has to be told when the language is not American English. Name it with \verb|\usehyphenation|:
 
 \begin{example}
-\usehyphenation{fr}
+{\usehyphenation{fr}
 « Quand la mer monte-t-elle? » Deux fois par jour, et chaque
-fois un peu plus tard: la Lune, elle aussi, a avancé.
+fois un peu plus tard: la Lune, elle aussi, a avancé.}
 
-\usehyphenation{en-us}
 And in English again: the Moon, too, has moved on.
 \end{example}
 
-Languages go by short codes, mostly the ones used on the Web: \mono{es} is Spanish, \mono{it} Italian, \mono{de-1996} German in its present spelling, \mono{en-gb} British English. Texish has patterns for more than seventy. If you ask for one that it does not have, the error message helps you find the right code.
+(When does the tide rise? Twice a day, and a little later each time: the Moon, too, has moved on.)
 
-French shows that more than hyphens can depend on the language. French printers put a space before a question mark, a colon and other tall marks, and inside their quotation marks. Texish put in the ones that the source left out, before the question mark and the colon, and it will end no line at any of them.
+The pair of braces around the French is there to say where the change ends. Such a pair is called a \italic{group}, and it works the same way for nearly every setting in texish: what is changed inside a group is as it was once the group is closed. A document that is all in one language needs no group, only the command near the top of the file.
 
-A paragraph has one language, the one in force where the paragraph ends. So write the command between paragraphs, as here, and say so again when you return. If only a word or two are foreign, leave the language as it is. Should such a word fall at the end of a line and be parted in the wrong place, \verb|\mbox| or \verb|\softhyphen| will put it right.
+French shows that more than hyphens can depend on the language. French printers put a space before a question mark, a colon and other tall marks, and inside their quotation marks. Texish put in the ones that the source left out, before the question mark and the colon, and it ends no line at any of these spaces, typed or added.
 
-To have no word divided at all, ask for the language \mono{none}.
+For a few words in the middle of a sentence there is \verb|\foreign|, which takes the language and then the words:
+
+\begin{example}
+\begin{minipage}{1.9in}
+The pilot wrote \foreign{fr}{\italic{la marée descendante}}
+in the margin of his chart.
+\end{minipage}
+\end{example}
+
+By the English patterns the last word would have been parted after \italic{de}, which no French reader would forgive. (It means that the tide is going out.)
+
+Languages go by short codes, mostly the ones used on the web: \mono{es} is Spanish, \mono{it} Italian, \mono{de-1996} German in its present spelling, \mono{en-gb} British English. Texish has patterns for more than seventy. If you ask for one that it does not have, the error message names some that it has. To have no word divided at all, ask for the language \mono{none}.
 
 \section{The Shape of a Paragraph}
 
@@ -235,15 +266,12 @@ Unless told otherwise, texish sets paragraphs \italic{justified}: flush at the l
 \begin{flushright}
 Dover, June 3
 \end{flushright}
-
 \begin{center}
 Notice to Mariners
 \end{center}
-
 \begin{flushleft}
 The light on the eastern breakwater will not be lit from the
-tenth of June until further notice, while the lamp is being
-replaced. Vessels entering at night should keep to the west.
+tenth of June. Vessels entering at night should keep west.
 \end{flushleft}
 \end{example}
 
@@ -251,7 +279,17 @@ The text in \mono{flushleft} is \italic{ragged}: its lines begin together and en
 
 Center a title, a line or two of an invitation, a short verse. Do not center a paragraph. The eye goes back to the left margin at the end of every line, and in centered text the margin is never where it was. Text that is flush right has the same fault, and is for a date or a signature.
 
-To have a new line in one of these, leave a blank line, as you would between paragraphs. An address is made that way, each of its lines a small paragraph.
+To begin a new line in one of these, leave a blank line, as you would between paragraphs. An address is made that way, each of its lines a small paragraph:
+
+\begin{example}
+\begin{flushleft}
+Harbor Office
+
+12 Quay Street
+
+Dover
+\end{flushleft}
+\end{example}
 
 Now for how paragraphs are told apart. There are two ways. One is to \italic{indent} the first line, and the other is to leave some space between paragraphs. Texish indents, unless you say otherwise. The amount is the parameter \mono{parindent}, and the space is \mono{parskip}:
 
@@ -265,9 +303,9 @@ Each century has built a longer wall to keep the stones out,
 and the stones have gone around the end of it.
 \end{example}
 
-The \mono{pt} is a \italic{point}, the unit in which printers measure type, and there are 72 of them to the inch. You may also write inches, as \mono{0.5in}, or millimeters, as \mono{2mm}.
+The \mono{pt} is a \italic{point}, a unit for measuring type, and texish counts 72 of them to the inch. You may also write inches, as \mono{0.5in}, or millimeters, as \mono{2mm}.
 
-Which should you choose? For anything meant to be read through, such as a story, an essay or a book, indent. The text flows on without a gap, and the small notch at the left is all the signal a reader needs. Fifteen or twenty points is enough. For what is read in pieces, such as a letter, a manual or a set of instructions, space between the paragraphs lets the eye find its place. Half a line is enough.
+Which should you choose? For anything meant to be read through, such as a story, an essay or a book, indent. The text flows on without a gap, and the small notch at the left is all the signal a reader needs. Fifteen or twenty points will do. For what is read in pieces, such as a letter, a manual or a set of instructions, space between the paragraphs lets the eye find its place. Half a line is about right.
 
 Do not do both. Each of them says \italic{here is a new paragraph}, and saying it twice only makes holes in the page. For the same reason the first paragraph after a heading is not indented, as you can see all through this book: the heading has said it already. When you want the indent left off one paragraph elsewhere, begin it with \verb|\noindent|.
 
@@ -280,7 +318,7 @@ had gone. Nobody was surprised, least of all the men who had
 laid them, for they had seen what the winter tides could do.
 \end{example}
 
-It spans two lines, and \verb|\dropcap[3]{T}{he sea wall}| makes it three. Once in a chapter is enough.
+It spans two lines, and \verb|\dropcap[3]{T}{he sea wall}| makes it three. One to a chapter is plenty.
 
 \section{How the Lines Are Chosen}
 
@@ -289,70 +327,78 @@ You could break a paragraph into lines by filling each one as full as it will go
 You can catch it doing so. These two paragraphs differ only at the very end:
 
 \begin{example}
-\begin{minipage}{2.6in}
-Twice a day the sea climbs the harbor wall and goes away again.
-The Moon does most of the work, and the Sun a little less than
-half as much. When the two pull together, at new moon and at
-full, the water rises highest and falls lowest.
+\begin{minipage}{3.3in}
+Twice a day the water climbs the harbor wall and goes away
+again. Most of the work is done by the Moon, and the Sun does
+a little less than half as much. When the two pull together, at
+new moon and at full, the water rises highest and falls lowest.
 \end{minipage}
 \end{example}
 
 \begin{example}
-\begin{minipage}{2.6in}
-Twice a day the sea climbs the harbor wall and goes away again.
-The Moon does most of the work, and the Sun a little less than
-half as much. When the two pull together, at new moon and at
-full, the water rises highest and falls lowest, as every sailor
-knows.
+\begin{minipage}{3.3in}
+Twice a day the water climbs the harbor wall and goes away
+again. Most of the work is done by the Moon, and the Sun does
+a little less than half as much. When the two pull together, at
+new moon and at full, the water rises highest and falls lowest,
+as every sailor knows.
 \end{minipage}
 \end{example}
 
 Four words added at the end, and even the first line has changed. So there is no use in repairing a line while you are still writing. The next change to the paragraph will undo the repair, or make it needless. Write first, and look at the lines when the words are settled.
 
-Then two things may be wrong with a line. It may be \italic{loose}, with gaps between its words that you notice before you have read them. This happens mostly in narrow columns, where a line has few spaces to share the stretching:
+\subsection*{When a Line Goes Wrong}
+
+Two things may be wrong with a line. It may be \italic{loose}, with gaps between its words that you notice before you have read them. This happens mostly in narrow columns, where a line has few spaces to share the stretching:
 
 \begin{example}
-\begin{minipage}{1.6in}
-\noindent
-The keeper's daily responsibilities included trimming the wicks,
-winding the clockwork and recording extraordinary meteorological
-circumstances.
+\begin{minipage}{1.9in}
+The lighthouse stood through the great storm, but the waves
+broke straight over the lantern and the keeper's cottage was
+washed away.
 \end{minipage}
 \end{example}
 
-Texish does not warn you of loose lines, so look for them yourself. Hold the page at arm's length: a loose line shows as a pale streak.
+Texish warns you of such lines, and calls them \italic{underfull}. If the same lines are in a file of their own, \mono{storm.texish}, this is what it prints:
 
-The other fault is a line that is \italic{too long} and sticks out into the margin. It happens when something wider than the column cannot be divided. Here is a file with a narrow column and a long name in it:
+\verbatimfile{paragraphs/storm.out}
+
+Each warning quotes the line, so that you can find it on the page, and tells you where its paragraph is in your file. The \italic{badness} is a measure of how far the spaces have been pulled from the width that suits the typeface. It is 0 for a perfect line and goes no higher than 10000. You hear of a line when it is over 1000. The second of these many readers would pass over; the first nobody would. For a stricter eye, lower the limit, which is the parameter \mono{hbadness}. To raise it hides the warning and leaves the gaps.
+
+The other fault is a line that is \italic{overfull}: too long, so that it sticks out into the margin. It happens when something wider than the column cannot be divided. Here is a file with a narrow column and a long name in it:
 
 \codefile{paragraphs/logbook.texish}
 
-Of this texish does warn you, and it says which text is to blame, by how much, and where the paragraph is in your file:
+The warning says which text is to blame and how wide it is:
 
 \verbatimfile{paragraphs/logbook.out}
+
+Never let one of these pass. A loose line is a blemish, but an overfull one looks like a mistake, and at the edge of a page it may be cut off.
+
+\subsection*{What to Do about It}
 
 For either fault, there are several things you can do, and the first is the best:
 
 \begin{itemize}
-\item Change the words. You are the author, and you can. Move a phrase, or use a shorter word in place of a long one, and the trouble is usually gone.
-\item Show texish a place to divide, with \verb|\softhyphen|. In \verb|\mono| it prints no hyphen where the line ends, so it is safe in the name of a file.
-\item Let go of the right margin, with \mono{flushleft}. In a narrow column that is not a defeat. It is what a typographer would have done from the start.
+\item Change the words, if they are yours to change. Move a phrase, or use a shorter word in place of a long one, and the trouble is usually gone.
+\item Show texish where to divide a word, with \verb|\hyphenation|. For what is not a word there are \verb|\allowbreak| and \verb|\breakanywhere|.
+\item Let go of the right margin, with \mono{flushleft}. In a narrow column a typographer would have done so from the start.
 \item Permit more stretch, with the parameter \mono{emergencystretch}.
 \end{itemize}
 
-The last needs a word more. Texish has a limit to how loose it will knowingly make a line. If no way of breaking a paragraph keeps every line within the limit, it falls back on filling the lines one after another, and that is where the worst ones come from. An emergency stretch is an amount by which every line may go beyond the limit in such a case. The bad spacing is then shared out over the paragraph:
+The last needs a word more. Texish has a limit to how loose it will knowingly make a line. If no way of breaking a paragraph keeps every line within the limit, it falls back on filling the lines one after another, and that is where the worst ones come from. An emergency stretch is an amount by which every line may go beyond the limit in such a case. The bad spacing is then shared out over the paragraph. Here is the storm again:
 
 \begin{example}
-\begin{minipage}{1.6in}
+\begin{minipage}{1.9in}
 \set emergencystretch {10pt}
-\noindent
-The keeper's daily responsibilities included trimming the wicks,
-winding the clockwork and recording extraordinary meteorological
-circumstances.
+The lighthouse stood through the great storm, but the waves
+broke straight over the lantern and the keeper's cottage was
+washed away.
 \end{minipage}
 \end{example}
 
-It is the same text in the same column. The price is more divided words, and in a column as narrow as this one it is a price worth paying. Paragraphs that came out well without it are not touched, so you can set it once at the top of a file that has narrow columns.
+It is the same text in the same column, and there is no warning now. Paragraphs that came out well without the stretch are not touched by it, so you can set it once at the top of a file that has narrow columns.
 
-None of this should worry you in an ordinary paper. In a column as wide as this page's, texish seldom has to choose between two evils, and you can go for many pages without a line that needs your help.
+None of this should worry you in an ordinary paper. In a column as wide as this page's, a bad line is rare, and it nearly always comes from something long that cannot be divided, such as a command in typewriter type. This book has many of those, and a warning came about once in fifteen pages. Each time a change of a few words was enough.
 
-A paragraph is only the smallest part of a document. The next chapter puts them together: under titles and in sections, with lists, quotations and notes, each knowing its number and where it is mentioned.
+A paragraph is only the smallest part of a document. The next chapter puts them together: under titles and in sections, with lists, quotations and notes, and with references that keep their numbers right.

@@ -1,3 +1,5 @@
-Warning: overfull line: the text "logbooks/december-18…" 136.50pt wide does not fit
-the 115.20pt measure in paragraph at lines 4--6 of logbook.texish
+$ texish logbook.texish
+Warning: overfull line: the text "logbooks/december-18…"
+136.50pt wide does not fit the 115.20pt measure in paragraph
+at lines 4--6 of logbook.texish
 wrote logbook.pdf
