@@ -3,7 +3,8 @@
 \def headingfont {arabic}
 \font \docfont 12 regular
 \set baselineskip {20}
-\frenchspacing
+\set footnoteleading {1.6}
+\language{ar}
 \rtl
 
 \title{الإعلان العالمي لحقوق الإنسان}

@@ -38,12 +38,8 @@
 | 2026-12-25 | The text is EB Garamond, 12 on 15 points, as on the covers, with inner margins of 0.95 in and outer ones of 1.45 in: lines of about 80 characters in place of 95 | Claude's recommendation, shown to the author; easy to change in the preamble |
 | 2026-12-25 | The paper of Chapter 3 is shown as pages: the source of a page on the left, a picture of the page on the right. All pictures of pages come from sheets of 6 by 9 inches, at or near their real size | Claude |
 | 2026-12-25 | Chapter 1 has the reader break the letter on purpose and find its PDF gone, then ends with the window of `texish --view`, described without a picture. The closing list of what was learned is dropped | Claude |
-<<<<<<< HEAD
 | 2026-12-25 | Chapter 19 takes its longer texts from one source, Article 1 of the Universal Declaration, in the texts of the "UDHR in XML" project (efele.net/udhr), which carries on Unicode's collection; the others are the *Odyssey*, *Anna Karenina*, Genesis, al-Mutanabbi, the *Analects*, Bashō and the *Tirukkural*, from Wikisource. All were compared with the source by program. The Tamil translation has a misspelling in its second word, hence the *Tirukkural* there | Claude |
-| 2026-12-25 | In Chapter 19 the listings are in the typeface of the script (`codefont`), because the typewriter face prints boxes for most of them; the chapter tells the reader so | Claude, open |
 | 2026-12-25 | The Amharic example has spaces where the source has the wordspace ፡, as modern printing does, and says so; the space before the danda in the Hindi and Punjabi is a tie | Claude, open |
-| 2026-12-25 | Chapter 19 teaches `\typeface`, which Chapter 8 does not name yet | Claude, open |
-=======
 | 2026-12-25 | Chapter 6 prints programs that are in `chapters/code/`, and `chapters/code/run.zsh` runs them and keeps what they print. `awk.tmLanguage.json` is at the top of the repository because a grammar is looked for beside the main file | Claude |
 | 2026-12-25 | An example with a listing in it is a `codeexample`, which lists its source with `\code[texish]{…}`, since `example` would end at the inner `\end{code}`. `placed` (an example whose result is a real figure of the book) is the same as in Chapter 4 | Claude |
 | 2026-12-25 | Chapter 6 teaches one form for the options of a listing, the brackets, and not `lines:` and `region:` before the file, which work too | Claude |
@@ -79,6 +75,9 @@
 | 2026-12-26 | Chapter 3 shows a reference to a missing label as a file, `harbors.texish`, and the warning, so that the book itself sets without one. Of what texish printed, the last two lines are left out | Claude |
 | 2026-12-26 | Chapter 3: Section 3.9 must begin on a right-hand page, so that the source of the paper is on the left and its page on the right. The passages before it are kept short for that; look at it after any change to the chapter | Claude |
 | 2026-12-26 | The `\medskip`s around `center` are gone, as it has space of its own. Those around a `\centerline` stay, as it has none | Claude |
->>>>>>> third-group
+| 2026-12-26 | Chapter 19 begins with a typeface and a language, the two things to say of any foreign text, and has a section on numbers. Its listings are in the usual face, since every script now stands there | Claude |
+| 2026-12-26 | Chapter 19 has Serbian from Article 1 and Thai from Article 3, both from "UDHR in XML". The Thai Article 1 there has a misspelling with its correction in brackets, hence Article 3. The haiku has 飛びこむ, as the Japanese Wikipedia has it, for とびこむ | Claude |
+| 2026-12-26 | Chapter 19 says that the one Thai face is a script, not for reading text, and that lines may end inside Thai words | the director; Claude |
+| 2026-12-26 | The figures typed in the Arabic document stay western, as in its source; other numerals are shown on its Article 15, by `\set numerals` | Claude |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.
