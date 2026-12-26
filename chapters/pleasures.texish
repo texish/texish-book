@@ -178,7 +178,7 @@ Because the moves are played, most slips are found. If no piece can make a move,
 
 \verbatimfile{pleasures/move.out}
 
-\noindent The string of letters and strokes in this message is the position, and the next section explains it. Texish knows how the pieces move, but it is no referee. It does not notice a king left in check, castling through other men, or an \mono{x} where nothing is taken, and it does not read the numbers of the moves. A slip that happens to be possible is not found either. So look at the last diagram, and see whether it is the one in the book you copied from.
+\noindent The string of letters and strokes in this message is the position, and the next section explains it. A king left in check and castling through other men are found in the same way. A plus sign where there is no check brings a warning too, but that move is played. Two things are not looked at: an \mono{x} where nothing is taken, and the numbers of the moves. A slip that happens to be possible is not found either. So look at the last diagram, and see whether it is the one in the book you copied from.
 
 Two more commands do half of the work each. \verb|\hidemoves| plays moves and does not print them, which takes the board to a position without a word on how it got there. \verb|\showmoves| prints them and leaves the board as it is. Use it for a move that was not made, as in a remark like ``but not 16.Rd3.''
 
@@ -308,7 +308,7 @@ The code with bars says much less. It is only a number, of thirteen figures, and
 \end{center}
 \end{example}
 
-Type the hyphens where your agency has put them. They are printed over the bars. The last figure is computed from the other twelve, so that a slip of the finger is found, and texish finds it for you. If the numbers do not agree, texish stops, and there is no PDF until you have mended it:
+Type the hyphens where your agency has put them. They are printed over the bars. The last figure is computed from the other twelve, so that a slip of the finger is found, and texish finds it for you. If the numbers do not agree, it warns you, and leaves an empty place where the bars would be:
 
 \verbatimfile{pleasures/number.out}
 

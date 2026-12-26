@@ -1,5 +1,6 @@
-texish: number.texish: isbn: the check digit of 
-979-8-00-202700-3 is 3, and the other twelve digits make it 2 
+Warning: number.texish: isbn: the check digit of 
+979-8-00-202700-3 is 3, and the other twelve digits make it 
+2; one of the thirteen is wrong, and the barcode is left out 
 (line 3, column 1):
 \isbn{979-8-00-202700-3}
 ^
