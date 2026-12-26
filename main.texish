@@ -10,7 +10,7 @@
 \copyrightpage{Copyright © 2026 Edward A. Maxedon, Sr.
 
 Draft. Set with texish.}
-\contents
+\tableofcontents
 
 \mainmatter
 \include{chapters/first-document.texish}

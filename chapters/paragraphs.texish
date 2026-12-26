@@ -232,10 +232,10 @@ and it has no end.
 
 \section{Another Language}
 
-Each language divides its words by rules of its own, so texish has to be told when the language is not American English. Name it with \verb|\usehyphenation|:
+Each language divides its words by rules of its own, so texish has to be told when the language is not American English. Name it with \verb|\language|:
 
 \begin{example}
-{\usehyphenation{fr}
+{\language{fr}
 « Quand la mer monte-t-elle? » Deux fois par jour, et chaque
 fois un peu plus tard: la Lune, elle aussi, a avancé.}
 

@@ -3,6 +3,6 @@
 \title{The Tides of the North Coast}
 \author{Ann Shore}
 \maketitle
-\contents
+\tableofcontents
 
 \include{parts/coast.texish}

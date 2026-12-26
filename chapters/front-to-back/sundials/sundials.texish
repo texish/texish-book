@@ -12,7 +12,7 @@ First edition
 
 Set in EB Garamond with texish}
 \dedication{For my father, who was never late}
-\contents
+\tableofcontents
 \include{chapters/preface.texish}
 
 \mainmatter
