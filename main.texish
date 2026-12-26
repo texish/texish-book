@@ -24,5 +24,6 @@ Draft. Set with texish.}
 \include{chapters/front-to-back.texish}
 \include{chapters/finding-things.texish}
 \include{chapters/science.texish}
+\include{chapters/many-scripts.texish}
 
 {\include{covers/back.texish}\thebackcover}

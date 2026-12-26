@@ -384,7 +384,7 @@ With that the design is done, and \autoref{fig:alarm} shows it all.
 
 \begin{figure}[h]
 \centerline{\include{science/alarm.texish}}
-\caption{The frost alarm. $R_T$ is a thermistor of 10 kΩ at 25 °C, and $R_1$, $R_2$ and $R_3$ are good to 1 percent. Comparator: MCP6541, with a push-pull output. Gates: one of the four in a 74HC08 (\italic{and}) and one of the four in a 74HC32 (\italic{or}). Transistor: 2N3904. Horn: a piezo buzzer with its own driver, that works from 3 volts. The lamp is lit while the horn is silenced. Not drawn, by custom: each chip is connected to 4.5 V and to ground, and the inputs of its unused gates to ground.}
+\caption{The frost alarm. $R_T$ is a thermistor of 10 kΩ at 25 °C, and $R_1$, $R_2$ and $R_3$ are good to 1 percent. Comparator: MCP6541, with a push-pull output. Gates: one of the four in a 74HC08 (\italic{and}) and one of the four in a 74HC32 (\italic{or}). Transistor: 2N3904. Horn: a piezo buzzer with its own driver, that works from 3 volts. The lamp is lit while the horn is silenced. Not drawn, by custom: each chip is connected to 4.5 V and to ground, with a capacitor of 100 nF between the two, close to the chip, and the inputs of its unused gates to ground.}
 \label{fig:alarm}
 \end{figure}
 
