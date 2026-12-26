@@ -2,7 +2,7 @@
 
 A book on writing and typesetting with [texish](https://github.com/texish/texish), a typesetting engine in the tradition of TeX with a macro language of its own. It starts with a first page and ends with packages you write yourself. It is set with texish.
 
-**This is an early draft**: one chapter and a plan. The engine it needs has not been released yet, and its type is not final, since kerning, ligatures and the shaping of text are still to come.
+**This is a draft**: eleven chapters of the plan are written. The engine it needs has not been released yet, so the book is set with one built from its `dev` branch, and some of what the book describes may still change.
 
 | | |
 |---|---|
