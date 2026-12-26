@@ -32,6 +32,7 @@ look.texish                the settings
 chapters/preface.texish
 chapters/noon.texish
 chapters/clock.texish      and so on, a file for a chapter
+drawings/circle.texish
 covers/front.texish
 covers/back.texish
 \end{verbatim}
@@ -47,6 +48,16 @@ The settings have a file to themselves, for a reason that will come up when you 
 \codefile{front-to-back/sundials/look.texish}
 
 It says \verb|\use{book}| where a paper has \verb|\use{document}|. A chapter's file begins with its \verb|\chapter| and loads nothing, since \mono{look.texish} has done so. Name the files for what they are about and not by number. If \mono{noon.texish} becomes the third chapter its name will still fit.
+
+A drawing goes into a file too, for its commands would only be in the way among the sentences. The chapter on the noon mark has one, and calls it in where the figure stands:
+
+\codefile region:figure {front-to-back/sundials/chapters/noon.texish}
+
+\medskip
+\centerline{\bookpage{2.35in}{figure}}
+\medskip
+
+Nothing in that figure was placed by eye. The file works out where the tip of the shadow falls at each quarter of an hour, and draws a dot there. How that is done belongs to the chapter on pictures.
 
 \section{What Stands Where}\label{sec:order}
 

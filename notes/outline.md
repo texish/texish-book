@@ -23,7 +23,7 @@ A proposal, to be changed freely. For someone who writes and wants good pages: n
 11. **Macros**: definitions, arguments, groups, where a space is set.
 12. **Values and Decisions**: variables, arithmetic, conditions, loops, sequences, maps, strings.
 13. **Boxes and Glue**: the model underneath, horizontal and vertical lists, rules, leaders.
-14. **Pictures**: drawing with coordinates, paths, text in a picture, computed drawings.
+14. **Pictures**: drawing with coordinates, paths, text in a picture, computed drawings. Built around the noon-mark diagram of the sundial book (`chapters/front-to-back/sundials/drawings/circle.texish`).
 15. **Writing a Package**: from a macro that is used twice to a package that others use.
 
 ## Part IV. The Packages

@@ -55,5 +55,6 @@
 | 2026-12-25 | Chapter 2: columns are as wide as they must be for the lines to set without a warning, but in two examples, whose loose lines are the point: the boatswain and the lighthouse. `tools/render.zsh` lists those four lines on every run | Claude |
 | 2026-12-25 | Chapter 2: comments are explained with the characters that do not print, and web addresses beside them | the proofreader's suggestion |
 | 2026-12-25 | A loose line in the text is mended by a change of words, never by spacing or a setting | the director's rule |
+| 2026-12-25 | The sundial book has a diagram in picture mode: the stick, its circle and the tip of its shadow, computed for each quarter of an hour. Chapter 9 shows the page and how the file is called in; Chapter 14 is to build the drawing step by step | author's idea |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

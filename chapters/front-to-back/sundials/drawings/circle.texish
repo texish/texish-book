@@ -1,0 +1,51 @@
+// The stick and its shadow from above, with north at the top.
+// The stick is 84 points high and stands at 0 0, at latitude 45,
+// on a day when the Sun is 20 degrees north of the equator.
+\def dayblue {#1f3a4d}
+\def sungold {#c98a1b}
+
+// Where the tip of the shadow is, so many quarters of an hour
+// after noon: \east and \north, in points.
+\def tip quarters {
+  \set hour {\calc{\quarters * pi / 48}}
+  \set height {\calc{0.2418 + 0.6645 * cos(hour)}}
+  \set east {\calc{84 * 0.9397 * sin(hour) / height}}
+  \set north {\calc{84 * (0.6645 * cos(hour) - 0.2418) / height}}
+}
+
+\picture{
+  // The circle, through the marks of eleven quarters.
+  \stroke{\dayblue}
+  \linewidth{0.6}
+  \circle{0 0 76}
+
+  // North, by way of the point halfway between the crossings.
+  \tip{11}
+  \set half {\north}
+  \set side {\east}
+  \dash{3 2}
+  \line{\calc{0 - side} \half \side \half}
+  \dash{}
+  \linewidth{1}
+  \line{0 0 0 100}
+  \nostroke
+  \fill{\dayblue}
+  \polygon{-3 98 3 98 0 107}
+
+  // A mark for every quarter of an hour, and the two that count.
+  \fill{\sungold}
+  \for\q{\range{-14}{14}}{
+    \tip{\q}
+    \circle{\east \north 1.4}
+  }
+  \circle{\calc{0 - side} \half 3}
+  \circle{\side \half 3}
+  \fill{\dayblue}
+  \circle{0 \half 2}
+  \circle{0 0 3}
+
+  \at anchor:south {0 109}{\italic{north}}
+  \at anchor:north {0 -6}{\italic{the stick}}
+  \at anchor:east {-77 38}{\italic{before noon}}
+  \at anchor:west {77 38}{\italic{after noon}}
+}

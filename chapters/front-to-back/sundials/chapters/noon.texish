@@ -19,7 +19,15 @@ length hardly changes. There is a better way. Draw a circle
 around the foot of the stick. Mark where the tip of the
 shadow crosses it before noon, and where it crosses it again
 after. A line from the stick to the point halfway between the
-two marks runs north.
+two runs north, as Figure~\ref{fig:circle} shows from above.
+
+// tag::figure[]
+\figure[h]{
+  \centerline{\include{drawings/circle.texish}}
+  \caption{Finding north with a stick and a circle}
+  \label{fig:circle}
+}
+// end::figure[]
 
 // tag::exercise[]
 \begin{exercise}
