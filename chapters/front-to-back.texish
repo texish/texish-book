@@ -73,9 +73,9 @@ Half-title & \verb|\halftitle| & the book is bound \\
 Title page & \verb|\maketitle| & always \\
 Copyright page & \verb|\copyrightpage| & others will get copies \\
 Dedication & \verb|\dedication| & you have someone in mind \\
-Contents & \verb|\contents| & it has chapters \\
-List of figures & \verb|\listoffigs| & they will be looked up \\
-List of tables & \verb|\listoftabs| & they will be looked up \\
+Contents & \verb|\tableofcontents| & it has chapters \\
+List of figures & \verb|\listoffigures| & they will be looked up \\
+List of tables & \verb|\listoftables| & they will be looked up \\
 Preface & \verb|\chapter{Preface}| & the book needs explaining \\
 \midrule
 \multicolumn{3}{l}{\italic{Main matter}, after \verb|\mainmatter|} \\
@@ -117,7 +117,7 @@ The copyright page is the back of the title page, so \verb|\copyrightpage| comes
 
 First come the year and the name of whoever holds the rights. After that go the license if there is one, the edition, the publisher's address, and the \italic{ISBN}, the number by which the book trade tells one book from another. If the book will be sold in shops it needs an ISBN, and you get it from the agency for your country or from whoever prints the book for you. A book that you give away needs none.
 
-The \verb|\dedication| has a page to itself, with its words a third of the way down. Then comes \verb|\contents|, and after it the preface:
+The \verb|\dedication| has a page to itself, with its words a third of the way down. Then comes \verb|\tableofcontents|, and after it the preface:
 
 \twopages{contents}{preface}
 
@@ -130,10 +130,10 @@ A preface is about the book: why it was written, for whom, how to use it. What t
 If the captions in your book are what people will come back for, a list of them goes after the contents:
 
 \begin{code}
-\contents
-\listoffigs
-\listoftabs
-\listoflists
+\tableofcontents
+\listoffigures
+\listoftables
+\listoflistings
 \end{code}
 
 The last is for the listings that have a caption, in a book about programs. Each list begins a page under its own heading, and gathers the captions with their numbers and pages. In a book of maps such a list may be used more than the contents. In most others it is a page of titles that nobody asked for. The sundial book has one figure and two tables, and goes without.

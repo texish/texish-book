@@ -225,7 +225,7 @@ Write with labels from the first day. In a paper of three sections the numbers a
 
 \section{The Table of Contents}\label{sec:contents}
 
-With the headings in place, a table of contents is one word, \verb|\contents|, put where the table is to stand. Here is the file from Section~\ref{sec:sections} again, with a title and a table of contents before its first heading:
+With the headings in place, a table of contents is one word, \verb|\tableofcontents|, put where the table is to stand. Here is the file from Section~\ref{sec:sections} again, with a title and a table of contents before its first heading:
 
 \codefile lines:1-7 {parts-of-a-paper/contents.texish}
 
@@ -265,7 +265,7 @@ When you spend more time looking for a paragraph than mending it, the file has g
 \title{The Tides of the North Coast}
 \author{Ann Shore}
 \maketitle
-\contents
+\tableofcontents
 
 \include{parts/moon.texish}
 \include{parts/coast.texish}

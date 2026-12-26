@@ -290,8 +290,8 @@ Tables work the same way, in the environment \mono{table}, and have numbers of t
 A long document may have lists of its figures and its tables, as it has a table of contents. The commands are
 
 \begin{code}
-\listoffigs
-\listoftabs
+\listoffigures
+\listoftables
 \end{code}
 
 \noindent and they belong near the front, after the contents. Each caption is an entry, with its number and page. Such a list is worth a page only if someone will look for a figure by itself, as they may in a field guide or a catalog.
