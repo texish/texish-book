@@ -1,8 +1,8 @@
 $ texish logbook.texish
 Warning: logbook.texish: overfull line: the text
-"logbooks/december-18…" 136.50pt wide does not fit the
-115.20pt measure in paragraph (line 4, column 1, to line 6):
-The weather of that winter is written up in
+"logbooks/december-18…" 139.28pt wide does not fit the
+108.00pt measure in paragraph (line 4, column 1, to line 6):
+The weather of the whole winter is written up in
 ^
 
 wrote logbook.pdf
