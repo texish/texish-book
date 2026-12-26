@@ -2,17 +2,17 @@
 \begin{figure}[h]
 \set plotareaw {135} \set plotareah {120} \set plotml {38}
 \set plotmr {8} \set plotmb {34} \set plotzeroaxis {0}
-\centerline{
+\centering
 \xrange{3}{4}     \xstep{0.5}
 \yrange{1}{5}     \ystep{1}
-\xlabel{$1000/T$ (K$^{-1}$)}
-\ylabel{$\ln(R/\text{kΩ})$}
+\xlabel{$1000/T$ (K$^{-1}$)} \ylabel{$\ln(R/\text{kΩ})$}
 \plot{
   \trendline[gray]{3.1934 1.6734  3.2452 1.8772
     3.2987 2.0868  3.3540 2.3026  3.4112 2.5248
     3.4704 2.7535  3.5317 2.9893  3.5952 3.2323
     3.6610 3.4829  3.7293 3.7414  3.8001 4.0082
     3.8737 4.2836  3.9502 4.5681}
+// end::line[]
   \scatter[black]{3.1934 1.6734  3.2452 1.8772
     3.2987 2.0868  3.3540 2.3026  3.4112 2.5248
     3.4704 2.7535  3.5317 2.9893  3.5952 3.2323
@@ -20,7 +20,6 @@
     3.8737 4.2836  3.9502 4.5681}
   \annotate[black]{3.1}{4.6}{(a)}
 }
-// end::line[]
 \xrange{-20}{40}  \xstep{20}
 \yrange{-1}{2}    \ystep{1}
 \xlabel{temperature (°C)}
@@ -31,7 +30,7 @@
     0 -0.72  5 -0.84  10 -0.84  15 -0.72  20 -0.51
     25 -0.18  30 0.24  35 0.73  40 1.29}
   \annotate[black]{-12}{1.7}{(b)}
-}}
+}
 \caption{Resistance of a thermistor of 10 kΩ, from the table of
   its maker (Vishay, NTCLE100E3). (a) The logarithm of the
   resistance against the reciprocal of the temperature, and the

@@ -1,0 +1,5 @@
+\use{document}
+\use{music}
+\set musickey {F}
+\set musictime {4/4}
+\score{c | f4. f8 f a | g4. f8 g r8 a8 a | f2. |.}

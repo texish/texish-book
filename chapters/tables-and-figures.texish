@@ -398,7 +398,7 @@ the same.
 
 Inside it \verb|\linewidth| is the width of the figure, so the picture fills it exactly. The lines beside it are shorter, and as soon as they have passed its foot they are full again. Such a figure is no float. \autoref{fig:tower} stays with the paragraph it was written before, and if there is no room for it on the page, both go to the next.
 
-Not everything can stand beside it. A new section, a listing, a framed box, or a figure or table with an \mono{h} begins below the picture, and if the text is short it leaves a hole. A small table or a formula stands beside it. If one is too wide for that, it goes below the picture, and the rest of the paragraph comes after it. To have a paragraph begin below the picture although there is room, write \verb|\clearwrap| on a line of its own before it, with a blank line on either side. The space under the picture is the same in both cases.
+Not everything can stand beside it. A new section, a listing, a framed box, or a figure or table with an \mono{h} begins below the picture, and if the text is short it leaves a hole. A small table or a formula stands beside it. If one is too wide for that, it goes below the picture, and the rest of the paragraph comes after it. To have a paragraph begin below the picture although there is room, write \verb|\clearwrap| before it. A blank line around it is not needed, since \verb|\clearwrap| ends the paragraph by itself. The space under the picture is always the same.
 
 For a small table there is \mono{wraptable}, which works the same way.
 

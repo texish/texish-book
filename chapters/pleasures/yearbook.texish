@@ -1,0 +1,153 @@
+\use{document}
+\use{music}
+\use{chords}
+\use{chess}
+\use{calendar}
+\use{map}
+\use{qrcode}
+
+\geometry paper:5.5x8.5 margin:0.55in
+\arrange two-up-booklet
+\def docfont {ebgaramond}
+\def headingfont {ebgaramond}
+\font \docfont 11 regular
+\set baselineskip {13.5}
+\def headline {}
+\def footline {}
+\def month number {\begin{minipage}[t]{1.33in}
+  \vskip 0pt \calendar{2027}{\number}\end{minipage}}
+
+// The front.
+\centerline{\font \docfont 26 regular The Thursday Club}
+\medskip
+\centerline{\font \docfont 12 italic of Hyannis, on Cape Cod}
+\bigskip
+\centerline{\font \docfont 14 regular Yearbook for 2027}
+\bigskip
+{\set calcw {13.6} \set calch {11}
+\set caltitleh {15} \set calheadh {11}
+\set caltitlefill {#31566b}
+\addto caltitlestyle {\fontsize{9}}
+\addto calheadstyle {\fontsize{5.5}}
+\addto caldaystyle {\fontsize{7}}
+\set tabcolsep {3pt}
+\begin{center}
+\begin{tabular}{c c c}
+\month{1} & \month{2} & \month{3} \\[4pt]
+\month{4} & \month{5} & \month{6} \\[4pt]
+\month{7} & \month{8} & \month{9} \\[4pt]
+\month{10} & \month{11} & \month{12} \\
+\end{tabular}
+\end{center}}
+\vfill
+\noindent We meet every Thursday at half past seven, in the reading
+room, but not on November 25, which is Thanksgiving. Bring a friend.
+
+\newpage
+// The song.
+\section*{To End the Evening}
+
+\noindent\italic{All stand in a ring. George Thomson printed the
+song with this tune in 1799. He has it a step lower.}
+
+\medskip
+{\set musickey {G} \set musictime {4/4}
+\set musicgap {5.2} \set musicnote {13} \set musicpad {18}
+\set musicleft {32} \set musicsystemgap {0}
+\set musiclyricgap {4} \set musicchordrise {15}
+\addto musiclyricstyle {\fontsize{8.5}}
+\addto musicchordstyle {\fontsize{9}}
+\lyrics{Should auld ac -- quain -- tance be for -- got, And
+ne -- ver brought to mind? Should auld ac -- quain -- tance
+be for -- got And days o' lang _ syne? For auld _ lang _ syne
+my dear For auld _ lang _ syne, We'll tak a cup o' kind -- ness
+yet For auld _ lang _ syne.}
+\noindent\score{d4 | "G" g4. g8 g4 b4 | "D7" a4. g8 a4 r8 b8 |
+"G" g8 g4. b4 d'4 | "C" e'2. g'4 | "G" d'4. b8 b4 g4 |
+"D7" a4. g8 a4 r8 b8 | "C" g4. e8 "D7" ( e4 d4 ) | "G" g2. ||
+e'4 | "G" ( d'8 b4. ) ( b4. g8 ) | "D7" a4. g8 a4 r8 b8 |
+"G" ( d'8 b4. ) ( b4. d'8 ) | "C" e'2. r8 g'8 |
+"G" d'4 b4 b4 g4 | "D7" a4. g8 a4 r8 b8 |
+"C" ( g8 e4. ) "D7" ( e4. d8 ) | "G" g2. |.}}
+
+\vfill
+\set chordcw {10} \set chordrh {11} \set chorddot {3.6}
+\addto chordnamestyle {\fontsize{11}}
+\addto chordfingerstyle {\fontsize{6.5}}
+\centerline{\chord{G}{3 2 0 0 0 3}{2 1 . . . 3}\qquad
+  \chord{C}{x 3 2 0 1 0}{. 3 2 . 1 .}\qquad
+  \chord{D7}{x x 0 2 1 2}{. . . 2 1 3}}
+
+\newpage
+// The chess column.
+\section*{The Chess Column}
+
+\noindent ``Life is a kind of chess,'' wrote Benjamin Franklin, ``in
+which we have often points to gain, and competitors or
+adversaries to contend with.''
+
+\medskip
+{\set chesssquare {16}
+\noindent\italic{Morphy against the Duke of Brunswick and Count
+Isouard, who consulted together. Paris, 1858.}
+
+\medskip
+\newgame
+\noindent\mainline{1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3
+5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5
+cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6
+15.Bxd7+ Nxd7} (see the diagram)
+\mainline{16.Qb8+ Nxb8 17.Rd8# 1-0}
+
+\medskip
+\newgame
+\hidemoves{1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3
+5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5
+cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6
+15.Bxd7+ Nxd7}
+\centerline{\showboard}
+
+\vfill
+\noindent\bold{A problem for the summer.} White is to move, and
+mates in five. Sam Loyd was seventeen when he made it. The answer
+is on the back.
+
+\medskip
+\fenboard{n1rb4/1p3p1p/1p6/1R5K/8/p3p1PN/1PP1R3/N6k w}
+\centerline{\showboard}}
+
+\newpage
+// The back.
+\section*{Our Outing, on June 19}
+
+\noindent We take the morning boat to Nantucket, where Benjamin
+Franklin's mother was born in 1667, and are home for supper.
+
+\medskip
+\include{cape.texish}
+\centerline{\drawmap{
+  \basemap
+  \route{-70.28 41.65  -70.27 41.60  -70.10 41.32  -70.095 41.288}
+  \place[north]{-70.28}{41.65}{Hyannis}
+  \place[south]{-70.095}{41.285}{Nantucket}
+  \mapwater{-70.42}{41.50}{Nantucket Sound}
+  \mapwater{-70.28}{41.88}{Cape Cod Bay}
+  \scalebar[20]{12}{12}
+  \neatline
+}}
+\vfill
+\noindent\begin{minipage}{1.35in}
+\qrcode[cell:2pt]{https://example.org/thursday-club/2027}
+\end{minipage}
+\begin{minipage}{3in}
+\raggedright
+The news of the club, and any change of plan, is at
+\mono{example.org/thursday-club/2027}.
+
+\medskip
+\rotatebox{180}{\begin{minipage}{2.9in}\raggedright\footnotesize
+The answer: \showmoves{1.b4 Rc5+ 2.bxc5 a2 3.c6 Bc7 4.cxb7}
+and, whatever Black does, the same pawn takes on a8, becomes
+a queen, and mates.
+\end{minipage}}
+\end{minipage}
