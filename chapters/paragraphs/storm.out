@@ -1,13 +1,13 @@
 $ texish storm.texish
 Warning: storm.texish: underfull line: the text "The
 lighthouse stood" is spread to a badness of 10000 in
-paragraph (line 5, column 1, to line 8):
+paragraph (line 4, column 1, to line 7):
 The lighthouse stood through the great storm, but the waves
 ^
 
-Warning: storm.texish: underfull line: the text "the lantern
-and the keeper’s" is spread to a badness of 1335 in paragraph
-(line 5, column 1, to line 8):
+Warning: storm.texish: underfull line: the text "but the
+waves broke" is spread to a badness of 10000 in paragraph
+(line 4, column 1, to line 7):
 The lighthouse stood through the great storm, but the waves
 ^
 

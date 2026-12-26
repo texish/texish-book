@@ -73,5 +73,8 @@
 | 2026-12-26 | Chapter 3 shows a reference to a missing label as a file, `harbors.texish`, and the warning, so that the book itself sets without one. Of what texish printed, the last two lines are left out | Claude |
 | 2026-12-26 | Chapter 3: Section 3.9 must begin on a right-hand page, so that the source of the paper is on the left and its page on the right. The passages before it are kept short for that; look at it after any change to the chapter | Claude |
 | 2026-12-26 | The `\medskip`s around `center` are gone, as it has space of its own. Those around a `\centerline` stay, as it has none | Claude |
+| 2026-12-26 | Chapter 2: its examples of line ends (the ties, the boatswain, the part number, the falling tide, the two paragraphs, the storm) show what they are for in EB Garamond 12 and in the default typeface alike, and the chapter says that other lines may differ. Look at both after any change to them or to the line breaker. This takes the place of the row on the boatswain and the lighthouse | Claude |
+| 2026-12-26 | Chapter 2 tells of the three tries of the line breaker in one paragraph without the names of their parameters, and names `\sloppy` as the last remedy for an overfull line. `\pretolerance`, `\tolerance`, `\emergencystretch` and the parameters of ragged text are left to a later chapter | Claude |
+| 2026-12-26 | Chapter 2 teaches `\url` as what divides an address, and leaves `\breakaddress` to Chapter 10 | Claude, open |
 
 **Open for the author:** a licence for the text and one for the examples; whether the book is also to be sold in print.

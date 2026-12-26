@@ -1,6 +1,6 @@
 \use{document}
 
-\begin{minipage}{1.6in}
-The weather of that winter is written up in
+\begin{minipage}{1.55in}
+The weather of the whole winter is written up in
 \mono{logbooks/december-1887.txt}, day by day.
 \end{minipage}
