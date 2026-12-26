@@ -50,10 +50,10 @@ room, but not on November 25, which is Thanksgiving. Bring a friend.
 \noindent\italic{All stand in a ring. George Thomson printed the
 song with this tune in 1799. He has it a step lower.}
 
-\bigskip
-{\set musickey {1} \set musictimenum {4} \set musictimeden {4}
+\medskip
+{\set musickey {G} \set musictime {4/4}
 \set musicgap {5.2} \set musicnote {13} \set musicpad {18}
-\set musiclyricdrop {21} \set musicleft {32} \set musicsystemgap {0}
+\set musicleft {32} \set musicsystemgap {0}
 \set musiclyricgap {4} \set musicchordrise {15}
 \addto musiclyricstyle {\fontsize{8.5}}
 \addto musicchordstyle {\fontsize{9}}

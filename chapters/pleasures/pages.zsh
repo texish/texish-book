@@ -1,6 +1,6 @@
 #!/bin/zsh
-# pages.zsh: set the yearbook, take the pictures of its two sheets, and keep what texish prints for a mistyped number
-# and for a move that cannot be. Run it again when one of the files or the engine changes. It needs pdftoppm, of poppler.
+# pages.zsh: set the yearbook, take the pictures of its two sheets, and keep what texish prints for a mistyped number,
+# for a move that cannot be and for a bar that is too long. Run it again when one of the files or the engine changes. It needs pdftoppm, of poppler.
 #
 #     chapters/pleasures/pages.zsh
 set -e
@@ -24,3 +24,4 @@ kept() {
 }
 kept number
 kept move
+kept bar
