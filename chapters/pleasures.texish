@@ -11,11 +11,11 @@
 
 The Thursday Club of Hyannis, on Cape Cod, meets once a week in a reading room. There is tea, somebody has brought a guitar, and in the corner two members are playing chess. At the end of the year the club prints a yearbook for the next one, with a song in it, a game, a calendar, and a map for the summer outing. None of these can be typed as words. Each has a notation of its own, which took centuries to settle, and in which people who share no language can read each other's work.
 
-The club is invented, but what it prints is real. This chapter makes its yearbook piece by piece and folds it at the end. For each notation there is a package, and all of them work alike: you write the thing in letters, much as you would dictate it over the telephone, and the package draws it. Take the sections in any order. If you do not play chess, there is always the tea.
+The club is invented, but what it prints is real. This chapter makes its yearbook piece by piece and folds it at the end. For each notation there is a package, and all of them work alike: you write the thing in letters, much as you would dictate it over the phone, and the package draws it. Take the sections in any order. If you do not play chess, there is always the tea.
 
 \section{A Round for Four Voices}\label{sec:round}
 
-The evening begins with a round, because a round needs no rehearsal. Load \mono{music} at the head of the file, and write the notes in \verb|\score|, by their letters, with a space between them and a bar where the bar line goes:
+The evening begins with a round, because a round needs no rehearsal. Load \mono{music} at the head of the file, and write the notes in \verb|\score|, by their letters, with a space between them and an upright stroke, \mono{|}, where the bar line goes:
 
 \begin{example}
 \begin{center}
@@ -23,7 +23,7 @@ The evening begins with a round, because a round needs no rehearsal. Load \mono{
 \end{center}
 \end{example}
 
-Sing each bar twice, and you will know it for \italic{Frère Jacques}. A plain letter is a \italic{quarter note}, with a filled head and a stem. The 2 makes a \italic{half note}, which lasts twice as long and has an open head. The other lengths are written the same way: 1 for a whole note, 8 for an eighth, then 16 and 32. The next letter without a number is a quarter again.
+What lies between two bar lines is a \italic{bar}, or \italic{measure}. Sing each bar twice, and you will know the tune for \italic{Frère Jacques}. A plain letter is a \italic{quarter note}, with a filled head and a stem. The 2 makes a \italic{half note}, which lasts twice as long and has an open head. The other lengths are written the same way: 1 for a whole note, 8 for an eighth, then 16 and 32. The next letter without a number is a quarter again.
 
 The five lines are the \italic{staff}. Every line and every space between two lines is a letter, and the higher a note stands, the higher it sounds. The plain letters run from middle C, which hangs below the staff on a short line of its own, up to the B above it. An apostrophe lifts a note by an octave, and a comma lowers it by one, so \mono{c'} is the next C up, and \mono{g,} is the G below middle C. The rest of the round goes twice too:
 
@@ -47,11 +47,11 @@ Look at the stems once more. They all rise from the right side of their heads. T
 \end{center}
 \end{example}
 
-The reason is economy. A stem is about as long as an octave is high. If those of the high notes rose too, they would stick far out of the staff, and the lines of music would have to stand farther apart. Turned toward the middle, nearly all of them stay inside. Texish sees to it, as it sees to the short lines above and below the staff, and to which way a flag points.
+The reason is economy. A stem is about as long as an octave is high. If those of the high notes rose too, they would stick far out of the staff, and the lines of music would have to stand farther apart. Turned toward the middle, none of them sticks out by more than a space and a half. Texish takes care of this, and of the short lines above and below the staff, and of which way a flag points.
 
 \section{The Signs at the Front}\label{sec:signs}
 
-A tune in the club's yearbook must be fit to be played by a stranger. For that the staff has some signs at its beginning. You set them before the score:
+A stranger who opens the club's yearbook should be able to play the tune in it. For that the staff has some signs at its beginning. You set them before the score:
 
 \begin{example}
 \set musickey {F}
@@ -65,21 +65,21 @@ First comes the \italic{clef}, which texish puts there without being asked. This
 
 Next is the \italic{key signature}. You give \mono{musickey} the name of the key, and texish knows its signs: \mono{G} has one sharp, \mono{Eb}, which is E flat, has three flats, and a small \mono{m} makes a minor key, as in \mono{Am} or \mono{F#m}. The one flat of F, as here, makes every B in the piece a B flat. For a sharp or a flat that is not in the signature, write the sign before the letter: \mono{+f} is F sharp, \mono{-b} is B flat, and \mono{nb} is B natural.
 
-The two figures are the \italic{time signature}. The lower one names a kind of note, here the quarter, and the upper one says how many of them fill a bar. You write them in \mono{musictime} as a fraction, \mono{4/4} or \mono{3/4}, but they are none, and no line stands between them. The first note is before the first full bar. Such an \italic{upbeat} is how a great many songs begin, on a word like \italic{the} or \italic{and} that leans toward the next one.
+The two figures are the \italic{time signature}. The lower one names a kind of note, here the quarter, and the upper one says how many of them fill a bar. You write them in \mono{musictime} as a fraction, \mono{4/4} or \mono{3/4}, but they are not one, and no line stands between them. The first note is before the first full bar. Such an \italic{upbeat} is how a great many songs begin, on a word like \italic{the} or \italic{and} that leans toward the next one.
 
-The other new things are small. A point after the length is the \italic{dot} of the musicians, and makes the note half as long again: \mono{f4.} lasts three eighths, and with the \mono{f8} after it fills two quarters. The letter \mono{r} is a rest, with a length like any note. Two bars together make a double line, for the end of a part. A part that is to be sung twice stands between \mono{|:} and \mono{:|}.
+The other new things are small. A period after the length is the \italic{dot} of the musicians, and makes the note half as long again: \mono{f4.} lasts three eighths, and with the \mono{f8} after it fills two quarters. The letter \mono{r} is a rest, with a length like any note. Two strokes together make a double line, for the end of a part. A part that is to be sung twice stands between \mono{|:} and \mono{:|}.
 
 Once it knows the time, texish counts with you. If a bar has five quarters in it, five are printed, and a warning says which bar it is:
 
 \verbatimfile{pleasures/bar.out}
 
-\noindent An upbeat is no mistake, and the bars are numbered from the first full one after it. The last bar may be full, or short by just as much as the upbeat lasts, so that the tune can go around again. For any other length there is a warning. A short bar before a double line or a repeat sign is let pass, because there a bar may be broken in two. Add those up yourself.
+\noindent An upbeat is no mistake, and the bars are numbered from the first full one after it. The last bar may be full, or short by just as much as the upbeat lasts, so that the tune can go around again. For any other length there is a warning. A bar may also be broken in two by a double line or a repeat sign. Texish then adds the two pieces together, and warns you if they do not make a full bar.
 
 \section{Words under the Notes}\label{sec:words}
 
 At the end of the evening the members stand in a ring and sing what is sung on such occasions nearly everywhere. The words of \italic{Auld Lang Syne} are by Robert Burns, who said that he had taken them down from an old man's singing.
 
-They were first printed with the tune that we know in 1799, in George Thomson's collection of Scottish airs, and that is where the notes below are from. His engraver wrote an eighth where we have a quarter, and so has 2 and 4 at the front. Song books now write it as you see it here. The rhythm is his too. In \italic{never} the short note comes first and the long one after it, which is called a Scotch snap. Most singers have since smoothed it away.
+They were first printed with the tune that we know in 1799, in George Thomson's collection of Scottish airs. The notes below are from his printing of 1801. The engraver wrote an eighth where we have a quarter, and so has 2 and 4 at the front. Songbooks now write it as you see it here. The rhythm is Thomson's too. In \italic{never} the short note comes first and the long one after it, which is called a Scotch snap. Most singers have since smoothed it away.
 
 Words are given to \verb|\lyrics|, directly before the score, one syllable for each note. Two hyphens with spaces around them divide a word, and print as one hyphen, halfway between the two syllables. If a syllable is sung on two notes, an underscore stands for the second. That happens at \italic{lang}, and the curve that joins its notes, a \italic{slur}, says the same to the eye. A slur is a pair of round brackets in the score. Rests get no syllable, and are passed over.
 
@@ -115,7 +115,7 @@ We'll tak a cup o' kind -- ness yet For auld _ lang _ syne.}
 
 Names are written as they are said: \mono{Am7}, \mono{Bb}, \mono{F#m}, and \mono{F/C} for an F with a C in the bass. The \mono{b} is printed as a flat and the \mono{#} as a sharp, and in a score the figure is raised.
 
-Compare the notes with those of the verse. The tune is the same all through, but the chorus here is a step higher, with one sharp in place of one flat. Every song sheet for the guitar has to make this choice. In F, where Thomson has it, the first chord a beginner meets is one of the hard ones. In G all three are easy. To move a tune like this is to \italic{transpose} it, and if you change the key you change every note and every chord with it.
+Compare the notes with the second half of the verse, from the second \italic{Should}. The tune is nearly the same, but the chorus here is a step higher, with one sharp in place of one flat. Every song sheet for the guitar has to make this choice. In F, where Thomson has it, the first chord a beginner meets is one of the hard ones. In G the three chords of this chorus, G, C and D7, are all easy. To move a tune like this is to \italic{transpose} it, and if you change the key you change every note and every chord with it.
 
 What the fingers do is shown by a \italic{chord box}. The package is \mono{chords}, and its command takes the name, the frets and the fingers:
 
@@ -128,9 +128,9 @@ What the fingers do is shown by a \italic{chord box}. The package is \mono{chord
 \end{center}
 \end{example}
 
-The box is the neck of the guitar, held upright in front of you with the strings toward you. The six upright lines are the strings, the lowest at the left. The thick line is the \italic{nut}, where the neck ends, and the thinner ones below it are the frets. Both lists have six places, one for each string, from the lowest to the highest. In the first, a number is the fret at which the string is pressed, \mono{0} is an open string, and \mono{x} is one that must not sound. In the second, 1 is the index finger and 4 the little finger, and a point is no finger at all. Leave the second list empty, as \verb|{}|, and the dots have no numbers.
+The box is the neck of the guitar, held upright in front of you with the strings toward you. The six upright lines are the strings, the lowest at the left. The thick line is the \italic{nut}, where the neck ends, and the thinner ones below it are the frets. Both lists have six places, one for each string, from the lowest to the highest. In the first, a number is the fret at which the string is pressed, \mono{0} is an open string, and \mono{x} is one that must not sound. In the second, 1 is the index finger and 4 the little finger, and a period is no finger at all. Leave the second list empty, as \verb|{}|, and the dots have no numbers.
 
-The last box is the F that we have been avoiding. One finger lies across all six strings, which is a \italic{barre}. It goes in brackets before the name, as its fret and the first and the last string it covers.
+The last box is the F that we have been avoiding. One finger lies across all six strings, which is a \italic{barre}. It goes in brackets before the name, as its fret and the first and the last string it covers. The strings are counted from the lowest here, as in the lists.
 
 Print a box for each chord of a song once, at the head or the foot of the sheet. After the third verse nobody looks at them.
 
@@ -138,7 +138,7 @@ Print a box for each chord of a song once, at the head or the foot of the sheet.
 
 ``Life is a kind of chess,'' wrote Benjamin Franklin, ``in which we have often points to gain, and competitors or adversaries to contend with.'' The club's own chess column has a famous game each year. This time it is one that was played in the fall of 1858 in a box at the Italian Opera in Paris, during the performance. Paul Morphy of New Orleans was twenty-one. The box belonged to the Duke of Brunswick, who played against him together with a Count Isouard. Morphy is said to have wanted to see the opera.
 
-Chess players write a move as the letter of the piece and the square it goes to. The columns of the board are called \italic{files}, and are the letters a to h. The rows are \italic{ranks}, 1 to 8, counted from White's side. K, Q, R and B are king, queen, rook and bishop, N is the knight, and a pawn has no letter. An \mono{x} says that something is taken, a plus sign that the king is attacked, and \mono{O-O-O} is castling on the long side. The package is \mono{chess}, and you type the game as you would write it down:
+Chess players write a move as the letter of the piece and the square it goes to. The columns of the board are called \italic{files}, and are the letters a to h. The rows are \italic{ranks}, 1 to 8, counted from White's side. K, Q, R and B are king, queen, rook and bishop, N is the knight, and a pawn has no letter. An \mono{x} says that something is taken, a plus sign that the king is attacked, and \mono{#} that he is mated. \mono{O-O} is castling on the short side and \mono{O-O-O} on the long, with the letter O and not the figure 0. A pawn that reaches the last rank and becomes a queen has \mono{=Q} after the square, and \mono{1-0} at the end says that White has won. The package is \mono{chess}, and you type the game as you would write it down:
 
 \begin{example}
 \newgame
@@ -148,7 +148,7 @@ cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6
 15.Bxd7+ Nxd7}
 \end{example}
 
-Two things happened here. The letters were printed as small pieces, so that a reader in any country can follow. Open ones move for White and solid ones for Black. And the moves were played. \verb|\newgame| sets up the board, and \verb|\mainline| moves the men on it while it prints. To see what has come of it, use \verb|\showboard|:
+Two things happened here. The letters of the pieces were printed as small pictures, so that a reader in any country can follow. Open ones move for White and solid ones for Black. And the moves were played. \verb|\newgame| sets up the board, and \verb|\mainline| moves the men on it while it prints. To see where that leaves them, use \verb|\showboard|:
 
 \begin{example}
 \begin{center}
@@ -158,9 +158,9 @@ Two things happened here. The letters were printed as small pieces, so that a re
 
 You never say where a piece stands, and so the diagram cannot disagree with the game.
 
-Every chess book has its diagrams this way around, with White at the foot of the page and the first rank lowest. The reader sits where White sits, whoever is to win. A light square is at the right-hand end of the row nearest to you, and if it is dark, the board has been turned.
+Nearly every chess book has its diagrams this way around, with White at the foot of the page and the first rank lowest. The reader sits where White sits, whoever is to win. For a book written from Black's side, \verb|\set chessflip {1}| turns the board around. Either way a light square is at the right-hand end of the row nearest to you. If yours is dark, the board lies sideways.
 
-Black has a knight more than White, but his rook and his bishop in the corner on the right have not moved in the whole game. Now it is White's turn. Stop here, if you like, and find the end before you read it. The position is still in memory, so the next line goes on from there, and is numbered to suit:
+Black has a knight for two pawns, but his rook and his bishop in the corner on the right have not moved in the whole game. Now it is White's turn. Stop here, if you like, and find the end before you read it. The position is still in memory, so the next line goes on from there, and is numbered to suit:
 
 \begin{example}
 \noindent\mainline{16.Qb8+ Nxb8 17.Rd8# 1-0}
@@ -172,15 +172,15 @@ Black has a knight more than White, but his rook and his bishop in the corner on
 \end{center}
 \end{example}
 
-He gives up his queen, and mates with a rook and a bishop, the only pieces he has left. The squares to be tinted are named in \mono{chesshighlight}, and \mono{chesssquare} is the side of one square in points. A board of 17, which is what you get without it, is just under two and a half inches wide with its letters. Do not go much below 12 on paper.
+He gives up his queen, and mates with a rook and a bishop, the only pieces he has left. The squares to be tinted are named in \mono{chesshighlight}, and \mono{chesssquare} is the side of one square in points. A board of 17, which is what you get without it, is a little over two inches wide with its letters. Do not go much below 12 on paper.
 
 Because the moves are played, most slips are found. If no piece can make a move, or if one of its own side is already on the square, texish goes on without it, and says where the game stood:
 
 \verbatimfile{pleasures/move.out}
 
-\noindent The string of letters and strokes in this message is the position, and the next section explains it. A slip that happens to be possible is not found, nor is a check that is none. So look at the last diagram, and see whether it is the one in your source.
+\noindent The string of letters and strokes in this message is the position, and the next section explains it. Texish knows how the pieces move, but it is no referee. It does not notice a king left in check, castling through other men, or an \mono{x} where nothing is taken, and it does not read the numbers of the moves. A slip that happens to be possible is not found either. So look at the last diagram, and see whether it is the one in the book you copied from.
 
-Two more commands do half of the work each. \verb|\hidemoves| plays moves and does not print them, which takes the board to a position without a word on how it got there. \verb|\showmoves| prints them and does not play them. The remarks between the moves need that, the ones that begin ``but not.''
+Two more commands do half of the work each. \verb|\hidemoves| plays moves and does not print them, which takes the board to a position without a word on how it got there. \verb|\showmoves| prints them and leaves the board as it is. Use it for a move that was not made, as in a remark like ``but not 16.Rd3.''
 
 \section{A Problem for the Summer}\label{sec:problem}
 
@@ -197,7 +197,7 @@ A chess problem is a position that nobody has played. Somebody composed it, as o
 
 Read the line as you would read the diagram, from the top left. A letter is a man, capital for White and small for Black, and a figure is so many empty squares. A stroke ends the row. The first one, \mono{n1rb4}, is a black knight, an empty square, a black rook, a black bishop, and four empty squares. The \mono{w} at the end says that White is to move. Programs for playing chess write this line for you when you ask them to copy a position.
 
-Sam Loyd was seventeen when he made the problem. He had a friend who claimed that he could always tell which man would give the mate, and Loyd bet him a dinner that he could not even name one that would \italic{not}. The friend looked at the board and chose the pawn on b2. It is the least likely of them all, and you may want to look for the answer yourself before you read on.
+Sam Loyd was seventeen when he made the problem. As he told it, he had a friend who claimed that he could always tell which man would give the mate, and Loyd bet him a dinner that he could not even name one that would \italic{not}. The friend looked at the board and chose the pawn on b2. It is the least likely of them all, and you may want to look for the answer yourself before you read on.
 
 It is the pawn on b2. It goes two squares, takes, walks, takes, and takes again in the far corner, where it becomes a queen:
 
@@ -208,11 +208,11 @@ It is the pawn on b2. It goes two squares, takes, walks, takes, and takes again 
 
 White threatens each time to bring a rook to the first rank, so that Black has no time for the pawn. There are other defenses, and all of them lose in five moves or sooner. Loyd called the problem \italic{Excelsior}, after the poem by Longfellow in which a young man goes ever upward.
 
-In the yearbook the answer stands on another page, and upside down, which is the custom and a kindness. It takes one command: \verb|\rotatebox{180}{…}|.
+In the yearbook the answer stands on another page, and upside down, which is the custom and a kindness. It takes one command, \verb|\rotatebox{180}{…}|, with a \mono{minipage} inside if the answer is longer than a line.
 
 \section{A Year on a Page}\label{sec:year}
 
-A calendar is a table that a program can fill in, because the rule has not changed since 1582. The one thing it cannot know is where your week begins. In the United States it begins on Sunday, and so it does in Canada, Mexico, Brazil and Japan. In most of Europe it begins on Monday, and the international standard for writing dates says so too. In Egypt and in some of its neighbors it is Saturday. No reader notices this until it is done the other way, and then they come a day late, because one looks at the column and not at its heading. So ask where your calendar will hang.
+A calendar is a table that a program can fill in, because the rule has not changed since 1582. The one thing it cannot know is where your week begins. In the United States it begins on Sunday, and so it does in Canada, Mexico, Brazil and Japan. In most of Europe it begins on Monday, and the international standard for writing dates says so too. In Egypt and in some of its neighbors it is Saturday. No reader notices this until it is done the other way, and then they come a day early or a day late, because one looks at the column and not at its heading. So ask where your calendar will hang.
 
 The package \mono{calendar} draws one month when you give it a year and the number of the month. The setting \mono{calweekstart} is 0 for Sunday, 1 for Monday, and so on to 6 for Saturday:
 
@@ -233,29 +233,31 @@ Small months can stand side by side, as many as the page is wide. The size of th
 
 \begin{example}
 \set calcw {15} \set calch {12}
-\set caltitleh {15} \set calheadh {11} \set caltitlefill {#31566b}
+\set caltitleh {15} \set calheadh {11}
+\set caltitlefill {#31566b}
 \addto caltitlestyle {\fontsize{9}}
 \addto calheadstyle {\fontsize{6}}
 \addto caldaystyle {\fontsize{7.5}}
 \begin{center}
-\calendar{2027}{2}\quad\calendar{2027}{3}\quad
+\calendar{2027}{2}\quad
+\calendar{2027}{3}\quad
 \calendar{2027}{4}
 \end{center}
 \end{example}
 
 These three have five weeks each. A month may also have six, or once in some years four. Then the boxes are not equally tall, and they are level at the foot, like words of different sizes in one line. To have them level at the head, put each in a \mono{minipage} with a \mono{[t]}, and begin it with \verb|\vskip 0pt|. The whole year in the yearbook, at the end of this chapter, is a table of twelve of those.
 
-One caution about old dates. The package counts by our calendar, however early the year. Britain and its colonies took it up only in 1752, when September 2 was followed by September 14, and so no month of that name was ever as short on Cape Cod. If you print a month from before that time, compare it with a book.
+One caution about old dates. The package counts by our calendar, however early the year. Britain and its colonies took it up only in 1752, when September 2 was followed by September 14, and so no September was ever as short on Cape Cod. If you print a month from before that time, compare it with a book.
 
 \section{The Way to the Island}\label{sec:map}
 
 The outing in June goes to Nantucket, and for once the chess players had their way: Benjamin Franklin's mother was born there, in 1667. The members need to see which way they will be going, and for that a map must leave out nearly everything. A map for walkers has every path. A map that explains a journey has the coast, two harbors and a line between them.
 
-Every place on a map is given by its longitude and latitude, in degrees, in that order. West is negative, and so is south. You can read both off most maps on the Web. An older map or a chart gives minutes, and there are sixty of them in a degree: 41 degrees and 39 minutes north is 41.65, which is Hyannis.
+The package is \mono{map}. Every place on a map is given by its longitude and latitude, in degrees, in that order. West is negative, and so is south. You can read both off most maps on the Web. An older map, or a chart for sailors, gives minutes, and there are sixty of them in a degree: 41 degrees and 39 minutes north is 41.65, which is Hyannis.
 
-The coast has far too many corners to type. Ours is from \italic{Natural Earth}, an atlas of the whole world in files, which its makers have given to the public. You may print it, change it and sell it, and need not ask. Texish does not read those files itself. A short program in Python, \mono{coast.py}, cuts a piece out of them and writes it as \verb|\basemap|. It lies beside the source of this chapter, and says at its head how to use it. For your own piece of the world you give it four numbers: the west, south, east and north edges.
+The coast has far too many corners to type. Ours is from \italic{Natural Earth}, an atlas of the whole world in files, which its makers have given to the public. You may print it, change it and sell it, and need not ask. Texish does not read those files itself. A short program in Python, \mono{coast.py}, cuts a piece out of them and writes it as \verb|\basemap|. It is kept with the source of this book, at \mono{github.com/texish/texish-book}, in the folder \mono{chapters/pleasures}, and says at its head how to use it. You download two files of Natural Earth, and give the program five numbers, the west, south, east and north edges in degrees and the width of the map in points, and then the names of the files.
 
-Natural Earth is drawn to be seen from far away. It is right for a region or a country. On a map of one village its coast would be a few straight strokes, but for that you do not need it. Draw the roads yourself, with a \verb|\route| for each. \verb|\mapbounds|, with the same four numbers, takes the place of the file.
+Natural Earth is drawn to be seen from far away. It is right for a region or a country. On a map of one village its coast would be a few straight strokes, but for that you do not need it. Draw the roads yourself, with a \verb|\route| for each. \verb|\mapbounds|, with the same four edges, takes the place of the file.
 
 Here is the map of the outing. The first line brings in the coast:
 
@@ -264,7 +266,7 @@ Here is the map of the outing. The first line brings in the coast:
 \begin{center}
 \drawmap{
   \basemap
-  \route{-70.28 41.65 -70.27 41.60 -70.10 41.32 -70.095 41.288}
+  \route{-70.28 41.65 -70.27 41.60 -70.1 41.32 -70.095 41.288}
   \place[north]{-70.28}{41.65}{Hyannis}
   \place[south]{-70.095}{41.285}{Nantucket}
   \mapwater{-70.42}{41.50}{Nantucket Sound}
@@ -275,13 +277,13 @@ Here is the map of the outing. The first line brings in the coast:
 \end{center}
 \end{example}
 
-The commands are drawn in the order in which they stand, each over the ones before it. \verb|\basemap| is the land. \verb|\route| joins the points in its list, a longitude and a latitude for each. \verb|\place| puts a dot and a name, and the word in brackets says on which side of the dot the name goes. Without it the name stands at the right or the left, whichever has more room. A name should be read at once as belonging to its dot, and should not lie across a coast if there is room beside it. Nantucket is a little too short for its name. \verb|\mapwater| sets the name of a sea or a lake, in italics. Mapmakers have done that for centuries, so that nobody looks for a town called Cape Cod Bay.
+The commands are drawn in the order in which they stand, each over the ones before it. \verb|\basemap| is the land. \verb|\route| joins the points in its list, a longitude and a latitude for each. \verb|\place| puts a dot and a name, and the word in brackets puts the name above the dot, \mono{north}, or below it, \mono{south}. Without it the name stands at the right or the left, whichever has more room. A name should be read at once as belonging to its dot, and should not lie across a coast if there is room beside it. Nantucket is a little too narrow for its name, and there we have let it cross. \verb|\mapwater| sets the name of a sea or a lake, in italics. Mapmakers have done that for centuries, so that nobody looks for a town called Cape Cod Bay.
 
 \verb|\scalebar[20]| draws a bar of twenty kilometers, with its left end at the place you give, this time in points from the lower left corner. Never leave it out. It is better than words like ``one inch to ten miles,'' because it stays true when somebody copies the page at another size. The \italic{neatline} is the frame, and comes last so that it lies over everything. The line of the voyage, by the way, shows where the boat goes, not how to steer it.
 
 \section{A Code on the Back}\label{sec:codes}
 
-A yearbook cannot say that the boat has been canceled. So on its back is a code that leads to the club's page, where the news is. This one is a QR code, which a telephone reads with its camera:
+A yearbook cannot say that the boat has been canceled. So on its back is a code that leads to the club's page, where the news is. This one is a QR code, from the package \mono{qrcode}, which a phone reads with its camera:
 
 \begin{example}
 \begin{center}
@@ -293,7 +295,7 @@ The \mono{cell} is the side of one of the small squares. Texish chooses how many
 
 What people forget is the white. A reader finds the code by the edge between it and what is around it, and needs an empty border for that, called the \italic{quiet zone}. For a QR code it is four squares wide on every side. The package puts it there, and counts it as part of the box, so you can set the code beside anything. Do not trim it because it looks like wasted room, and do not print the code on a photograph. The squares must be dark and the paper light. Some squares may be lost to a fold or a coffee stain, since the code says everything more than once in a way: with the setting you get, about a quarter of it can go. For a poster in the rain, write \mono{ecc:h} in the brackets, and it is nearly a third.
 
-Print the address in letters too, for whoever has no telephone in hand.
+Print the address in letters too, for whoever has no phone in hand.
 
 \subsection*{The Bars on a Book}
 
@@ -306,7 +308,7 @@ The code with bars says much less. It is only a number, of thirteen figures, and
 \end{center}
 \end{example}
 
-Type the hyphens where your agency has put them. They are printed over the bars. The last figure is computed from the other twelve, so that a slip of the finger is found, and texish finds it for you. If the numbers do not agree, there is no code:
+Type the hyphens where your agency has put them. They are printed over the bars. The last figure is computed from the other twelve, so that a slip of the finger is found, and texish finds it for you. If the numbers do not agree, texish stops, and there is no PDF until you have mended it:
 
 \verbatimfile{pleasures/number.out}
 
@@ -336,7 +338,7 @@ A letter sheet folded in the middle has four pages, and that is the whole yearbo
   \label{fig:yearbook}
 \end{figure}
 
-There is nothing in its source, \mono{yearbook.texish}, that you have not seen, here or in \autoref{ch:page}. It loads \mono{document} and six packages of this chapter, and goes on:
+Most of its source, \mono{yearbook.texish}, you have seen, here or in earlier chapters. What is new are mainly settings that make the staff, the chord boxes and the words smaller, and each is named for what it changes. The file loads \mono{document} and six packages of this chapter, and goes on:
 
 \codefile lines:9-14 {pleasures/yearbook.texish}
 
