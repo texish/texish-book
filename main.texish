@@ -22,5 +22,6 @@ Draft. Set with texish.}
 \include{chapters/the-page.texish}
 \include{chapters/type.texish}
 \include{chapters/front-to-back.texish}
+\include{chapters/finding-things.texish}
 
 {\include{covers/back.texish}\thebackcover}

@@ -1,0 +1,12 @@
+// Words explained in a glossary at the end. Set on a sheet of 6 by 9 inches, and shown in the chapter as a part of it.
+\use{document}
+\use{glossary}
+
+// tag::text[]
+\include{terms.texish}
+
+The worms fled into their \glspl{burrow}. By morning each
+\gls{burrow} had a fresh \gls{casting} beside it.
+
+\printglossary
+// end::text[]
