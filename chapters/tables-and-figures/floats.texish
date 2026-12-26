@@ -1,5 +1,4 @@
-// The two small pages shown in the section on floats. Made at the root of the book with
-//     .engine/bin/texish chapters/tables-and-figures/floats.texish -t png -r 300 -o images/floats.png
+// The two small pages shown in the section on floats. pages.zsh takes their pictures.
 \use{document}
 \geometry paper:3.5x4.4 margin:0.4in
 
@@ -13,11 +12,11 @@ A week later the two are at right angles, and the Sun works against the
 Moon. High water is then not so high, and low water not so low. These
 are the \italic{neap} tides. \autoref{fig:month} shows half a month.
 
-\figure{
+\begin{figure}
   \includegraphics[width=\linewidth]{../../images/tide-curve.png}
   \caption{Fifteen days of tide, from springs to neaps and back.}
   \label{fig:month}
-}
+\end{figure}
 
 The Moon has the larger part in this. The Sun is far heavier, but it is
 also far away, and what raises a tide is not the pull itself but the

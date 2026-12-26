@@ -1,7 +1,6 @@
 // images/tide-curve.png: fifteen days of tide, computed from its two chief waves, that of the Moon (12.42 hours) and
-// that of the Sun (12.00 hours, 0.47 as high). Made
-// at the root of the book with
-//     .engine/bin/texish chapters/tables-and-figures/tide-curve.texish -t png -r 600 -o images/tide-curve.png
+// that of the Sun (12.00 hours, 0.47 as high).
+// pages.zsh takes the picture.
 \use{plot}
 \geometry paper:4.6x1.72 margin:0.05in
 \set plotareaw {290}
