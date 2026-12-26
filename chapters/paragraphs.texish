@@ -282,7 +282,7 @@ The text in \mono{flushleft} is \italic{ragged}: its lines begin together and en
 
 Center a title, a line or two of an invitation, a short verse. Do not center a paragraph. The eye goes back to the left margin at the end of every line, and in centered text the margin is never where it was. Text that is flush right has the same fault, and is for a date or a signature.
 
-To begin a new line in one of these, end the last one with two backslashes. An address is made that way:
+To begin a new line in one of these, put two backslashes at the end of the line before it. An address is made that way:
 
 \begin{example}
 \begin{flushleft}

@@ -16,10 +16,12 @@ noon on every sunny day of the year.
 
 It is hard to see when a shadow is shortest, for at noon its
 length hardly changes. There is a better way. Draw a circle
-around the foot of the stick. Mark where the tip of the
-shadow crosses it before noon, and where it crosses it again
-after. A line from the stick to the point halfway between the
-two runs north, as Figure~\ref{fig:circle} shows from above.
+with the foot of the stick at its center, wide enough that
+the noon shadow ends well inside it. Mark where the tip of
+the shadow crosses it before noon, and where it crosses it
+again after. A line from the stick to the point halfway
+between the two runs north, as Figure~\ref{fig:circle} shows
+from above.
 
 // tag::figure[]
 \begin{figure}[h]

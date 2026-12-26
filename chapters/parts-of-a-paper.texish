@@ -151,7 +151,7 @@ Is bound in shallows and in miseries.
 \end{verse}
 \end{example}
 
-The last line needs no backslashes, and a blank line begins a new stanza. A line of verse that is too long for the page goes on below, set in further, so that nobody takes the rest of it for a line of the poem. If the poet set a line in, begin it with \verb|\quad|.
+The last line needs no backslashes, and a blank line begins a new stanza. A line of verse that is too long for the page goes on below, set in further, so that nobody takes the rest of it for a line of the poem. If the poet set a line in, begin it with \verb|\quad|, a space as wide as the type is high.
 
 \section{Notes at the Foot and in the Margin}
 
@@ -205,7 +205,7 @@ See \autoref{sec:labels}. Verse has its place in the section
 called ``\nameref{sec:quotations}.''
 \end{example}
 
-\verb|\autoref| supplies the word as well as the number. It is \italic{Section} here, and \italic{Subsection}, \italic{Chapter}, \italic{Figure} or \italic{Table} where the label belongs to one of those. The space inside it never breaks, so it needs no tilde. \verb|\nameref| prints the title as it stands in the heading. Change the title, and the reference changes.
+\verb|\autoref| supplies the word as well as the number. It is \italic{Section} here, and \italic{Subsection}, \italic{Chapter}, \italic{Figure} or \italic{Table} where the label belongs to one of those. The space inside it never breaks, so it needs no tilde. \verb|\nameref| prints the title of the heading. Change the title, and the reference changes.
 
 The name is yours to choose, and the reader never sees it. Name a place for what it is about and not for where it is: \mono{sec:delay} will still be true when \mono{sec:three} has become the fifth. The \mono{sec:} in front is only a habit, but a good one. With \mono{fig:} for figures and \mono{tab:} for tables, a name says what it leads to.
 
@@ -239,7 +239,7 @@ Every numbered heading is listed, down to the third size, with the page it is on
 
 A title that is too long for the table can be given a short form in square brackets: \verb|\section[The Delay]{Why the Tide Is Late}|. The section keeps the long one. The contents have the short one, and so do \verb|\nameref| and the head of a book's page.
 
-There is something odd about that table. It stands before the sections it lists, so when texish sets it, the headings have not been read yet and their pages are not known. The same goes for ``see page 12'' in a paragraph on page 2.
+There is something odd about a table of contents. It stands before the sections it lists, so when texish sets it, the headings have not been read yet and their pages are not known. The same goes for ``see page 12'' in a paragraph on page 2.
 
 Texish deals with this by setting the document more than once. The first time through, it does not know the numbers, and notes where each heading and each label comes to stand. The second time it fills in what it noted. That can move things: a table of contents that was empty now takes up half a page, and pushes a section onto the next. So texish compares, and if anything has moved it sets the document again, until all the numbers agree with the pages.
 
