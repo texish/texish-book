@@ -6,6 +6,9 @@
 \def ar text {{\typeface{arabic}\text}}
 \def hin text {{\typeface{devanagari}\text}}
 \def ethi text {{\typeface{ethiopic}\text}}
+// Khmer has no face of its own in texish: the file of this one, with its license, is in the folder of the chapter.
+\loadfont{khmer}{many-scripts/NotoSerifKhmer-Regular.ttf}
+\def khm text {\foreign{km}{\typeface{khmer}\text}}
 // A line of the specimens: the name of the script, the name of the face, and a text.
 \def scriptline title face text {
   \needspace{44pt}
@@ -94,9 +97,10 @@ Korean & \mono{cjkkr} & \mono{ko} \\
 \end{tabular}
 \end{center}
 
-Some scripts texish cannot set yet: Khmer, Burmese, Lao, Tibetan, Sinhala, Odia and Malayalam. It has no face for them, so their letters come out as small empty boxes, with a warning for each. To load a face of your own does not help, because in these scripts the letters and signs do not all come together as they should.
+// LOOK AGAIN: Tibetan should be able to end a line after the dot between syllables (U+0F0B); once it does, the last sentence goes.
+Seven more scripts have no face in the list: Khmer (\mono{km}), Burmese (\mono{my}), Lao (\mono{lo}), Tibetan (\mono{bo}), Sinhala (\mono{si}), Odia (\mono{or}) and Malayalam (\mono{ml}). Without one their letters come out as small empty boxes, with a warning for each. But texish knows how these scripts are put together. Load a face of your own, as in \autoref{ch:type}, and the letters and signs join and stack as they should. \autoref{sec:ethiopic} does it for Khmer. Only Tibetan still lacks something: a line of it should be able to end after the dot that parts two syllables, and texish ends it only at a space.
 
-A tag that texish does not know is an error. For a few languages, among them Romanian, Macedonian (\mono{mk}) and Nepali (\mono{ne}), it has no patterns for hyphens. It says so once and divides no words, and all the rest is done.
+A tag that texish does not know is an error. For a few languages, among them Romanian, Macedonian (\mono{mk}), Nepali (\mono{ne}) and Sinhala, it has no patterns for hyphens. It says so once and divides no words, and all the rest is done.
 
 To type the text you need a keyboard for the language, which every computer has in its settings, or a source that you can trust to copy from. Save the file in \mono{UTF-8}, as most editors do anyway.
 
@@ -300,8 +304,6 @@ A book has one side more, the one it is bound at. If \verb|\rtl| stands at the t
 \needspace{75pt}
 Persian and Urdu are written with the Arabic script and some letters of their own, and both faces have them. This is the first sentence of the article in the two languages, in \mono{arabic}:
 
-// LOOK AGAIN: the sixth word from the start has a zero-width non-joiner (U+200C), which the engine draws as a thin bar.
-// It must be invisible once that is mended.
 \smallskip
 {\typeface{arabic}\rtl\language{fa}\noindent تمام افراد بشر آزاد به دنیا می‌آیند و از لحاظ حیثیت و حقوق با هم برابرند.\par
 \language{ur}\noindent تمام انسان آزاد اور حقوق و عزت کے اعتبار سے برابر پیدا ہوئے ہیں۔\par}
@@ -356,7 +358,7 @@ The example has the two paragraphs of Article 15. Its first line names \mono{doc
 Psalm \heb{\numeral in:hebrew {23}} is the one everyone knows.
 \end{example}
 
-The name \mono{hebrew} is for the numbers of pages and lists, and \mono{hebrew-marked} for a number in a sentence, where the marks show that the letters are no word. There are names for \mono{odia}, \mono{malayalam}, \mono{lao}, \mono{tibetan}, \mono{burmese} and \mono{khmer} too. Their figures come out right in a face that you load, though the letters of these scripts do not yet. To go back to the usual figures, name \mono{arabic}, which is what they are called.
+The name \mono{hebrew} is for the numbers of pages and lists, and \mono{hebrew-marked} for a number in a sentence, where the marks show that the letters are no word. There are names for \mono{odia}, \mono{malayalam}, \mono{lao}, \mono{tibetan}, \mono{burmese} and \mono{khmer} too, for use with a face that you load. To go back to the usual figures, name \mono{arabic}, which is what they are called.
 
 \section{The Scripts of India}\label{sec:india}
 
@@ -413,7 +415,7 @@ the world.
 
 Tamil seldom joins two consonants. It puts a dot over the first one, and you can see several in these lines. But its signs too may stand to the left of their letter, or on both sides at once.
 
-\section{Ethiopic and Thai}\label{sec:ethiopic}
+\section{Ethiopic, Thai and Khmer}\label{sec:ethiopic}
 
 The script of Amharic, Tigrinya and the old church language Ge’ez is the simplest in this chapter to set. It runs from left to right, nothing joins and nothing moves. Every character is a consonant and a vowel together, and the vowel is a small change in the shape of the letter. These are \italic{h}, \italic{l} and \italic{m} with the seven vowels:
 
@@ -435,12 +437,33 @@ Thai has letters that stand apart too. Some vowels stand above or below their co
 
 \begin{example}
 \typeface{charm}\fontsize{14}\language{th}
-คนทุกคนมีสิทธิในการดำรงชีวิต เสรีภาพ และความมั่นคงแห่งตัวตน
+\set baselineskip {24}
+\parbox{2.6in}{\raggedright
+คนทุกคนมีสิทธิในการดำรงชีวิต เสรีภาพ และความมั่นคงแห่งตัวตน}
 \end{example}
 
 This is the only Thai face that comes with texish, and it is drawn after handwriting with a broad pen. It will do for an invitation or a title. A page of text in it looks as an English one would in script, so for a report or a book load a plain face of your own.
 
-There is a second difficulty. Thai puts spaces between phrases and none between words, and a line should end between two words. Texish does not know the words. It keeps a letter together with its marks, but it may end a line in the middle of a word, and it does so even if you put invisible spaces between the words. So a paragraph of Thai has to be read by someone who can see where a line has ended badly.
+Thai puts spaces between phrases and none between words, and yet a line should end between two words. Texish finds the words with the help of a long list of them, and ends its lines there, as you see in the example. No list has every name in it, though. If a line ends inside a name, put the name in \verb|\mbox|, which keeps it whole.
+
+You can also say yourself where the words end. The character for it is the \italic{zero-width space}, number 8203, which is never seen and which a line may end after. Some Thai texts come with it already. If a paragraph has one between two Thai letters, texish leaves its list aside and ends the lines of that paragraph only there and at the ordinary spaces. So mark all the words of a paragraph or none of them. Either way, let someone who reads Thai look at the ends of the lines.
+
+Lao, Burmese and Khmer are written without spaces between words too, and all that was said of the ends of lines is true of them. Lao is a near relative of Thai and is typed in the same way. Burmese and Khmer work more like the scripts of India: you type a syllable as it is spoken, and a consonant that follows another with no vowel in between often goes below it.
+
+None of the three has a face here, so load one. For Khmer this is Noto Serif Khmer, which is free, from a file that lies beside the document:
+
+\begin{code}
+\loadfont{khmer}{NotoSerifKhmer-Regular.ttf}
+\def khm text {\foreign{km}{\typeface{khmer}\text}}
+\end{code}
+
+\noindent And this is the first sentence of the article:
+
+\smallskip
+{\typeface{khmer}\language{km}\set baselineskip {22}\raggedright\noindent មនុស្សទាំងអស់ កើតមកមានសេរីភាព និងសមភាព ក្នុងផ្នែកសេចក្ដីថ្លៃថ្នូរនិងសិទ្ធិ។\par}
+\smallskip
+
+\noindent The name of the language shows how it works. \khm{ខ្មែរ} is five characters: \italic{kh}, a sign that says that the next consonant goes below, \italic{m}, a vowel, and \italic{r}. On the page the \italic{m} hangs under the \italic{kh}, and the vowel stands to the left of both, though it was typed after them. If you see such a sign by itself, or a letter that should hang and does not, the characters are in the wrong order or the face has no rules for the script. With Burmese there is one more thing to ask. Many older files are in an encoding called \italic{Zawgyi}, which uses the same numbers for other signs and comes out as nonsense in any modern face. Such a text has to be converted before you set it.
 
 \section{Chinese, Japanese and Korean}\label{sec:cjk}
 
@@ -520,4 +543,4 @@ Scholarly transliterations need letters such as ʿ, ḥ and ā. EB Garamond and 
 
 Finally, have the page read. You can compare the characters in your file with a source, and you should: copy from it and do not retype. But you cannot see that a line of Arabic has been cut short, or that a Hebrew phrase begins with its last word. Someone who knows the language can. Send that person the PDF and not the source, since many mistakes are made on the way from one to the other. Ask three plain questions. Is it spelled correctly? Does it read in the right order? Would it look normal in a book at home? Few people will speak of the third unasked.
 
-You have now met one text in seventeen languages. There is another that has been translated more often than the Declaration, and that has its own ways with chapters, verses and notes. The next chapter is about setting it.
+You have now met one text in eighteen languages. There is another that has been translated more often than the Declaration, and that has its own ways with chapters, verses and notes. The next chapter is about setting it.
